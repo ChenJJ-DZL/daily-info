@@ -756,12 +756,34 @@ img {
   overflow-wrap: anywhere;
 }
 
+.original-title {
+  margin: 4px 0 0;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
 .card-summary {
   margin: 6px 0 0;
   color: var(--text-2);
   font-size: 15px;
   line-height: 1.72;
   overflow-wrap: anywhere;
+}
+
+.original-text {
+  margin: 6px 0 0;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.original-text strong {
+  color: var(--text-2);
+  font-weight: 650;
 }
 
 .thumb-box {
@@ -936,13 +958,11 @@ img {
 
 .gtm-summary {
   margin-top: 12px;
-  padding: 11px 14px;
+  padding: 14px 16px;
   border: 1px solid var(--summary-border);
   border-radius: 16px;
   background: var(--summary-bg);
   color: var(--summary-text);
-  font-size: 14px;
-  line-height: 1.7;
 }
 
 .gtm-summary-label {
@@ -951,6 +971,100 @@ img {
   color: var(--summary-badge-text);
   font-size: 11px;
   font-weight: 760;
+}
+
+.gtm-headline {
+  margin: 0;
+  color: var(--summary-text);
+  font-size: 16px;
+  font-weight: 760;
+  line-height: 1.65;
+}
+
+.gtm-detail {
+  margin: 7px 0 0;
+  color: var(--summary-text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.gtm-subtitle {
+  margin: 16px 0 0;
+  font-size: 15px;
+  font-weight: 760;
+}
+
+.recommendation-list {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recommendation-item {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.recommendation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip.priority-p1 {
+  background: var(--deal);
+  color: #fff;
+  font-weight: 760;
+}
+
+.chip.priority-p2 {
+  background: var(--warn-bg);
+  color: #ffd37a;
+}
+
+.recommendation-item h4 {
+  margin: 7px 0 0;
+  font-size: 15px;
+  font-weight: 760;
+  line-height: 1.5;
+}
+
+.recommendation-item > p {
+  margin: 5px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.68;
+}
+
+.recommendation-item .recommendation-reason {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.evidence-title {
+  margin-top: 20px;
+}
+
+.origin-details {
+  margin-top: 6px;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.origin-details summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.origin-details p {
+  margin: 5px 0 0;
 }
 
 .gtm-list,
@@ -969,6 +1083,24 @@ img {
   gap: 12px;
   padding: 13px 0;
   border-bottom: 1px solid var(--border);
+}
+
+.gtm-row .rank-number {
+  width: auto;
+  min-width: 62px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ranking-thumb {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  font-size: 16px;
 }
 
 .gtm-row:last-child,

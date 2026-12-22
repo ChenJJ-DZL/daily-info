@@ -2,9 +2,9 @@ name: Refresh daily news
 
 on:
   schedule:
-    # 21:45 UTC Monday/Thursday = 05:45 Beijing Tuesday/Friday.
+    # 21:00 UTC Monday/Thursday = 05:00 Beijing Tuesday/Friday.
     # The pipeline sets the issue publish time to 06:00 Asia/Shanghai.
-    - cron: "45 21 * * 1,4"
+    - cron: "0 21 * * 1,4"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,11 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
+    env:
+      ARGOS_PACKAGES_DIR: ${{ github.workspace }}/.argos/packages
+      XDG_CACHE_HOME: ${{ github.workspace }}/.argos/cache
+      TOKENIZERS_PARALLELISM: "false"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -33,6 +37,15 @@ jobs:
 
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt
+
+      - name: Cache offline translation fallback
+        uses: actions/cache@v4
+        with:
+          path: .argos
+          key: argos-en-zh-v1
+
+      - name: Install offline translation fallback
+        run: python pipeline/install_translator.py
 
       - name: Run pipeline unit tests
         run: python -m unittest discover -s pipeline -p "test_*.py" -v

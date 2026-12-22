@@ -264,6 +264,138 @@
           "status": "ok"
         }
       }
+    },
+    {
+      "runAt": "2026-12-22T16:39:44Z",
+      "publishAt": "2026-12-22T16:39:44Z",
+      "mode": "manual",
+      "sourceFetched": 26,
+      "sourceTotal": 26,
+      "boards": {
+        "ai": {
+          "items": 90,
+          "sourcesFetched": 13,
+          "sourcesTotal": 13,
+          "newestItemAgeHours": 0.91,
+          "freshWithin24h": 40,
+          "status": "degraded"
+        },
+        "furniture": {
+          "items": 45,
+          "sourcesFetched": 6,
+          "sourcesTotal": 6,
+          "newestItemAgeHours": 2.66,
+          "freshWithin24h": 3,
+          "status": "degraded"
+        },
+        "boardgame": {
+          "items": 55,
+          "sourcesFetched": 7,
+          "sourcesTotal": 7,
+          "newestItemAgeHours": 2.4,
+          "freshWithin24h": 9,
+          "status": "degraded"
+        }
+      }
+    },
+    {
+      "runAt": "2026-12-22T16:41:41Z",
+      "publishAt": "2026-12-22T16:41:41Z",
+      "mode": "manual",
+      "sourceFetched": 26,
+      "sourceTotal": 26,
+      "boards": {
+        "ai": {
+          "items": 90,
+          "sourcesFetched": 13,
+          "sourcesTotal": 13,
+          "newestItemAgeHours": 0.69,
+          "freshWithin24h": 41,
+          "status": "ok"
+        },
+        "furniture": {
+          "items": 45,
+          "sourcesFetched": 6,
+          "sourcesTotal": 6,
+          "newestItemAgeHours": 2.69,
+          "freshWithin24h": 3,
+          "status": "ok"
+        },
+        "boardgame": {
+          "items": 65,
+          "sourcesFetched": 7,
+          "sourcesTotal": 7,
+          "newestItemAgeHours": 2.43,
+          "freshWithin24h": 9,
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "runAt": "2026-12-22T16:51:11Z",
+      "publishAt": "2026-12-22T16:51:11Z",
+      "mode": "manual",
+      "sourceFetched": 26,
+      "sourceTotal": 26,
+      "boards": {
+        "ai": {
+          "items": 90,
+          "sourcesFetched": 13,
+          "sourcesTotal": 13,
+          "newestItemAgeHours": 0.16,
+          "freshWithin24h": 41,
+          "status": "ok"
+        },
+        "furniture": {
+          "items": 45,
+          "sourcesFetched": 6,
+          "sourcesTotal": 6,
+          "newestItemAgeHours": 2.85,
+          "freshWithin24h": 3,
+          "status": "ok"
+        },
+        "boardgame": {
+          "items": 65,
+          "sourcesFetched": 7,
+          "sourcesTotal": 7,
+          "newestItemAgeHours": 2.59,
+          "freshWithin24h": 8,
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "runAt": "2026-12-22T17:00:53Z",
+      "publishAt": "2026-12-22T17:00:53Z",
+      "mode": "manual",
+      "sourceFetched": 26,
+      "sourceTotal": 26,
+      "boards": {
+        "ai": {
+          "items": 90,
+          "sourcesFetched": 13,
+          "sourcesTotal": 13,
+          "newestItemAgeHours": 0.32,
+          "freshWithin24h": 40,
+          "status": "ok"
+        },
+        "furniture": {
+          "items": 45,
+          "sourcesFetched": 6,
+          "sourcesTotal": 6,
+          "newestItemAgeHours": 3.01,
+          "freshWithin24h": 3,
+          "status": "ok"
+        },
+        "boardgame": {
+          "items": 65,
+          "sourcesFetched": 7,
+          "sourcesTotal": 7,
+          "newestItemAgeHours": 0.01,
+          "freshWithin24h": 9,
+          "status": "ok"
+        }
+      }
     }
   ]
 }

@@ -31,6 +31,15 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
+    from .gtm import build_gtm as build_gtm_analysis
+    from .market_data import build_rankings
+    from .translation import has_chinese, translate_many, translate_text, translator_available
+except ImportError:  # Running as ``python pipeline/refresh.py``.
+    from gtm import build_gtm as build_gtm_analysis
+    from market_data import build_rankings
+    from translation import has_chinese, translate_many, translate_text, translator_available
+
+try:
     from zoneinfo import ZoneInfo
 
     SHANGHAI = ZoneInfo("Asia/Shanghai")
@@ -84,6 +93,35 @@ TIER_WEIGHTS = {
     "compiled": 42,
     "community": 32,
 }
+SOURCE_NAME_ZH = {
+    "openai_news": "OpenAI 新闻",
+    "google_ai_blog": "Google AI 官方博客",
+    "deepmind_blog": "Google DeepMind 官方博客",
+    "huggingface_blog": "Hugging Face 官方博客",
+    "github_codex_releases": "OpenAI Codex 版本发布",
+    "github_claude_code_releases": "Claude Code 版本发布",
+    "github_gemini_cli_releases": "Gemini CLI 版本发布",
+    "qbitai": "量子位",
+    "techcrunch_ai": "TechCrunch AI 频道",
+    "theverge_ai": "The Verge AI 频道",
+    "ars_ai": "Ars Technica AI 频道",
+    "mit_technology_review_ai": "MIT 科技评论 AI",
+    "github_blog_ai": "GitHub 博客 AI 与机器学习",
+    "bedding_news_now": "Bedding News Now 寝具新闻",
+    "bedtimes": "BedTimes 床品时代",
+    "home_news_now": "Home News Now 家居新闻",
+    "dezeen": "Dezeen 设计杂志",
+    "design_milk": "Design Milk 设计媒体",
+    "designboom": "Designboom 设计邦",
+    "boardgamewire": "BoardGameWire 桌游行业媒体",
+    "icv2": "ICv2 收藏与游戏零售媒体",
+    "rascal_news": "Rascal News 桌游深度媒体",
+    "tabletop_gaming": "Tabletop Gaming 桌游杂志",
+    "geeknative": "Geek Native 极客文化媒体",
+    "boardgamequest": "Board Game Quest 桌游评测",
+    "meeple_mountain": "Meeple Mountain 桌游评测",
+}
+SOURCE_NAME_TO_ZH: Dict[str, str] = {}
 
 TRACKING_PARAMS = {
     "fbclid",
@@ -453,6 +491,7 @@ def fetch_source(
         "id": source["id"],
         "board": board,
         "name": source["name"],
+        "nameZh": SOURCE_NAME_ZH.get(source["id"], source["name"]),
         "url": source["url"],
         "tier": source.get("tier", "industry"),
         "weight": int(source.get("weight", 0)),
@@ -515,6 +554,8 @@ def fetch_source(
                 "summary": summary[:360] + ("…" if len(summary) > 360 else ""),
                 "details": summary,
                 "sourceName": source["name"],
+                "sourceNameZh": SOURCE_NAME_ZH.get(source["id"], source["name"]),
+                "sourceId": source["id"],
                 "sourceTier": source.get("tier", "industry"),
                 "sourceTierLabel": TIER_LABELS.get(source.get("tier", "industry"), source.get("tier", "")),
                 "sourceType": source.get("source_type", "reported"),
@@ -529,6 +570,8 @@ def fetch_source(
                 "citations": [
                     {
                         "sourceName": source["name"],
+                        "sourceNameZh": SOURCE_NAME_ZH.get(source["id"], source["name"]),
+                        "sourceId": source["id"],
                         "sourceUrl": link,
                         "sourceTier": source.get("tier", "industry"),
                         "publishedAt": iso(published),
@@ -687,6 +730,53 @@ def maybe_llm_enrich(board: str, items: List[Dict[str, Any]]) -> bool:
     return changed
 
 
+def translate_board_items(items: List[Dict[str, Any]]) -> Tuple[int, int]:
+    required = 0
+    missing = 0
+    pending: List[Tuple[Dict[str, Any], str, str]] = []
+    for item in items:
+        if not item.get("sourceNameZh"):
+            item["sourceNameZh"] = SOURCE_NAME_ZH.get(
+                item.get("sourceId", ""),
+                SOURCE_NAME_TO_ZH.get(item.get("sourceName", ""), item.get("sourceName", "")),
+            )
+        for citation in item.get("citations", []):
+            if not citation.get("sourceNameZh"):
+                citation["sourceNameZh"] = SOURCE_NAME_ZH.get(
+                    citation.get("sourceId", ""),
+                    SOURCE_NAME_TO_ZH.get(citation.get("sourceName", ""), citation.get("sourceName", "")),
+                )
+        title = item.get("title", "")
+        if title and not has_chinese(title):
+            required += 1
+            if not item.get("titleZh"):
+                item["titleZh"] = translate_text(title)
+            if not item.get("titleZh"):
+                missing += 1
+        for source_field, target_field in (("summary", "summaryZh"), ("details", "detailsZh")):
+            text = item.get(source_field, "")
+            if not text or has_chinese(text):
+                continue
+            if source_field == "details" and item.get("summaryZh") and text.strip() == item.get("summary", "").strip():
+                item["detailsZh"] = item["summaryZh"]
+                continue
+            required += 1
+            if not item.get(target_field):
+                pending.append((item, target_field, text))
+    unique_texts = list(dict.fromkeys(text for _, _, text in pending))
+    if unique_texts:
+        translations = translate_many(unique_texts)
+        by_text = dict(zip(unique_texts, translations))
+        for item, target_field, text in pending:
+            item[target_field] = by_text.get(text, "")
+    for item in items:
+        for source_field, target_field in (("title", "titleZh"), ("summary", "summaryZh"), ("details", "detailsZh")):
+            source_text = item.get(source_field, "")
+            if source_text and not has_chinese(source_text) and not item.get(target_field):
+                missing += 1
+    return required, missing
+
+
 def apply_watch_terms(items: List[Dict[str, Any]], terms: Iterable[str]) -> None:
     normalized = [str(term).strip() for term in terms if str(term).strip()]
     for item in items:
@@ -695,8 +785,20 @@ def apply_watch_terms(items: List[Dict[str, Any]], terms: Iterable[str]) -> None
 
 
 def make_conclusions(items: List[Dict[str, Any]], now: datetime) -> List[Dict[str, Any]]:
+    def published_at(item: Dict[str, Any]) -> datetime:
+        value = item.get("_published")
+        if isinstance(value, datetime):
+            return value
+        raw = item.get("publishedAt")
+        if raw:
+            try:
+                return parse_iso(str(raw))
+            except Exception:
+                pass
+        return now
+
     def freshness_bucket(item: Dict[str, Any]) -> int:
-        age_hours = max(0.0, (now - item["_published"]).total_seconds() / 3600)
+        age_hours = max(0.0, (now - published_at(item)).total_seconds() / 3600)
         if age_hours <= 72:
             return 0
         if age_hours <= 168:
@@ -709,7 +811,7 @@ def make_conclusions(items: List[Dict[str, Any]], now: datetime) -> List[Dict[st
             freshness_bucket(item),
             0 if item.get("importance") == "must" else 1,
             -int(item.get("_weight", 0)),
-            -item["_published"].timestamp(),
+            -published_at(item).timestamp(),
         ),
     )[:7]
     conclusions = []
@@ -848,22 +950,43 @@ def make_quality(
     now: datetime,
     fresh_hours: int,
 ) -> Dict[str, Any]:
+    def item_time(item: Dict[str, Any]) -> datetime:
+        value = item.get("_published")
+        if isinstance(value, datetime):
+            return value
+        raw = item.get("publishedAt")
+        if raw:
+            try:
+                return parse_iso(str(raw))
+            except Exception:
+                pass
+        return now
+
     total = len(items)
     ok_sources = sum(1 for status in statuses if status["ok"] and status["kept"] > 0)
     fetched_sources = sum(1 for status in statuses if status["ok"])
     total_sources = len(statuses)
     newest_age = None
     if items:
-        newest = max(item["_published"] for item in items)
+        newest = max(item_time(item) for item in items)
         newest_age = max(0.0, (now - newest).total_seconds() / 3600)
-    last_24h = sum(1 for item in items if (now - item["_published"]).total_seconds() <= 86400)
-    last_7d = sum(1 for item in items if (now - item["_published"]).total_seconds() <= 7 * 86400)
+    last_24h = sum(1 for item in items if (now - item_time(item)).total_seconds() <= 86400)
+    last_7d = sum(1 for item in items if (now - item_time(item)).total_seconds() <= 7 * 86400)
     image_count = sum(1 for item in items if item.get("imageUrl"))
     chinese_count = sum(
         1
         for item in items
         if item.get("titleZh") or CJK_RE.search(item.get("title", ""))
     )
+    bilingual_required = 0
+    bilingual_covered = 0
+    for item in items:
+        for source_field, target_field in (("title", "titleZh"), ("summary", "summaryZh"), ("details", "detailsZh")):
+            source_text = item.get(source_field, "")
+            if source_text and not has_chinese(source_text):
+                bilingual_required += 1
+                if item.get(target_field):
+                    bilingual_covered += 1
     high_tier = sum(
         1
         for item in items
@@ -898,6 +1021,8 @@ def make_quality(
         "stale": stale,
         "imageUrlCoverage": f"{image_count}/{total}",
         "chineseTitleCoverage": f"{chinese_count}/{total}",
+        "bilingualCoverage": f"{bilingual_covered}/{bilingual_required}",
+        "bilingualMissing": max(0, bilingual_required - bilingual_covered),
         "highTierCoverage": f"{high_tier}/{total}",
         "citationCoverage": f"{citation_count}/{total}",
         "status": "ok"
@@ -965,8 +1090,17 @@ def main() -> int:
     config = yaml.safe_load(args.sources.read_text(encoding="utf-8"))
     watchlist = yaml.safe_load(args.watchlist.read_text(encoding="utf-8")) if args.watchlist.exists() else {}
     boards_config: Dict[str, Any] = config["boards"]
+    for board_cfg in boards_config.values():
+        for source in board_cfg["sources"]:
+            SOURCE_NAME_TO_ZH[source["name"]] = SOURCE_NAME_ZH.get(source["id"], source["name"])
     session = make_session()
     timeout = (8, int(args.timeout))
+    if not translator_available():
+        print(
+            "Argos en->zh model is not installed. Run `python pipeline/install_translator.py` first.",
+            file=sys.stderr,
+        )
+        return 1
 
     jobs = []
     futures = []
@@ -1026,6 +1160,7 @@ def main() -> int:
             deduped[:enrich_limit] = enriched
 
         maybe_llm_enrich(board, deduped)
+        translate_board_items(deduped)
         apply_watch_terms(deduped, watchlist.get(board, []))
         conclusions = make_conclusions(deduped, started_at)
         quality = make_quality(
@@ -1035,25 +1170,35 @@ def main() -> int:
             started_at,
             int(board_cfg.get("fresh_hours", 72)),
         )
+        if int(quality.get("bilingualMissing", 0)) > 0 or not translator_available():
+            quality["status"] = "degraded"
+        print(
+            f"[{board:9}] items={len(deduped):3} bilingual={quality.get('bilingualCoverage')} "
+            f"missing={quality.get('bilingualMissing')} source={quality.get('sourcesFetched')}/"
+            f"{quality.get('sourcesTotal')} status={quality.get('status')}"
+        )
 
         fallback_board = None
         if previous_issue and isinstance(previous_issue.get("boards"), dict):
             fallback_board = previous_issue["boards"].get(board)
         if quality["status"] != "ok" and fallback_board and fallback_board.get("items"):
             current_quality = quality
-            carried_quality = copy.deepcopy(fallback_board.get("quality", current_quality))
+            fallback_items = copy.deepcopy(fallback_board.get("items", []))
+            translate_board_items(fallback_items)
+            apply_watch_terms(fallback_items, watchlist.get(board, []))
+            fallback_conclusions = make_conclusions(fallback_items, started_at)
+            carried_quality = make_quality(
+                board,
+                fallback_items,
+                statuses,
+                started_at,
+                int(board_cfg.get("fresh_hours", 72)),
+            )
             carried_quality.update(
                 {
                     "status": "degraded",
                     "carriedForward": True,
                     "lastGoodGeneratedAt": previous_issue.get("generatedAt"),
-                    "sourcesTotal": current_quality.get("sourcesTotal", 0),
-                    "sourcesFetched": current_quality.get("sourcesFetched", 0),
-                    "sourcesWithItems": current_quality.get("sourcesWithItems", 0),
-                    "sourceSuccessRate": current_quality.get("sourceSuccessRate", 0),
-                    "failedSources": current_quality.get("failedSources", []),
-                    "criticalFailures": current_quality.get("criticalFailures", []),
-                    "averageFetchMs": current_quality.get("averageFetchMs", 0),
                 }
             )
             quality = carried_quality
@@ -1066,20 +1211,20 @@ def main() -> int:
             )
             boards_out[board] = {
                 **copy.deepcopy(fallback_board),
+                "items": fallback_items,
+                "conclusions": fallback_conclusions,
                 "quality": quality,
                 "status": "degraded",
                 "carriedForward": True,
                 "carryReason": carry_reason,
             }
             if board in ("furniture", "boardgame"):
-                fallback_gtm = previous_issue.get("gtm", {}).get(board)
-                gtm[board] = copy.deepcopy(fallback_gtm) if fallback_gtm else build_gtm(board, deduped, started_at)
+                ranking = build_rankings(board, session, started_at, translate_text, translate_many)
                 fallback_ranking = previous_issue.get("rankings", {}).get(board)
-                rankings[board] = (
-                    copy.deepcopy(fallback_ranking)
-                    if fallback_ranking
-                    else {"rows": [], "status": "not_configured", "note": rankings_note}
-                )
+                if not ranking.get("rows") and fallback_ranking:
+                    ranking = copy.deepcopy(fallback_ranking)
+                rankings[board] = ranking
+                gtm[board] = build_gtm_analysis(board, fallback_items, ranking, started_at)
             continue
 
         public_items = []
@@ -1095,13 +1240,12 @@ def main() -> int:
             "status": quality["status"],
         }
         if board in ("furniture", "boardgame"):
-            with_enriched = [item for item in deduped]
-            gtm[board] = build_gtm(board, with_enriched, started_at)
-            rankings[board] = {
-                "rows": [],
-                "status": "not_configured",
-                "note": rankings_note,
-            }
+            ranking = build_rankings(board, session, started_at, translate_text, translate_many)
+            previous_ranking = previous_issue.get("rankings", {}).get(board) if previous_issue else None
+            if not ranking.get("rows") and previous_ranking:
+                ranking = copy.deepcopy(previous_ranking)
+            rankings[board] = ranking
+            gtm[board] = build_gtm_analysis(board, public_items, ranking, started_at)
 
     issues_meta = {
         "schemaVersion": 1,
@@ -1111,14 +1255,26 @@ def main() -> int:
         "timezone": "Asia/Shanghai",
         "schedule": {
             "display": "每周二、周五 06:00（北京时间）",
-            "cronUtc": "45 21 * * 1,4",
+            "cronUtc": "0 21 * * 1,4",
             "note": "GitHub Actions 计划任务可能延迟数分钟；若延迟，发布会在任务完成后立即生效。",
         },
         "generator": {
             "name": "daily-info",
-            "mode": "llm_enhanced" if os.getenv("LLM_API_KEY") and os.getenv("LLM_MODEL") else "extractive_rss",
+            "mode": (
+                "llm_plus_argos_bilingual"
+                if os.getenv("LLM_API_KEY") and os.getenv("LLM_MODEL")
+                else "argos_offline_bilingual"
+            ),
         },
         "sourceStatuses": sorted(all_statuses, key=lambda row: (row["board"], row["name"])),
+        "marketStatuses": sorted(
+            [
+                {"board": board, **status}
+                for board, ranking in rankings.items()
+                for status in ranking.get("sources", [])
+            ],
+            key=lambda row: (row["board"], row.get("name", "")),
+        ),
         "warnings": [],
     }
 
@@ -1133,6 +1289,11 @@ def main() -> int:
             )
         if len(data["items"]) < 3:
             issues_meta["warnings"].append(f"{data['label']} 本次仅收集到 {len(data['items'])} 条，可能影响结论完整性。")
+    for board, ranking in rankings.items():
+        if ranking.get("status") != "ok":
+            issues_meta["warnings"].append(
+                f"{BOARD_LABELS.get(board, board)} 公开榜单数据源部分失败，已保留可用榜单或上一期数据。"
+            )
 
     issue = {
         "schemaVersion": 1,

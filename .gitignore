@@ -1,5 +1,6 @@
 .DS_Store
 .venv/
+.argos/
 __pycache__/
 *.pyc
 .pytest_cache/

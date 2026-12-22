@@ -79,6 +79,8 @@
     mattress_brand: "床垫品牌",
     platform: "圈子/平台",
     creator: "作者/工作室",
+    retail_top: "零售榜头部",
+    crowdfunding_top: "众筹榜头部",
   };
   const IMPACT_LABELS = {
     high: "影响高 · 本周决策",
@@ -86,10 +88,10 @@
     low: "影响低 · 存档观察",
   };
   const RANKING_TABS = [
-    { key: "total_amount", label: "total金额榜" },
-    { key: "total_units", label: "total数量榜" },
-    { key: "new_amount", label: "new金额榜" },
-    { key: "new_units", label: "new数量榜" },
+    { key: "retail_rank", label: "零售畅销榜" },
+    { key: "new_release", label: "新品热度榜" },
+    { key: "crowdfunding", label: "众筹金额榜" },
+    { key: "review_momentum", label: "评论量榜" },
   ];
   const SEARCH_PLACEHOLDERS = {
     ai: "搜索模型、产品或厂商，如 Codex、Claude、Gemini",
@@ -116,7 +118,7 @@
     localWatch: loadLocalWatch(),
     gtmTab: { furniture: "decision", boardgame: "decision" },
     gtmExpanded: { furniture: false, boardgame: false },
-    rankingTab: "total_amount",
+    rankingTab: "retail_rank",
     loading: false,
     notice: "",
     error: "",
@@ -426,9 +428,12 @@
                   const url = safeUrl(citation.sourceUrl);
                   const number = numbers.get(citation.sourceUrl) || "?";
                   if (!url) return "";
+                  const sourceLabel = citation.sourceNameZh
+                    ? `${citation.sourceNameZh}（${citation.sourceName || ""}）`
+                    : citation.sourceName || "原始出处";
                   return `<span class="citation-sup"><a href="${esc(url)}" target="_blank" rel="noreferrer"
-                    title="${esc(citation.sourceName || "原始出处")}" aria-label="出处 ${number}：${esc(
-                      citation.sourceName || "原始出处",
+                    title="${esc(sourceLabel)}" aria-label="出处 ${number}：${esc(
+                      sourceLabel,
                     )}（新窗口打开）">[${number}]</a></span>`;
                 })
                 .join("");
@@ -445,7 +450,9 @@
     const quality = board.quality || {};
     const ok = quality.status === "ok";
     const statuses = (state.issue.meta?.sourceStatuses || []).filter((row) => row.board === state.board);
+    const marketStatuses = (state.issue.meta?.marketStatuses || []).filter((row) => row.board === state.board);
     const failed = statuses.filter((row) => !row.ok);
+    const marketFailed = marketStatuses.filter((row) => !row.ok);
     return `
       <section class="audit-card" aria-label="覆盖率与稳定性自检">
         <div class="audit-head">
@@ -462,8 +469,9 @@
           <span class="audit-chip">原始出处 <strong>${esc(quality.citationCoverage || "0/0")}</strong></span>
           <span class="audit-chip">图片地址 <strong>${esc(quality.imageUrlCoverage || "0/0")}</strong></span>
           <span class="audit-chip">中文标题 <strong>${esc(quality.chineseTitleCoverage || "0/0")}</strong></span>
+          <span class="audit-chip">双语覆盖 <strong>${esc(quality.bilingualCoverage || "0/0")}</strong></span>
           <span class="audit-chip">时效 SLA <strong>${quality.freshSlaHours ?? "—"} 小时</strong></span>
-          <span class="audit-chip">失败源 <strong>${failed.length}</strong></span>
+          <span class="audit-chip">失败源 <strong>${failed.length + marketFailed.length}</strong></span>
           ${
             quality.carriedForward
               ? `<span class="audit-chip">沿用上一期 <strong>${esc(
@@ -473,7 +481,7 @@
           }
         </div>
         <details class="source-details">
-          <summary>查看 ${statuses.length} 个信源状态</summary>
+          <summary>查看 ${statuses.length} 个新闻信源状态${marketStatuses.length ? ` + ${marketStatuses.length} 个榜单数据源` : ""}</summary>
           <div class="source-table">
             ${statuses
               .map((row) => {
@@ -485,6 +493,20 @@
                   <span class="${stateClass}">${stateLabel}</span>
                   <span>${row.kept} 条</span>
                   <span class="source-latency">${row.durationMs} ms</span>
+                  <span class="source-url" title="${esc(row.error || row.url)}">${esc(row.error || row.url)}</span>
+                </div>`;
+              })
+              .join("")}
+            ${marketStatuses
+              .map((row) => {
+                const url = safeUrl(row.url);
+                const stateLabel = row.ok ? "成功" : "失败";
+                const stateClass = row.ok ? "ok" : "fail";
+                return `<div class="source-row">
+                  <span>${url ? `<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(row.name)} ↗</a>` : esc(row.name)}</span>
+                  <span class="${stateClass}">${stateLabel}</span>
+                  <span>${row.rows ?? 0} 条</span>
+                  <span class="source-latency">榜单</span>
                   <span class="source-url" title="${esc(row.error || row.url)}">${esc(row.error || row.url)}</span>
                 </div>`;
               })
@@ -591,6 +613,14 @@
     const extraSources = Math.max(0, citations.length - 1);
     const category = item.category || "market";
     const tier = item.sourceTier || "";
+    const sourceOriginal = item.sourceName || "";
+    const sourceZh = item.sourceNameZh || sourceOriginal;
+    const sourceDisplay =
+      sourceZh && sourceZh !== sourceOriginal ? `${sourceZh}（${sourceOriginal}）` : sourceOriginal;
+    const originalSummary =
+      item.summaryZh && item.summary && item.summary.trim() !== item.summaryZh.trim() ? item.summary : "";
+    const originalDetails =
+      item.detailsZh && item.details && item.details.trim() !== item.detailsZh.trim() ? item.details : "";
     const scopeLabel =
       item.scope === "uk" && state.board === "furniture"
         ? "英国/欧洲口径"
@@ -600,7 +630,7 @@
       <article class="news-card ${read ? "is-read" : ""} ${watchClass}" data-item-id="${esc(item.id)}">
         <div class="card-meta">
           <span class="chip category-${esc(category)}">${esc(item.categoryLabel || CATEGORY_LABELS[category] || category)}</span>
-          <span class="font-medium">${esc(item.sourceName)}</span>
+          <span class="font-medium">${esc(sourceDisplay)}</span>
           ${item.importance === "must" ? '<span class="chip must-pill">必看</span>' : ""}
           ${tier ? `<span class="chip tier-${esc(tier)}" title="信源层级">${esc(
             item.sourceTierLabel || TIER_LABELS[tier] || tier,
@@ -612,8 +642,9 @@
         <div class="card-main">
           <div>
             <h3 class="card-title">${esc(title)}</h3>
-            ${item.titleZh && item.titleZh !== item.title ? `<p class="card-summary">${esc(item.title)}</p>` : ""}
+            ${item.titleZh && item.titleZh !== item.title ? `<p class="original-title">${esc(item.title)}</p>` : ""}
             <p class="card-summary">${esc(summary)}</p>
+            ${originalSummary ? `<p class="original-text"><strong>原文：</strong>${esc(originalSummary)}</p>` : ""}
           </div>
           ${
             imageUrl
@@ -627,7 +658,12 @@
         ${
           expanded
             ? `<div class="card-detail">
-                <div>${esc(item.details || summary)}</div>
+                <div>${esc(item.detailsZh || item.details || summary)}</div>
+                ${
+                  originalDetails
+                    ? `<div class="original-text"><strong>原文：</strong>${esc(originalDetails)}</div>`
+                    : ""
+                }
                 <div class="detail-kv">
                   <strong>发布时间</strong><span>${esc(formatDateTime(item.publishedAt, { year: true }))}</span>
                   <strong>来源层级</strong><span>${esc(item.sourceTierLabel || TIER_LABELS[tier] || tier)}</span>
@@ -643,7 +679,7 @@
                           return url
                             ? `<a class="detail-link" href="${esc(url)}" target="_blank" rel="noreferrer">${esc(
                                 citation.sourceName,
-                              )} ↗</a>`
+                              )}${citation.sourceNameZh ? `（${citation.sourceName}）` : ""} ↗</a>`
                             : "";
                         })
                         .join("")}</div>`
@@ -656,7 +692,7 @@
           ${
             sourceUrl
               ? `<a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noreferrer"
-                  aria-label="查看来源：${esc(item.sourceName)}">${esc(item.sourceName)} ↗</a>`
+                  aria-label="查看来源：${esc(sourceDisplay)}">${esc(sourceDisplay)} ↗</a>`
               : ""
           }
           ${extraSources > 0 ? `<span class="source-more">+${extraSources} 个同题来源</span>` : ""}
@@ -677,7 +713,7 @@
       { key: "demand", label: "需求信号", section: "demand" },
       { key: "competitor", label: "竞品动作", section: "competitor" },
       { key: "channel", label: "渠道与供给", section: "channel" },
-      { key: "brands", label: isFurniture ? "家具/床垫TOP10" : "圈子/作者TOP10", section: "brands" },
+      { key: "brands", label: isFurniture ? "零售TOP10" : "众筹TOP10", section: "brands" },
     ];
   }
 
@@ -698,14 +734,13 @@
       });
     const expanded = Boolean(state.gtmExpanded[state.board]);
     const visibleRows = expanded ? rows : rows.slice(0, 6);
-    const summary = gtm.summaries?.[tab.section];
-    const citationHtml = summary
-      ? renderInlineCitations(summary)
-      : "";
+    const layer = gtm.layers?.[tab.section] || {};
+    const recommendations = Array.isArray(layer.recommendations) ? layer.recommendations : [];
+    const citationHtml = renderInlineCitations(layer);
     return `
       <section class="gtm-section" aria-label="GTM看板">
-        <h2 class="section-title">GTM 看板<span class="section-badge">自动初筛</span></h2>
-        <p class="section-note">${esc(gtm.note || "基于公开资讯的自动初筛。")}</p>
+        <h2 class="section-title">GTM 看板<span class="section-badge">总结 + 建议</span></h2>
+        <p class="section-note">${esc(gtm.note || "基于公开资讯与公开榜单的自动 GTM 初筛。")}</p>
         <div class="tab-strip" role="tablist" aria-label="GTM看板切换">
           ${tabs
             .map((entry) => {
@@ -719,19 +754,44 @@
             .join("")}
         </div>
         ${
-          summary
-            ? `<div class="gtm-summary"><span class="gtm-summary-label">本层结论 · 自动初筛</span>${esc(
-                summary.text,
-              )}${citationHtml}</div>`
+          layer.headline
+            ? `<div class="gtm-summary">
+                <span class="gtm-summary-label">本层总结 · 公开资讯 + 公开榜单</span>
+                <h3 class="gtm-headline">${esc(layer.headline)}</h3>
+                ${layer.detail ? `<p class="gtm-detail">${esc(layer.detail)}</p>` : ""}
+                ${citationHtml}
+              </div>`
             : ""
         }
         ${
+          recommendations.length > 0
+            ? `<div class="gtm-recs">
+                <h3 class="gtm-subtitle">GTM 建议动作</h3>
+                <ol class="recommendation-list">
+                  ${recommendations
+                    .map(
+                      (rec) => `<li class="recommendation-item">
+                        <div class="recommendation-meta">
+                          <span class="chip priority-${esc((rec.priority || "P1").toLowerCase())}">${esc(
+                            rec.priority || "P1",
+                          )}</span>
+                          <span class="chip">${esc(rec.timeline || "本周")}</span>
+                        </div>
+                        <h4>${esc(rec.title || "")}</h4>
+                        <p>${esc(rec.action || "")}</p>
+                        ${rec.reason ? `<p class="recommendation-reason">依据：${esc(rec.reason)}</p>` : ""}
+                        ${rec.citations?.length ? `<div class="recommendation-cites">${renderInlineCitations(rec)}</div>` : ""}
+                      </li>`,
+                    )
+                    .join("")}
+                </ol>
+              </div>`
+            : ""
+        }
+        ${rows.length > 0 ? '<h3 class="gtm-subtitle evidence-title">证据线索（可点击原始来源复核）</h3>' : ""}
+        ${
           rows.length === 0
-            ? `<div class="empty-panel">${
-                tab.section === "brands"
-                  ? "TOP10 名单需要长期稳定的可核验名单与多源证据。当前不以不完整数据编造名次，接口与页面已预留。"
-                  : "当前没有归入这一层的公开资讯线索。"
-              }</div>`
+            ? `<div class="empty-panel">当前没有归入这一层的公开资讯或榜单线索。</div>`
             : `<ol class="gtm-list">
                 ${visibleRows
                   .map(
@@ -753,13 +813,27 @@
                             )}</span>
                           </div>
                           <h3 class="gtm-name">${esc(row.name)}</h3>
+                          ${
+                            row.nameOriginal && row.nameOriginal.trim() !== String(row.name || "").trim()
+                              ? `<p class="original-text"><strong>原文：</strong>${esc(row.nameOriginal)}</p>`
+                              : ""
+                          }
                           <p class="gtm-conclusion">${esc(row.conclusion)}</p>
+                          ${
+                            row.conclusionOriginal && row.conclusionOriginal.trim() !== String(row.conclusion || "").trim()
+                              ? `<details class="origin-details"><summary>查看原文</summary><p>${esc(
+                                  row.conclusionOriginal,
+                                )}</p></details>`
+                              : ""
+                          }
                           ${row.action ? `<p class="gtm-action">建议动作：${esc(row.action)}</p>` : ""}
                           <p class="gtm-basis">依据：${esc(row.basis)}</p>
                           ${
                             safeUrl(row.sourceUrl)
                               ? `<a class="source-link" href="${esc(safeUrl(row.sourceUrl))}" target="_blank" rel="noreferrer">${esc(
-                                  row.sourceName,
+                                  row.sourceNameZh && row.sourceNameZh !== row.sourceName
+                                    ? `${row.sourceNameZh}（${row.sourceName}）`
+                                    : row.sourceName,
                                 )} ↗</a>`
                               : ""
                           }
@@ -790,8 +864,11 @@
         const url = safeUrl(citation.sourceUrl);
         if (!url) return "";
         const number = numbers.get(citation.sourceUrl) || "?";
+        const label = citation.sourceNameZh
+          ? `${citation.sourceNameZh}（${citation.sourceName || ""}）`
+          : citation.sourceName || "原始出处";
         return `<span class="citation-sup"><a href="${esc(url)}" target="_blank" rel="noreferrer"
-          title="${esc(citation.sourceName || "原始出处")}">[${number}]</a></span>`;
+          title="${esc(label)}">[${number}]</a></span>`;
       })
       .join("");
   }
@@ -801,11 +878,21 @@
     if (!ranking) return "";
     const label = state.board === "furniture" ? "家具" : "桌游";
     const rows = Array.isArray(ranking.rows) ? ranking.rows : [];
-    const visible = rows.filter((row) => row.listKind === state.rankingTab).sort((a, b) => a.rank - b.rank);
+    const visible = rows
+      .filter((row) => row.listKey === state.rankingTab)
+      .sort((a, b) => (a.rank || 0) - (b.rank || 0));
+    const sources = Array.isArray(ranking.sources) ? ranking.sources : [];
+    const okSources = sources.filter((source) => source.ok).length;
+    const activeTab = RANKING_TABS.find((tab) => tab.key === state.rankingTab) || RANKING_TABS[0];
     return `
-      <section class="ranking-section" aria-label="${label}单品热销榜">
-        <h2 class="section-title">单品热销榜 TOP20<span class="section-badge">数据口径校验中</span></h2>
-        <p class="section-note">原页面采用“汇编估算榜”。本站在没有稳定、可复核的销量/GMV 公共口径前不编造名次，先保留四张榜单结构。</p>
+      <section class="ranking-section" aria-label="${label}公开销售与热度榜">
+        <h2 class="section-title">公开销售与热度榜<span class="section-badge">${
+          sources.length ? `${okSources}/${sources.length} 数据源正常` : "公开数据"
+        }</span></h2>
+        <p class="section-note">${esc(
+          ranking.methodology ||
+            "使用 Amazon 平台公开榜与 Kickstarter 公开众筹数据；平台排名不等于全市场销量或 GMV。",
+        )}</p>
         <div class="tab-strip" role="tablist" aria-label="热销榜切换">
           ${RANKING_TABS.map(
             (tab) =>
@@ -817,20 +904,77 @@
         </div>
         ${
           visible.length === 0
-            ? `<div class="empty-panel">${esc(ranking.note || "当前暂无可验证榜单数据。")}</div>`
+            ? `<div class="empty-panel">${esc(
+                ranking.note || `${activeTab.label} 当前暂无可用公开数据；信源状态已记录在稳定性自检中。`,
+              )}</div>`
             : `<ol class="ranking-list">${visible
-                .slice(0, 10)
+                .slice(0, 20)
                 .map(
-                  (row) => `<li class="ranking-row">
+                  (row) => {
+                    const imageUrl = safeUrl(row.imageUrl);
+                    const originalTitle =
+                      row.titleZh && row.titleOriginal && row.titleOriginal.trim() !== row.titleZh.trim()
+                        ? row.titleOriginal
+                        : "";
+                    const originalSummary =
+                      row.summaryZh && row.summaryOriginal && row.summaryOriginal.trim() !== row.summaryZh.trim()
+                        ? row.summaryOriginal
+                        : "";
+                    const sourceUrl = safeUrl(row.sourceUrl);
+                    const sourceDisplay =
+                      row.sourceNameZh && row.sourceNameZh !== row.sourceName
+                        ? `${row.sourceNameZh}（${row.sourceName}）`
+                        : row.sourceName || "原始来源";
+                    return `<li class="ranking-row">
                     <span class="rank-number ${row.rank <= 3 ? "top" : ""}">${row.rank}</span>
+                    ${
+                      imageUrl
+                        ? `<div class="thumb-box ranking-thumb" aria-hidden="true"><span>${esc(
+                            (row.sourceName || row.title || "榜").charAt(0),
+                          )}</span><img class="card-thumb" src="${esc(imageUrl)}" alt="${esc(
+                            row.titleZh || row.title,
+                          )}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" /></div>`
+                        : ""
+                    }
                     <div class="gtm-body">
-                      <h3 class="gtm-name">${esc(row.brand)} · ${esc(row.productName)}</h3>
+                      <div class="gtm-meta">
+                        <span class="chip">${esc(row.rankText || row.listLabel || activeTab.label)}</span>
+                        ${
+                          row.rating
+                            ? `<span class="chip">${esc(String(row.rating))}★ / ${Number(
+                                row.ratingsCount || 0,
+                              ).toLocaleString("en-US")} 条评论</span>`
+                            : ""
+                        }
+                        ${
+                          row.pledgedUsd
+                            ? `<span class="chip">US$${Math.round(row.pledgedUsd).toLocaleString("en-US")} / ${
+                                (row.backersCount || 0).toLocaleString("en-US")
+                              } 支持者</span>`
+                            : ""
+                        }
+                      </div>
+                      <h3 class="gtm-name">${esc(row.titleZh || row.title)}</h3>
+                      ${originalTitle ? `<p class="original-text"><strong>原文：</strong>${esc(originalTitle)}</p>` : ""}
+                      ${row.summaryZh ? `<p class="gtm-conclusion">${esc(row.summaryZh)}</p>` : ""}
+                      ${
+                        originalSummary
+                          ? `<details class="origin-details"><summary>查看原文</summary><p>${esc(
+                              originalSummary,
+                            )}</p></details>`
+                          : ""
+                      }
                       <p class="gtm-conclusion">${esc(row.basis)}</p>
-                      <a class="source-link" href="${esc(safeUrl(row.sourceUrl))}" target="_blank" rel="noreferrer">${esc(
-                        row.sourceName,
-                      )} ↗</a>
+                      ${
+                        sourceUrl
+                          ? `<a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noreferrer">${esc(
+                              sourceDisplay,
+                            )} ↗</a>`
+                          : ""
+                      }
                     </div>
-                  </li>`,
+                  </li>`;
+                  },
                 )
                 .join("")}</ol>`
         }
@@ -868,10 +1012,11 @@
       <p class="policy">
         每周二、周五 06:00（北京时间）自动更新三个板块：AI、家具与桌游。页面由 GitHub Pages 公开托管，
         定时抓取与数据生成由 GitHub Actions 执行；更新失败时继续展示上一期，不覆盖可用数据。
+        所有非中文标题、摘要与详情均提供中文译文和原文双语对照；译文由 GitHub Actions 中的离线模型生成。
         单条资讯均保留原始出处链接；信源层级、地区口径和抓取时间可在“详情”中查看。
-        当前摘要以 RSS/Atom 原始文本为基础；配置模型密钥后可选启用中文标题与中文摘要增强。
-        价格为原文信息，不构成采购或投资建议；标为“自动初筛”的 GTM 线索需回到原始来源复核。
-        榜单在缺少可靠销量口径时不生成，避免编造数据。
+        GTM 看板给出分层总结、优先建议与证据线索，建议需由负责人回到原始来源复核后执行。
+        销售与热度榜使用 Amazon Best Sellers / New Releases 平台公开榜，以及 Kickstarter 公开项目月度数据集；
+        平台排名不等于全市场销量或 GMV，众筹金额以公开 USD 募资额统计。
       </p>
       <p class="footer-meta">
         仓库：<a href="${REPO_URL}" target="_blank" rel="noreferrer">ChenJJ-DZL/daily-info</a> ·
