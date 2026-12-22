@@ -464,6 +464,13 @@
           <span class="audit-chip">中文标题 <strong>${esc(quality.chineseTitleCoverage || "0/0")}</strong></span>
           <span class="audit-chip">时效 SLA <strong>${quality.freshSlaHours ?? "—"} 小时</strong></span>
           <span class="audit-chip">失败源 <strong>${failed.length}</strong></span>
+          ${
+            quality.carriedForward
+              ? `<span class="audit-chip">沿用上一期 <strong>${esc(
+                  formatDateTime(quality.lastGoodGeneratedAt || state.issue.generatedAt),
+                )}</strong></span>`
+              : ""
+          }
         </div>
         <details class="source-details">
           <summary>查看 ${statuses.length} 个信源状态</summary>

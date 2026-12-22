@@ -455,6 +455,7 @@ def fetch_source(
         "name": source["name"],
         "url": source["url"],
         "tier": source.get("tier", "industry"),
+        "weight": int(source.get("weight", 0)),
         "ok": False,
         "httpStatus": None,
         "error": "",
@@ -871,6 +872,11 @@ def make_quality(
     citation_count = sum(1 for item in items if item.get("citations") and item.get("sourceUrl"))
     success_rate = fetched_sources / total_sources if total_sources else 0.0
     stale = newest_age is None or newest_age > fresh_hours
+    critical_failures = [
+        {"id": status["id"], "name": status["name"], "error": status["error"]}
+        for status in statuses
+        if not status["ok"] and int(status.get("weight", 0)) >= 90
+    ]
     return {
         "totalItems": total,
         "sourcesTotal": total_sources,
@@ -882,6 +888,7 @@ def make_quality(
             for status in statuses
             if not status["ok"] or status["kept"] == 0
         ],
+        "criticalFailures": critical_failures,
         "averageFetchMs": int(sum(s["durationMs"] for s in statuses) / total_sources) if total_sources else 0,
         "newestItemAt": iso(newest) if items else None,
         "newestItemAgeHours": round(newest_age, 2) if newest_age is not None else None,
@@ -893,7 +900,9 @@ def make_quality(
         "chineseTitleCoverage": f"{chinese_count}/{total}",
         "highTierCoverage": f"{high_tier}/{total}",
         "citationCoverage": f"{citation_count}/{total}",
-        "status": "ok" if (success_rate >= 0.7 and not stale and total > 0) else "degraded",
+        "status": "ok"
+        if (success_rate >= 0.8 and not critical_failures and not stale and total > 0)
+        else "degraded",
     }
 
 
@@ -924,7 +933,7 @@ def previous_issue_for(current_path: Path, now: datetime) -> Optional[Dict[str, 
     try:
         old = json.loads(current_path.read_text(encoding="utf-8"))
         old_issue = old.get("issue")
-        publish_at = old.get("publish_at")
+        publish_at = old.get("publishAt") or old.get("publish_at")
         if old_issue and publish_at and parse_iso(str(publish_at)) <= now:
             return old_issue
         return old.get("previous")
@@ -1031,17 +1040,35 @@ def main() -> int:
         if previous_issue and isinstance(previous_issue.get("boards"), dict):
             fallback_board = previous_issue["boards"].get(board)
         if quality["status"] != "ok" and fallback_board and fallback_board.get("items"):
-            quality = copy.deepcopy(fallback_board.get("quality", quality))
-            quality["status"] = "degraded"
-            quality["carriedForward"] = True
+            current_quality = quality
+            carried_quality = copy.deepcopy(fallback_board.get("quality", current_quality))
+            carried_quality.update(
+                {
+                    "status": "degraded",
+                    "carriedForward": True,
+                    "lastGoodGeneratedAt": previous_issue.get("generatedAt"),
+                    "sourcesTotal": current_quality.get("sourcesTotal", 0),
+                    "sourcesFetched": current_quality.get("sourcesFetched", 0),
+                    "sourcesWithItems": current_quality.get("sourcesWithItems", 0),
+                    "sourceSuccessRate": current_quality.get("sourceSuccessRate", 0),
+                    "failedSources": current_quality.get("failedSources", []),
+                    "criticalFailures": current_quality.get("criticalFailures", []),
+                    "averageFetchMs": current_quality.get("averageFetchMs", 0),
+                }
+            )
+            quality = carried_quality
+            failure_names = "、".join(
+                item["name"] for item in current_quality.get("failedSources", [])
+            ) or "未知"
+            carry_reason = (
+                f"本次抓取状态不达标（源成功 {current_quality.get('sourcesFetched', 0)}/"
+                f"{current_quality.get('sourcesTotal', 0)}，失败源：{failure_names}），沿用上一期板块数据。"
+            )
             boards_out[board] = {
                 **copy.deepcopy(fallback_board),
                 "status": "degraded",
                 "carriedForward": True,
-                "carryReason": (
-                    f"本次抓取状态不达标（源成功 {quality.get('sourcesFetched', 0)}/{quality.get('sourcesTotal', 0)}，"
-                    f"最新条目 {quality.get('newestItemAgeHours')} 小时），沿用上一期板块数据。"
-                ),
+                "carryReason": carry_reason,
             }
             if board in ("furniture", "boardgame"):
                 fallback_gtm = previous_issue.get("gtm", {}).get(board)

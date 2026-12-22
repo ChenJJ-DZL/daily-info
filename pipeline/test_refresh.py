@@ -11,6 +11,7 @@ from refresh import (
     compute_publish_at,
     dedupe_items,
     make_conclusions,
+    make_quality,
     previous_issue_for,
     strip_html,
 )
@@ -108,7 +109,7 @@ class RefreshPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "current.json"
             payload = {
-                "publish_at": "2026-12-22T22:00:00Z",
+                "publishAt": "2026-12-22T22:00:00Z",
                 "issue": {"issueId": "new"},
                 "previous": {"issueId": "old"},
             }
@@ -117,6 +118,43 @@ class RefreshPipelineTests(unittest.TestCase):
             after = datetime(2026, 12, 22, 22, 30, tzinfo=timezone.utc)
             self.assertEqual(previous_issue_for(path, before)["issueId"], "old")
             self.assertEqual(previous_issue_for(path, after)["issueId"], "new")
+
+    def test_critical_source_failure_degrades_even_with_high_success_rate(self):
+        now = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
+        item = {
+            "_published": now,
+            "sourceTier": "industry",
+            "imageUrl": "",
+            "title": "中文标题",
+            "citations": [{"sourceUrl": "https://example.com"}],
+            "sourceUrl": "https://example.com",
+        }
+        statuses = [
+            {
+                "id": f"ok-{index}",
+                "name": f"OK {index}",
+                "ok": True,
+                "kept": 1,
+                "durationMs": 100,
+                "weight": 70,
+                "error": "",
+            }
+            for index in range(9)
+        ]
+        statuses.append(
+            {
+                "id": "critical",
+                "name": "Critical",
+                "ok": False,
+                "kept": 0,
+                "durationMs": 100,
+                "weight": 95,
+                "error": "timeout",
+            }
+        )
+        quality = make_quality("boardgame", [item], statuses, now, 72)
+        self.assertEqual(quality["status"], "degraded")
+        self.assertEqual(len(quality["criticalFailures"]), 1)
 
 
 if __name__ == "__main__":
