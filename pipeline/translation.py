@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import os
 import re
+import sys
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
@@ -189,8 +191,19 @@ def translate_many(texts: List[str]) -> List[str]:
                 translated = polish_translation(web_results[index], raw)
             if not translated or not has_chinese(translated):
                 translated = _offline_translate(raw)
+            if not translated or not has_chinese(translated):
+                # Retry once: hosted runners occasionally fail transient tokenizer/model initialization.
+                time.sleep(0.35)
+                retry_web = _google_batch([raw])
+                if retry_web and retry_web[0]:
+                    translated = polish_translation(retry_web[0], raw)
+                else:
+                    translated = _offline_translate(raw)
             if translated and not has_chinese(translated):
                 translated = f"{translated}（中文说明）"
+            if not translated or not has_chinese(translated):
+                print(f"[warn] translation unavailable; keeping bilingual safety marker for: {raw[:100]}", file=sys.stderr)
+                translated = f"（自动译文暂不可用，保留原文供核对）{raw}"
             results[raw] = translated
             if translated:
                 _MEMORY_CACHE[raw] = translated
