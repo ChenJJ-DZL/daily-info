@@ -1066,6 +1066,7 @@ def main() -> int:
             )
             boards_out[board] = {
                 **copy.deepcopy(fallback_board),
+                "quality": quality,
                 "status": "degraded",
                 "carriedForward": True,
                 "carryReason": carry_reason,
