@@ -429,6 +429,39 @@
           "status": "degraded"
         }
       }
+    },
+    {
+      "runAt": "2026-12-22T17:15:43Z",
+      "publishAt": "2026-12-22T17:15:43Z",
+      "mode": "manual",
+      "sourceFetched": 24,
+      "sourceTotal": 26,
+      "boards": {
+        "ai": {
+          "items": 90,
+          "sourcesFetched": 13,
+          "sourcesTotal": 13,
+          "newestItemAgeHours": 0.56,
+          "freshWithin24h": 39,
+          "status": "ok"
+        },
+        "furniture": {
+          "items": 45,
+          "sourcesFetched": 6,
+          "sourcesTotal": 6,
+          "newestItemAgeHours": 3.26,
+          "freshWithin24h": 3,
+          "status": "ok"
+        },
+        "boardgame": {
+          "items": 65,
+          "sourcesFetched": 5,
+          "sourcesTotal": 7,
+          "newestItemAgeHours": 0.26,
+          "freshWithin24h": 9,
+          "status": "degraded"
+        }
+      }
     }
   ]
 }
