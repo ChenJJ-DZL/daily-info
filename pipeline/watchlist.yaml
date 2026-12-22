@@ -1,0 +1,22 @@
+ai:
+  - OpenAI
+  - Anthropic
+  - Claude
+  - Gemini
+  - Codex
+  - Muse
+furniture:
+  - 床垫
+  - 寝具
+  - 宜家
+  - 慕思
+  - 家具
+  - 出口
+  - 召回
+boardgame:
+  - DICE CON
+  - BGM
+  - 众筹
+  - Kickstarter
+  - Gamefound
+  - 展会
