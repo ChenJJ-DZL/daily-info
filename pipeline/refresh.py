@@ -23,6 +23,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 
 import feedparser
+import ftfy
 import requests
 import yaml
 from bs4 import BeautifulSoup
@@ -193,7 +194,7 @@ def strip_html(value: str, limit: int = 900) -> str:
         text = soup.get_text(" ", strip=True)
     else:
         text = decoded
-    text = SPACE_RE.sub(" ", text).strip()
+    text = ftfy.fix_text(SPACE_RE.sub(" ", text).strip())
     text = re.sub(
         r"\s*(The post .+? appeared first on .+?\.|Continue reading\.{0,3}|Read more\.{0,3})\s*$",
         "",

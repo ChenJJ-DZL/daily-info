@@ -12,6 +12,7 @@ from refresh import (
     dedupe_items,
     make_conclusions,
     previous_issue_for,
+    strip_html,
 )
 
 
@@ -19,6 +20,9 @@ class RefreshPipelineTests(unittest.TestCase):
     def test_canonicalize_removes_tracking_and_fragment(self):
         url = "http://Example.com/news/item/?utm_source=x&a=1&fbclid=y#section"
         self.assertEqual(canonicalize_url(url), "https://example.com/news/item?a=1")
+
+    def test_strip_html_repairs_common_mojibake(self):
+        self.assertEqual(strip_html("<p>agentâ€”combining</p>"), "agent—combining")
 
     def test_classification_uses_headline_context(self):
         source = {"tier": "industry"}
