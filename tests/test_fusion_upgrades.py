@@ -32,6 +32,9 @@ class TestFusionUpgrades(unittest.TestCase):
     def test_boardgame_non_rule_news_filter(self) -> None:
         self.assertIsNotNone(NON_RULE_NEWS_RE.search("卡游新品奥特曼卡盲盒发售"))
         self.assertIsNotNone(NON_RULE_NEWS_RE.search("PSA 10 sports cards auction record"))
+        self.assertIsNotNone(NON_RULE_NEWS_RE.search("Preview: Inhyuk Lee's 'Street-Verse Winter' Variant Covers"))
+        self.assertIsNotNone(NON_RULE_NEWS_RE.search("Marvel Comics announces a new graphic novel"))
+        self.assertIsNotNone(NON_RULE_NEWS_RE.search("Comics Compendia Continue in Summer 2027"))
         self.assertIsNone(NON_RULE_NEWS_RE.search("Asmodee announces new Euro strategy board game"))
 
     def test_furniture_recruitment_filter(self) -> None:
@@ -228,6 +231,10 @@ class TestFusionUpgrades(unittest.TestCase):
         )
         self.assertIsNotNone(gtm)
         self.assertEqual([l["id"] for l in gtm["layers"]], ["decision", "demand", "competitor", "channel", "brands"])
+        self.assertTrue(all(layer.get("detail") for layer in gtm["layers"][:4]))
+        decision_layer = next(layer for layer in gtm["layers"] if layer["id"] == "decision")
+        self.assertIn("优先机会", decision_layer["detail"])
+        self.assertIn("优先风险", decision_layer["detail"])
 
         rev_block = _build_amazon_review_momentum_block(
             [{"items": [{"rank": 1, "name": "A", "meta": "★4.8 · 12,500评", "url": "https://amazon.com/dp/A"}]}],

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +12,7 @@ from .config import DATA_DIR
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CITE_RE = re.compile(r"\[(\d+)\]")
+BEIJING_TZ = timezone(timedelta(hours=8))
 
 
 def _ensure_dirs() -> None:
@@ -20,13 +21,15 @@ def _ensure_dirs() -> None:
 
 
 def today_date_str() -> str:
-    """Return local YYYY-MM-DD date string."""
-    return datetime.now().strftime("%Y-%m-%d")
+    """Return YYYY-MM-DD in Beijing time (matches the publication schedule)."""
+    return datetime.now(BEIJING_TZ).strftime("%Y-%m-%d")
 
 
 def format_display_updated_at(dt: datetime | None = None) -> str:
-    """Format timestamp to match Muse UI (`YYYY年MM月DD日 HH:MM`)."""
-    now = dt or datetime.now()
+    """Format timestamp to match Muse UI (`YYYY年MM月DD日 HH:MM`) in Beijing time."""
+    now = dt or datetime.now(BEIJING_TZ)
+    if now.tzinfo is not None:
+        now = now.astimezone(BEIJING_TZ)
     return now.strftime("%Y年%m月%d日 %H:%M")
 
 

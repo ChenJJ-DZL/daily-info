@@ -201,6 +201,7 @@ def build_static_bundle(out_dir: Path, max_dates: int = 14) -> dict:
         )
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     (out_dir / "data.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
     app_js = (WEB_DIR / "app.js").read_text(encoding="utf-8")

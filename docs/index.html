@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日资讯</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <div class="page-layout">
+        <!-- Top Status & Actions Bar -->
+        <header class="top-header narrow-block">
+          <div class="header-left">
+            <div class="date-row">
+              <div class="date-switcher" id="dateSwitcher">
+                <button
+                  type="button"
+                  class="date-nav-btn"
+                  id="prevDateBtn"
+                  title="上一日"
+                  aria-label="上一日"
+                >
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M10 3.5L5.5 8L10 12.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="status-pill"
+                  id="datePillBtn"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span id="dateUnreadText">加载中...</span>
+                  <svg class="caret-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4.5 6.2L8 9.8L11.5 6.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="date-nav-btn"
+                  id="nextDateBtn"
+                  title="下一日"
+                  aria-label="下一日"
+                >
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="date-dropdown hidden" id="dateDropdown" role="listbox" aria-label="历史日期切换"></div>
+              </div>
+            </div>
+            <div class="meta-row">
+              <div class="updated-meta" id="updatedMeta">已更新 · --</div>
+              <button type="button" class="health-pill hidden" id="healthPillBtn" aria-expanded="false">信源状态</button>
+            </div>
+          </div>
+
+          <button type="button" class="refresh-btn" id="refreshAllBtn">
+            <svg class="refresh-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path
+                d="M16.25 10a6.25 6.25 0 1 1-1.6-4.18M16.25 3.75v2.75h-2.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span id="refreshBtnText">刷新全部</span>
+          </button>
+        </header>
+
+        <!-- Collapsible Source Health Drawer -->
+        <section class="panel-card health-drawer narrow-block hidden" id="healthDrawer" aria-label="信源健康自检">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">信源健康自检</h2>
+              <span class="count-chip" id="healthDrawerSummary">--</span>
+            </div>
+            <button type="button" class="ghost-btn" id="closeHealthBtn">收起</button>
+          </div>
+          <div class="audit-coverage-grid" id="healthAuditGrid"></div>
+          <div class="health-table-wrap">
+            <table class="health-table">
+              <thead>
+                <tr>
+                  <th>信源</th>
+                  <th>板块</th>
+                  <th>层级</th>
+                  <th>状态</th>
+                  <th>条数</th>
+                  <th>耗时</th>
+                </tr>
+              </thead>
+              <tbody id="healthTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Sentinel for sticky tab elevation -->
+        <div class="tabs-sentinel narrow-block" id="tabsSentinel" aria-hidden="true"></div>
+
+        <!-- Sticky Category Segmented Tabs (Direct child of page-layout so it stays sticky all the way down) -->
+        <nav class="tabs-bar narrow-block" id="tabsBar" aria-label="资讯板块"></nav>
+
+        <!-- Mint-Green Conclusion Card (1:1 Muse Style) -->
+        <section class="conclusion-card narrow-block" id="conclusionCard" aria-labelledby="conclusionHeading">
+          <div class="conclusion-header">
+            <h1 class="conclusion-title" id="conclusionHeading">今日结论</h1>
+            <span class="conclusion-hint">上标为出处，点击跳转原文</span>
+          </div>
+          <div class="degraded-banner hidden" id="degradedBanner" role="status"></div>
+          <ol class="conclusion-list" id="conclusionList"></ol>
+        </section>
+
+        <!-- Compact Original Citations Index -->
+        <section class="panel-card citations-panel narrow-block" id="citationsCard" aria-labelledby="citationsHeading">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title" id="citationsHeading">原文引用列表</h2>
+              <span class="count-chip" id="citationsCount">0</span>
+            </div>
+            <button type="button" class="ghost-btn" id="toggleCitationsBtn">收起</button>
+          </div>
+          <div class="citations-list" id="citationsList"></div>
+        </section>
+
+        <!-- 4-Column Historical & 365-Day New TOP20 Rankings (Furniture & Boardgame Only) -->
+        <section class="panel-card rankings-section hidden" id="rankingsSection" aria-labelledby="rankingsHeading">
+          <div class="panel-header rankings-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title" id="rankingsHeading">历史 TOP20 榜单</h2>
+              <span class="rankings-def-hint">total：上市至今累计 ｜ New：近 365 天上市新品</span>
+            </div>
+            <div class="rankings-nav-controls">
+              <div class="rankings-jump-pills" id="rankingsJumpPills"></div>
+              <div class="rankings-arrows">
+                <button type="button" class="date-nav-btn" id="rankingsPrevBtn" title="向左滑动榜单" aria-label="向左滑动榜单">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M10 3.5L5.5 8L10 12.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="date-nav-btn" id="rankingsNextBtn" title="向右滑动榜单" aria-label="向右滑动榜单">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="rankings-meta-bar hidden" id="rankingsMetaBar">
+            <div class="rankings-scope-pills" id="rankingsScopePills"></div>
+            <span class="rankings-source-note" id="rankingsSourceNote"></span>
+          </div>
+          <div class="rankings-track" id="rankingsTrack"></div>
+          <div class="retail-trends-wrap hidden" id="retailTrendsWrap">
+            <div class="retail-trends-head">
+              <h3 class="retail-trends-title">渠道样本 · 全球零售与社区风向</h3>
+              <span class="rankings-def-hint">各榜仅公布排位或热度，量纲不同只作渠道对照，不代表市场总量（不与众筹人民币销额混排）</span>
+            </div>
+            <div class="retail-trends-grid" id="retailTrendsGrid"></div>
+          </div>
+        </section>
+
+        <!-- Rule-Based 5-Layer GTM Decision Board (Furniture & Boardgame) -->
+        <section class="panel-card narrow-block hidden" id="gtmSection" aria-labelledby="gtmHeading">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title" id="gtmHeading">GTM 决策建议看板</h2>
+              <span class="count-chip">总结 + 建议</span>
+            </div>
+            <button type="button" class="ghost-btn" id="toggleGtmBtn">展开详情</button>
+          </div>
+          <div class="gtm-layer-tabs" id="gtmLayerTabs" role="tablist" aria-label="GTM 分层视角"></div>
+          <div id="gtmBody"></div>
+        </section>
+
+        <!-- Unread / All Feed Stream -->
+        <section class="panel-card narrow-block" id="feedCard" aria-labelledby="feedHeading">
+          <div class="panel-header feed-toolbar">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title" id="feedHeading">全部未读资讯信息流</h2>
+              <span class="count-chip" id="feedVisibleCount">0</span>
+            </div>
+
+            <div class="feed-controls">
+              <div class="filter-pills" role="group" aria-label="阅读状态筛选">
+                <button type="button" class="filter-pill active" data-filter="unread">
+                  未读 <span id="filterUnreadCount">0</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="all">
+                  全部 <span id="filterAllCount">0</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="read">
+                  已读 <span id="filterReadCount">0</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="bookmarked">
+                  ★ 收藏 <span id="filterBookmarkedCount">0</span>
+                </button>
+              </div>
+              <button type="button" class="ghost-btn" id="markAllReadBtn">全部标为已读</button>
+            </div>
+          </div>
+
+          <div class="feed-subbar">
+            <div class="topic-pills" id="feedTopicPills"></div>
+            <div class="local-watch-box">
+              <input
+                type="text"
+                id="localWatchInput"
+                class="watch-input"
+                placeholder="+ 关注词（回车高亮）"
+                autocomplete="off"
+              />
+              <div class="watch-chips" id="localWatchChips"></div>
+            </div>
+          </div>
+
+          <div class="search-row">
+            <input
+              type="search"
+              id="feedSearchInput"
+              class="search-input"
+              placeholder="过滤信息流标题、中文译文、来源或关键词..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="feed-list" id="feedList"></div>
+
+          <div class="load-more-wrap hidden" id="loadMoreWrap">
+            <button type="button" class="ghost-btn" id="loadMoreBtn">加载更多资讯</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom-Right Floating Tools: Word-Style Page Find & Back To Top -->
+    <div class="floating-dock" id="floatingDock">
+      <div class="page-find-panel hidden" id="pageFindPanel" role="dialog" aria-label="页面内查找">
+        <div class="find-input-wrap">
+          <svg class="find-icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="9" r="5.5" />
+            <path d="M13.2 13.2L17 17" stroke-linecap="round" />
+          </svg>
+          <input
+            type="text"
+            id="pageFindInput"
+            class="find-input"
+            placeholder="页面内查找（Word 模式）..."
+            autocomplete="off"
+          />
+          <span class="find-counter" id="pageFindCounter">0 / 0</span>
+        </div>
+        <div class="find-actions">
+          <button type="button" class="find-nav-btn" id="pageFindPrevBtn" title="上一个 (Shift+Enter)" aria-label="上一个匹配">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3.5 10L8 5.5L12.5 10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="find-nav-btn" id="pageFindNextBtn" title="下一个 (Enter)" aria-label="下一个匹配">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="find-nav-btn" id="pageFindCloseBtn" title="关闭并清除高亮 (Esc)" aria-label="关闭查找">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4L12 12M12 4L4 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="fab-row">
+        <button type="button" class="fab-btn" id="pageFindTriggerBtn" title="页面内查找">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="9" r="5.5" />
+            <path d="M13.2 13.2L17 17" stroke-linecap="round" />
+          </svg>
+          <span>页面查找</span>
+        </button>
+        <button type="button" class="fab-btn fab-top" id="backToTopBtn" title="回到顶部" aria-label="回到顶部">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M10 15.5V4.5M5 9.5L10 4.5L15 9.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>回到顶部</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Citation Preview Tooltip -->
+    <div class="cite-tooltip hidden" id="citeTooltip" role="tooltip"></div>
+
+    <!-- Status Toast -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="static-adapter.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

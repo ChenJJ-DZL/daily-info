@@ -383,6 +383,19 @@ sources:
     priority: P0
     url: https://icv2.com/
     feed_url: https://icv2.com/rss
+    exclude_keywords:
+      - variant cover
+      - variant covers
+      - comic book
+      - comic books
+      - comic
+      - comics
+      - covers
+      - graphic novel
+      - action figure
+      - collectible statue
+      - marvel comics
+      - dc comics
 
   - id: wericmartin
     category: boardgame

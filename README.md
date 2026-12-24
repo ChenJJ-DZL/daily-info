@@ -2,6 +2,9 @@
 
 An open-source, **model-agnostic** and **harness-agnostic** personal daily industry briefing dashboard, faithfully styled after the Muse "每日资讯" workspace layout.
 
+- **Public GitHub Pages site**: <https://chenjj-dzl.github.io/daily-info/>
+- **Cloud automation**: `.github/workflows/refresh.yml` runs every Tuesday/Friday at 06:00 Beijing time (`0 22 * * 1,4` UTC), refreshes public rankings + news, runs tests, exports the static bundle to `docs/`, and pushes it for Pages deployment.
+
 - **Zero LLM Lock-in**: Pluggable summarizer adapters for any OpenAI-compatible API (OpenAI, DeepSeek, Ark, OpenRouter, Ollama, LM Studio, vLLM), Anthropic Claude, Google Gemini, external CLI/agent commands, or deterministic zero-LLM extractive mode.
 - **Harness-Native Workflow**: Any AI coding harness (Antigravity, Claude Code, Codex, OpenCode, Cursor) can run `fetch -> export-prompt -> summarize -> validate` using `AGENTS.md` and `schemas/digest.schema.json`.
 - **1:1 Interactive Web UI**:
@@ -64,6 +67,19 @@ Or let any AI agent harness follow [AGENTS.md](AGENTS.md) directly.
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## GitHub Pages 静态发布
+
+仓库的 GitHub Pages Source 为 `main` 分支的 `/docs` 目录。云端工作流会自动执行：
+
+1. 运行全部单元测试；
+2. `python cli.py fetch-rankings --category all` 更新可公开获取的榜单与零售趋势（失败时保留旧快照）；
+3. `python cli.py refresh --provider extractive` 抓取新闻、生成简报、补齐双语翻译并执行降级保护；
+4. `python cli.py validate` 校验引用与结构；
+5. `python cli.py export-static --out docs --max-dates 14` 导出严格双语门禁的静态快照、localStorage 阅读状态适配器及 `.nojekyll`；
+6. 自动提交 `data/digests`、`data/rankings`、`docs/` 并推送上线。
+
+所有日期标签统一使用北京时间（UTC+8），即使 GitHub Actions runner 运行在 UTC，也不会把周二 06:00 的更新写成周一日期。线上页面的收藏、已读和本地关注词保存在访客自己的浏览器；静态版不执行后台抓取，点击“刷新全部”会提示需要由云端工作流更新快照。
 
 ## Windows Scheduled Refresh
 

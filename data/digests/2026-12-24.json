@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T13:38:36.084317+00:00",
-  "display_updated_at": "2026年12月24日 22:38",
+  "updated_at": "2026-12-24T15:49:48.663479+00:00",
+  "display_updated_at": "2026年12月24日 23:49",
   "generator": {
     "provider": "extractive",
     "model": "deterministic-fallback"
@@ -25,19 +25,19 @@
         },
         {
           "index": 4,
-          "text": "Google DeepMind Blog：为AI 智能体带来实时安全监督 — 对 Google DeepMind 内置安全监督智能体的早期评估。 [4]"
+          "text": "Claude Code Releases：版本发布 v2.1.354 — 更改内容 添加了 Claude Opus 5.6 ( claude-opus-5-6 )，现在是大多数计划和提供商的默认 Opus 模型 — 1M 上下文，每个 Mtok 4 美元/20 美元 添加了 Claude Sonnet 5.6 ( claude-sonnet-5-6 )，现在是大多数计划和提供商的默认 Sonnet 模型… [4]"
         },
         {
           "index": 5,
-          "text": "Claude Code Releases：版本发布 v2.1.354 — 更改内容 添加了 Claude Opus 5.6 ( claude-opus-5-6 )，现在是大多数计划和提供商的默认 Opus 模型 — 1M 上下文，每个 Mtok 4 美元/20 美元 添加了 Claude Sonnet 5.6 ( claude-sonnet-5-6 )，现在是大多数计划和提供商的默认 Sonnet 模型… [5]"
+          "text": "Claude Code Releases：版本发布 v2.1.353 — 更改内容 MCP 服务器的技能现在普遍可用 在 claude -p --output-format json 中添加了 previous_results：当后台工作开始另一个回合时，先前回合的答案 添加了 ctrl+x d 以拒绝被阻止的站点或 co… [5]"
         },
         {
           "index": 6,
-          "text": "Claude Code Releases：版本发布 v2.1.353 — 更改内容 MCP 服务器的技能现在普遍可用 在 claude -p --output-format json 中添加了 previous_results：当后台工作开始另一个回合时，先前回合的答案 添加了 ctrl+x d 以拒绝被阻止的站点或 co… [6]"
+          "text": "Gemini CLI Releases：发布 v0.76.0-nightly.20261218.gd2cc59adf — 更改内容修复（核心）：MCP 发现错误快速失败并单独发现超时（@urielefrenvirtusa 在 #30835 中）修复（核心）：在 #30893 中 @ssabat94 强制执行工具输出字节上限 JSON 转义的 UTF-8 长度修复（核心）：尊重设置... [6]"
         },
         {
           "index": 7,
-          "text": "Gemini CLI Releases：发布 v0.76.0-nightly.20261218.gd2cc59adf — 更改内容修复（核心）：MCP 发现错误快速失败并单独发现超时（@urielefrenvirtusa 在 #30835 中）修复（核心）：在 #30893 中 @ssabat94 强制执行工具输出字节上限 JSON 转义的 UTF-8 长度修复（核心）：尊重设置... [7]"
+          "text": "Gemini CLI Releases：发布 v0.75.0-preview.1 — 更改内容修复（补丁）：cherry-pick 34a994f 到 release/v0.75.0-preview.0-pr-30864 来修补版本 v0.75.0-preview.0 并由 @gemini-cli-robot 在 #30907 完整变更日志中创建版本 0.75.0-preview.1： v0.75.0-预览版.0...v0.75.0-预览版... [7]"
         }
       ],
       "citations": [
@@ -73,16 +73,6 @@
         },
         {
           "id": 4,
-          "title": "Bringing real-time security oversight to AI agents",
-          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-          "source": "Google DeepMind Blog",
-          "published_at": "2026-12-22T14:02:46+00:00",
-          "tier": "T1",
-          "item_id": "8e954ce0b66a9038",
-          "title_zh": "为AI 智能体带来实时安全监督"
-        },
-        {
-          "id": 5,
           "title": "v2.1.354",
           "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
           "source": "Claude Code Releases",
@@ -92,7 +82,7 @@
           "title_zh": "版本发布 v2.1.354"
         },
         {
-          "id": 6,
+          "id": 5,
           "title": "v2.1.353",
           "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
           "source": "Claude Code Releases",
@@ -102,7 +92,7 @@
           "title_zh": "版本发布 v2.1.353"
         },
         {
-          "id": 7,
+          "id": 6,
           "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
           "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf",
           "source": "Gemini CLI Releases",
@@ -110,23 +100,105 @@
           "tier": "T1",
           "item_id": "1cf0e6a71e28ba19",
           "title_zh": "发布 v0.76.0-nightly.20261218.gd2cc59adf"
+        },
+        {
+          "id": 7,
+          "title": "Release v0.75.0-preview.1",
+          "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.1",
+          "source": "Gemini CLI Releases",
+          "published_at": "2026-12-17T20:53:56+00:00",
+          "tier": "T1",
+          "item_id": "b591d14908988232",
+          "title_zh": "发布 v0.75.0-preview.1"
         }
       ],
       "items": [
         {
-          "id": "8aa3e6acd9db2c49",
-          "title": "rust-v0.181.0-alpha.16",
+          "id": "d73baecdabe5adde",
+          "title": "rust-v0.181.0-alpha.17",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.17",
+          "source": "OpenAI Codex Releases",
+          "source_id": "codex-releases",
+          "category": "ai",
+          "tier": "T1",
+          "priority": "P1",
+          "published_at": "2026-12-24T15:15:59+00:00",
+          "summary": "Release 0.181.0-alpha.17",
+          "tags": [],
+          "title_zh": "铁锈-v0.181.0-alpha.17",
+          "summary_zh": "版本 0.181.0-alpha.17",
+          "topic": "industry",
+          "topic_label": "行业/生态"
+        },
+        {
+          "id": "23c690b562c9d92e",
+          "title": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
+          "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
+          "source": "The Decoder",
+          "source_id": "the-decoder",
+          "category": "ai",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-24T15:01:33+00:00",
+          "summary": "Claude Code creator Boris Cherny does 95% of his work in the cloud. Instead of spelling out every step, he hands off entire chunks of work to independent sessions running in auto mode. At Anthropic, Claude now handles most code reviews and…",
+          "tags": [
+            "Watchlist"
+          ],
+          "title_zh": "Claude Code 的创建者 Boris Cherny 如何改变他使用自己的工具的工作方式",
+          "summary_zh": "Claude Code 的创建者 Boris Cherny 95% 的工作在云端完成。他没有详细说明每个步骤，而是将整个工作块交给在自动模式下运行的独立会话。在 Anthropic，克劳德现在处理大部分代码审查和……",
+          "topic": "harness",
+          "topic_label": "Harness/工具"
+        },
+        {
+          "id": "49ad025a1f9196aa",
+          "title": "Popular to-do app Things now works with ChatGPT and Claude",
+          "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+          "source": "TechCrunch AI",
+          "source_id": "techcrunch-ai",
+          "category": "ai",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-24T15:00:00+00:00",
+          "summary": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
+          "tags": [
+            "Watchlist"
+          ],
+          "title_zh": "流行的待办事项应用 Things 现在可与 ChatGPT 和 Claude 配合使用",
+          "summary_zh": "用户现在可以要求他们喜欢的人工智能助手在 Things 中创建待办事项、组织项目和管理日程安排。",
+          "topic": "model",
+          "topic_label": "模型发布"
+        },
+        {
+          "id": "0a9d0fe10dd1521a",
+          "title": "0.181.0-alpha.16",
           "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.16",
           "source": "OpenAI Codex Releases",
           "source_id": "codex-releases",
           "category": "ai",
           "tier": "T1",
           "priority": "P1",
-          "published_at": "2026-12-24T13:34:39+00:00",
+          "published_at": "2026-12-24T14:59:09+00:00",
           "summary": "Release 0.181.0-alpha.16",
           "tags": [],
-          "title_zh": "铁锈-v0.181.0-alpha.16",
+          "title_zh": "版本发布 0.181.0-alpha.16",
           "summary_zh": "版本 0.181.0-alpha.16",
+          "topic": "industry",
+          "topic_label": "行业/生态"
+        },
+        {
+          "id": "84a9d30bff57ed59",
+          "title": "Loyal Puli 1.5",
+          "url": "https://loyal.ai/puli1.5",
+          "source": "Hacker News AI (Algolia)",
+          "source_id": "hn-algolia-ai",
+          "category": "ai",
+          "tier": "T3",
+          "priority": "P1",
+          "published_at": "2026-12-24T13:33:24+00:00",
+          "summary": "Hacker News discussion (78 points, 24 comments).",
+          "tags": [],
+          "title_zh": "忠诚埔里1.5",
+          "summary_zh": "黑客新闻讨论（78 分，24 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -176,10 +248,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-24T11:33:09+00:00",
-          "summary": "Hacker News discussion (277 points, 183 comments).",
+          "summary": "Hacker News discussion (554 points, 335 comments).",
           "tags": [],
           "title_zh": "黄仁勋表示英伟达现在将成为一家前沿人工智能模型公司",
-          "summary_zh": "黑客新闻讨论（277 分，183 条评论）。",
+          "summary_zh": "黑客新闻讨论（554 点，335 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -212,10 +284,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-24T11:16:44+00:00",
-          "summary": "Hacker News discussion (13 points, 3 comments).",
+          "summary": "Hacker News discussion (17 points, 5 comments).",
           "tags": [],
           "title_zh": "随着成本飙升，麦肯锡遏制顾问“盲目”的人工智能支出",
-          "summary_zh": "黑客新闻讨论（13 分，3 条评论）。",
+          "summary_zh": "黑客新闻讨论（17 分，5 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -486,10 +558,10 @@
           "published_at": "2026-12-24T03:55:01+00:00",
           "summary": "What's changed Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf * , instead of asking or refusing",
           "tags": [],
+          "title_zh": "版本发布 v2.1.358",
           "summary_zh": "Windows 的变化：改进了自动模式，以检查 Git Bash 中未写出目标的 rm，例如 cd out && rm -rf *，而不是询问或拒绝",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 v2.1.358"
+          "topic_label": "行业/生态"
         },
         {
           "id": "5e439c2afd41aef2",
@@ -503,10 +575,10 @@
           "published_at": "2026-12-24T03:38:00+00:00",
           "summary": "Release 0.181.0-alpha.15",
           "tags": [],
+          "title_zh": "版本发布 0.181.0-alpha.15",
           "summary_zh": "版本 0.181.0-alpha.15",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.15"
+          "topic_label": "行业/生态"
         },
         {
           "id": "7ff56a4bdf60b8a1",
@@ -537,10 +609,10 @@
           "published_at": "2026-12-24T01:44:05+00:00",
           "summary": "Release 0.181.0-alpha.14",
           "tags": [],
+          "title_zh": "版本发布 0.181.0-alpha.14",
           "summary_zh": "版本 0.181.0-alpha.14",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.14"
+          "topic_label": "行业/生态"
         },
         {
           "id": "0b9fbd21abe946eb",
@@ -569,10 +641,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T23:51:07+00:00",
-          "summary": "Hacker News discussion (407 points, 143 comments).",
+          "summary": "Hacker News discussion (444 points, 161 comments).",
           "tags": [],
           "title_zh": "Neon 与 Opus：我们测量了基准无法告诉您的内容",
-          "summary_zh": "黑客新闻讨论（407 分，143 条评论）。",
+          "summary_zh": "黑客新闻讨论（444 分，161 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -588,10 +660,10 @@
           "published_at": "2026-12-23T23:48:49+00:00",
           "summary": "Release 0.181.0-alpha.13",
           "tags": [],
+          "title_zh": "版本发布 0.181.0-alpha.13",
           "summary_zh": "版本 0.181.0-alpha.13",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.13"
+          "topic_label": "行业/生态"
         },
         {
           "id": "f31522761d923515",
@@ -656,10 +728,10 @@
           "published_at": "2026-12-23T21:22:12+00:00",
           "summary": "Release 0.181.0-alpha.12",
           "tags": [],
+          "title_zh": "版本发布 0.181.0-alpha.12",
           "summary_zh": "版本 0.181.0-alpha.12",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.12"
+          "topic_label": "行业/生态"
         },
         {
           "id": "5ac0ed484561d563",
@@ -688,12 +760,12 @@
           "tier": "T3",
           "priority": "P0",
           "published_at": "2026-12-23T20:58:30+00:00",
-          "summary": "Hacker News discussion (98 points, 90 comments).",
+          "summary": "Hacker News discussion (99 points, 92 comments).",
           "tags": [
             "Watchlist"
           ],
           "title_zh": "Anthropic 的 AI 代理“影子公司”",
-          "summary_zh": "黑客新闻讨论（98 分，90 条评论）。",
+          "summary_zh": "黑客新闻讨论（99 分，92 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -707,10 +779,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T20:41:53+00:00",
-          "summary": "Hacker News discussion (86 points, 38 comments).",
+          "summary": "Hacker News discussion (88 points, 38 comments).",
           "tags": [],
           "title_zh": "工程困惑",
-          "summary_zh": "黑客新闻讨论（86 分，38 条评论）。",
+          "summary_zh": "黑客新闻讨论（88 分，38 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -724,10 +796,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T20:32:09+00:00",
-          "summary": "Hacker News discussion (31 points, 8 comments).",
+          "summary": "Hacker News discussion (33 points, 8 comments).",
           "tags": [],
           "title_zh": "英国司法机构亲自分享人工智能提示诉讼当事人",
-          "summary_zh": "黑客新闻讨论（31 分，8 条评论）。",
+          "summary_zh": "黑客新闻讨论（33 分，8 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -746,7 +818,7 @@
             "Watchlist"
           ],
           "title_zh": "Anthropic 的AI 智能体“影子公司”表明，未来的工作可能会变得多么奇怪",
-          "summary_zh": "Anthropic 公司可扩展监督主管塞缪尔·马克斯 (Samuel Marks) 表示，几个月来没有一名员工编写自己的代码。相反，大量的代理负责处理大部分工作。代理之间每天交换更多的消息......",
+          "summary_zh": "Anthropic 公司可扩展监督主管塞缪尔·马克斯 (Samuel Marks) 表示，几个月来没有一名员工编写自己的代码。相反，大量的代理处理了大部分工作。代理之间每天交换更多的消息......",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -760,12 +832,12 @@
           "tier": "T3",
           "priority": "P0",
           "published_at": "2026-12-23T19:56:25+00:00",
-          "summary": "Hacker News discussion (191 points, 90 comments).",
+          "summary": "Hacker News discussion (197 points, 93 comments).",
           "tags": [
             "Watchlist"
           ],
           "title_zh": "AI 代理沙箱的 Firecracker 与 GVisor",
-          "summary_zh": "黑客新闻讨论（191 分，90 条评论）。",
+          "summary_zh": "黑客新闻讨论（197 分，93 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -779,12 +851,12 @@
           "tier": "T3",
           "priority": "P0",
           "published_at": "2026-12-23T19:56:05+00:00",
-          "summary": "Hacker News discussion (40 points, 34 comments).",
+          "summary": "Hacker News discussion (40 points, 35 comments).",
           "tags": [
             "Watchlist"
           ],
           "title_zh": "询问 HN：您如何通过 Agentic 编码保持理智？",
-          "summary_zh": "黑客新闻讨论（40 分，34 条评论）。",
+          "summary_zh": "黑客新闻讨论（40 分，35 条评论）。",
           "topic": "harness",
           "topic_label": "Harness/工具"
         },
@@ -817,10 +889,10 @@
           "published_at": "2026-12-23T19:37:49+00:00",
           "summary": "Release 0.181.0-alpha.11",
           "tags": [],
+          "title_zh": "版本发布 0.181.0-alpha.11",
           "summary_zh": "版本 0.181.0-alpha.11",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.11"
+          "topic_label": "行业/生态"
         },
         {
           "id": "99c1e33d7451d5be",
@@ -849,10 +921,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T19:17:53+00:00",
-          "summary": "Hacker News discussion (12 points, 3 comments).",
+          "summary": "Hacker News discussion (13 points, 3 comments).",
           "tags": [],
           "title_zh": "美国国家安全局希望监管揭示加密弱点的数学研究",
-          "summary_zh": "黑客新闻讨论（12 分，3 条评论）。",
+          "summary_zh": "黑客新闻讨论（13 分，3 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -953,10 +1025,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T17:46:50+00:00",
-          "summary": "Hacker News discussion (459 points, 213 comments).",
+          "summary": "Hacker News discussion (471 points, 222 comments).",
           "tags": [],
           "title_zh": "Show HN：跟踪 HN 对 AI 实验室及其模型的情绪",
-          "summary_zh": "黑客新闻讨论（459 分，213 条评论）。",
+          "summary_zh": "黑客新闻讨论（471 分，222 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1040,8 +1112,8 @@
           "published_at": "2026-12-23T16:42:13+00:00",
           "summary": "Using AI to code your own custom apps is slowly taking off, and now there's a phone that lets you vibe-code almost all of its software. The $99 Violet Phone from Immortal Protocols is designed to offer an alternative to established operati…",
           "tags": [],
-          "title_zh": "这款 99 美元的手机配备了可振动编码的操作系统",
-          "summary_zh": "使用人工智能来编写自己的自定义应用程序正在慢慢兴起，现在有一款手机可以让您对其几乎所有软件进行振动编码。 Immortal Protocols 推出的售价 99 美元的紫罗兰手机旨在为现有运营商提供替代方案……",
+          "title_zh": "这款 99 美元的手机配备了可氛围编程的操作系统",
+          "summary_zh": "使用人工智能来编写自己的自定义应用程序正在慢慢兴起，现在有一款手机可以让您对其几乎所有软件进行氛围编程。 Immortal Protocols 推出的售价 99 美元的紫罗兰手机旨在为现有运营商提供替代方案……",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1057,10 +1129,10 @@
           "published_at": "2026-12-23T16:25:12+00:00",
           "summary": "Release 0.181.0-alpha.10",
           "tags": [],
+          "title_zh": "版本发布 0.181.0-alpha.10",
           "summary_zh": "版本 0.181.0-alpha.10",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.10"
+          "topic_label": "行业/生态"
         },
         {
           "id": "fc499c73422ff55a",
@@ -1182,10 +1254,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T14:39:11+00:00",
-          "summary": "Hacker News discussion (33 points, 2 comments).",
+          "summary": "Hacker News discussion (35 points, 2 comments).",
           "tags": [],
           "title_zh": "我花了三个月的时间调查 Pangram 的误报",
-          "summary_zh": "黑客新闻讨论（33 分，2 条评论）。",
+          "summary_zh": "黑客新闻讨论（35 分，2 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1265,10 +1337,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T14:00:19+00:00",
-          "summary": "Hacker News discussion (336 points, 383 comments).",
+          "summary": "Hacker News discussion (340 points, 392 comments).",
           "tags": [],
           "title_zh": "空军击落疑似侵犯芬兰领空的无人机",
-          "summary_zh": "黑客新闻讨论（336 点，383 条评论）。",
+          "summary_zh": "黑客新闻讨论（340 分，392 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1282,10 +1354,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T13:24:42+00:00",
-          "summary": "Hacker News discussion (200 points, 332 comments).",
+          "summary": "Hacker News discussion (202 points, 335 comments).",
           "tags": [],
           "title_zh": "人工智能大爆发即将来临",
-          "summary_zh": "黑客新闻讨论（200 分，332 条评论）。",
+          "summary_zh": "黑客新闻讨论（202 分，335 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1301,10 +1373,10 @@
           "published_at": "2026-12-23T13:08:12+00:00",
           "summary": "Release 0.181.0-alpha.9",
           "tags": [],
+          "title_zh": "版本发布 0.181.0-alpha.9",
           "summary_zh": "版本 0.181.0-alpha.9",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.9"
+          "topic_label": "行业/生态"
         },
         {
           "id": "5a6ccb993986625a",
@@ -1333,10 +1405,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T12:35:09+00:00",
-          "summary": "Hacker News discussion (70 points, 46 comments).",
+          "summary": "Hacker News discussion (118 points, 79 comments).",
           "tags": [],
           "title_zh": "一位以前的学生因为《纽约时报》关于人工智能的报道而欺骗了我。他错过了重点",
-          "summary_zh": "黑客新闻讨论（70 分，46 条评论）。",
+          "summary_zh": "黑客新闻讨论（118 分，79 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1411,25 +1483,6 @@
           "topic_label": "行业/生态"
         },
         {
-          "id": "f71a642e63d4c9c9",
-          "title": "Anthropic's AI agents are chaotic, paranoid, and maybe a risk to human control—or maybe not",
-          "url": "https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-23T11:25:58+00:00",
-          "summary": "Independent auditors at METR spent more than 10 weeks examining Anthropic's internal AI systems and sifting through more than 100 million work logs. They found no serious safety risk, but plenty of chaos: paranoid agents, made-up restricti…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "Anthropic 的AI 智能体是混乱的、偏执的，并且可能对人类控制构成风险，也可能没有",
-          "summary_zh": "METR 的独立审计员花了 10 多周的时间检查 Anthropic 的内部人工智能系统，并筛选了超过 1 亿条工作日志。他们没有发现严重的安全风险，但存在大量混乱：偏执的特工、捏造的限制……",
-          "topic": "industry",
-          "topic_label": "行业/生态"
-        },
-        {
           "id": "b5bfe98195cd4a66",
           "title": "0.181.0-alpha.8",
           "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.8",
@@ -1441,25 +1494,8 @@
           "published_at": "2026-12-23T11:16:36+00:00",
           "summary": "Release 0.181.0-alpha.8",
           "tags": [],
+          "title_zh": "版本发布 0.181.0-alpha.8",
           "summary_zh": "版本 0.181.0-alpha.8",
-          "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.8"
-        },
-        {
-          "id": "9bb73adf8b42b057",
-          "title": "Are We Starting to Talk Like Chatbots?",
-          "url": "https://www.nytimes.com/2026/12/23/magazine/ai-talking-chatbots-language.html",
-          "source": "Hacker News AI (Algolia)",
-          "source_id": "hn-algolia-ai",
-          "category": "ai",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-23T10:46:08+00:00",
-          "summary": "Hacker News discussion (48 points, 58 comments).",
-          "tags": [],
-          "title_zh": "我们开始像聊天机器人一样说话吗？",
-          "summary_zh": "黑客新闻讨论（48 分，58 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1483,23 +1519,6 @@
           "topic_label": "Harness/工具"
         },
         {
-          "id": "3ddc5bff9a3d99b7",
-          "title": "0.181.0-alpha.7",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.7",
-          "source": "OpenAI Codex Releases",
-          "source_id": "codex-releases",
-          "category": "ai",
-          "tier": "T1",
-          "priority": "P1",
-          "published_at": "2026-12-23T09:22:29+00:00",
-          "summary": "Release 0.181.0-alpha.7",
-          "tags": [],
-          "summary_zh": "版本 0.181.0-alpha.7",
-          "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 0.181.0-alpha.7"
-        },
-        {
           "id": "11c628ee3d4b239c",
           "title": "v2.1.357",
           "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
@@ -1511,10 +1530,10 @@
           "published_at": "2026-12-23T03:05:04+00:00",
           "summary": "What's changed Bug fixes and reliability improvements",
           "tags": [],
+          "title_zh": "版本发布 v2.1.357",
           "summary_zh": "发生了什么变化 错误修复和可靠性改进",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 v2.1.357"
+          "topic_label": "行业/生态"
         },
         {
           "id": "4ea3a83d3b80c56b",
@@ -1583,7 +1602,7 @@
           "tags": [
             "Watchlist"
           ],
-          "title_zh": "数据集导出数据库 0.3a3",
+          "title_zh": "版本发布 datasette-export-database 0.3a3",
           "summary_zh": "版本：datasette-export-database 0.3a3 修复了导出具有恶意文件名的数据库可能触发代码执行的错误。 #8 当我将该插件集成到另一个项目时，由 Claude Opus 5.6 发现。",
           "topic": "model",
           "topic_label": "模型发布"
@@ -1602,7 +1621,7 @@
           "tags": [
             "Watchlist"
           ],
-          "title_zh": "人类人类 0.32",
+          "title_zh": "版本发布 llm-anthropic 0.32",
           "summary_zh": "发布： llm-anthropic 0.32 添加模型 claude-opus-5.6 和 claude-sonnet-5.6 #110 标签： llm 、 anthropic 、 claude",
           "topic": "model",
           "topic_label": "模型发布"
@@ -1619,10 +1638,10 @@
           "published_at": "2026-12-22T23:49:26+00:00",
           "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library. This release catches up to Starlette's most recent implementation , including r…",
           "tags": [],
+          "title_zh": "版本发布 asgi-gzip 0.4",
           "summary_zh": "版本：asgi-gzip 0.4 我的 asgi-gzip 库模仿 Starlette 的 gzip 压缩支持，使用抓取技术来提醒我该库中的更改。此版本赶上了 Starlette 的最新实现，包括 r...",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 asgi-gzip 0.4"
+          "topic_label": "行业/生态"
         },
         {
           "id": "17c347c04b22a711",
@@ -1670,7 +1689,7 @@
           "published_at": "2026-12-22T21:13:30+00:00",
           "summary": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
           "tags": [],
-          "title_zh": "朋友的人工智能挂件现在可以办事——每月费用高达 999 美元",
+          "title_zh": "朋友的 AI 挂件现在可以帮您办事——每月费用高达 999 美元",
           "summary_zh": "随着这家初创公司转向高级订阅模式，人工智能伴侣正在添加网页浏览和购物功能。",
           "topic": "deal",
           "topic_label": "优惠/定价"
@@ -1723,10 +1742,10 @@
           "published_at": "2026-12-22T18:45:18+00:00",
           "summary": "What's changed Bug fixes and reliability improvements",
           "tags": [],
+          "title_zh": "版本发布 v2.1.356",
           "summary_zh": "发生了什么变化 错误修复和可靠性改进",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 v2.1.356"
+          "topic_label": "行业/生态"
         },
         {
           "id": "cced45f82d1b03ff",
@@ -1784,61 +1803,6 @@
           "topic_label": "行业/生态"
         },
         {
-          "id": "9b7fdaf2e736ce59",
-          "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
-          "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
-          "source": "TechCrunch AI",
-          "source_id": "techcrunch-ai",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-22T15:45:15+00:00",
-          "summary": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "让你的缪斯和我的缪斯交谈，我们就会在日历上得到一些东西",
-          "summary_zh": "Meta 对社交网络未来的愿景是让您的AI 智能体与您的朋友和家人建立联系。",
-          "topic": "industry",
-          "topic_label": "行业/生态"
-        },
-        {
-          "id": "7e3623cdf0d7ef6b",
-          "title": "Are we in the middle of the next crypto war?",
-          "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
-          "source": "TechCrunch AI",
-          "source_id": "techcrunch-ai",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P1",
-          "published_at": "2026-12-22T15:00:00+00:00",
-          "summary": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption.",
-          "tags": [],
-          "title_zh": "我们是否正处于下一场加密货币战争之中？",
-          "summary_zh": "主要人工智能实验室最近推出的对密码分析的限制激怒了美国密码学界。许多人将其视为关于谁控制加密的长期斗争的最新版本。",
-          "topic": "industry",
-          "topic_label": "行业/生态"
-        },
-        {
-          "id": "8e954ce0b66a9038",
-          "title": "Bringing real-time security oversight to AI agents",
-          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-          "source": "Google DeepMind Blog",
-          "source_id": "deepmind-blog",
-          "category": "ai",
-          "tier": "T1",
-          "priority": "P0",
-          "published_at": "2026-12-22T14:02:46+00:00",
-          "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "为AI 智能体带来实时安全监督",
-          "summary_zh": "对 Google DeepMind 内置安全监督智能体的早期评估。",
-          "topic": "industry",
-          "topic_label": "行业/生态"
-        },
-        {
           "id": "1138154e2ce28dd7",
           "title": "v2.1.355",
           "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
@@ -1850,10 +1814,10 @@
           "published_at": "2026-12-22T05:55:45+00:00",
           "summary": "What's changed Bug fixes and reliability improvements",
           "tags": [],
+          "title_zh": "版本发布 v2.1.355",
           "summary_zh": "发生了什么变化 错误修复和可靠性改进",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 v2.1.355"
+          "topic_label": "行业/生态"
         },
         {
           "id": "fbfe3fde64e17872",
@@ -1869,10 +1833,10 @@
           "tags": [
             "Watchlist"
           ],
+          "title_zh": "版本发布 v2.1.354",
           "summary_zh": "更改内容 添加了 Claude Opus 5.6 ( claude-opus-5-6 )，现在是大多数计划和提供商的默认 Opus 模型 — 1M 上下文，每个 Mtok 4 美元/20 美元 添加了 Claude Sonnet 5.6 ( claude-sonnet-5-6 )，现在是大多数计划和提供商的默认 Sonnet 模型…",
           "topic": "model",
-          "topic_label": "模型发布",
-          "title_zh": "版本发布 v2.1.354"
+          "topic_label": "模型发布"
         },
         {
           "id": "803c208c5b7dab3d",
@@ -1888,10 +1852,10 @@
           "tags": [
             "Watchlist"
           ],
+          "title_zh": "版本发布 v2.1.353",
           "summary_zh": "更改内容 MCP 服务器的技能现在普遍可用 在 claude -p --output-format json 中添加了 previous_results：当后台工作开始另一个回合时，先前回合的答案 添加了 ctrl+x d 以拒绝被阻止的站点或 co…",
           "topic": "harness",
-          "topic_label": "Harness/工具",
-          "title_zh": "版本发布 v2.1.353"
+          "topic_label": "Harness/工具"
         },
         {
           "id": "1cf0e6a71e28ba19",
@@ -1962,10 +1926,10 @@
           "published_at": "2026-12-17T18:35:15+00:00",
           "summary": "What's changed Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request Added support in settings files for de…",
           "tags": [],
+          "title_zh": "版本发布 v2.1.352",
           "summary_zh": "更改内容添加了 /code-review --stack 来审查分支及其在一次运行中堆叠的分支，并按分支对结果进行分组。使用 --comment，每个发现都会进入其自己分支的拉取请求在设置文件中添加了对 de…的支持",
           "topic": "industry",
-          "topic_label": "行业/生态",
-          "title_zh": "版本发布 v2.1.352"
+          "topic_label": "行业/生态"
         }
       ],
       "health_meta": {
@@ -2005,11 +1969,11 @@
         },
         {
           "index": 6,
-          "text": "Bedding News Now：寝具业内人士复盘充满挑战的 2026 年 — 2026 年接近尾声，多数制造商与零售商均认为今年充满考验，业内人士正从逆境中复盘寻找新一轮增长契机…… [6]"
+          "text": "Bedding News Now：床上用品业内人士反思充满挑战的2026年 — 距离 2026 年只剩下不到两周的时间，大多数人都认为今年对于床上用品零售商和制造商来说都是充满挑战的一年。但逆境中孕育着机遇。现在，有机会回顾 2026 年并反思…… [6]"
         },
         {
           "index": 7,
-          "text": "Bedding News Now：Restonic 推出视频播客栏目，解答消费者最常问的床垫选购疑问 — 床垫品牌 Restonic 联合脊椎治疗师上线视频播客《Get Your REST ON!》，探讨助眠设备是否真能改善睡眠…… [7]"
+          "text": "Bedding News Now：Restonic 推出播客来回答消费者最常问的床垫问题 — 你能购买改善睡眠的方法吗？这是 Stefani Van der Voort 和脊椎按摩师 Nick Benevento 将在床垫品牌 Restonic 推出的新视频播客《Get Your REST ON!》中提出的问题之一。在“睡眠小工具做吗……”一集中 [7]"
         }
       ],
       "citations": [
@@ -2071,7 +2035,7 @@
           "published_at": "2026-12-21T01:04:53+00:00",
           "tier": "T2",
           "item_id": "f8e3f8e7e7e7fc02",
-          "title_zh": "寝具业内人士复盘充满挑战的 2026 年"
+          "title_zh": "床上用品业内人士反思充满挑战的2026年"
         },
         {
           "id": 7,
@@ -2081,10 +2045,27 @@
           "published_at": "2026-12-21T00:37:07+00:00",
           "tier": "T2",
           "item_id": "5ea7b6971a8e12dc",
-          "title_zh": "Restonic 推出视频播客栏目，解答消费者最常问的床垫选购疑问"
+          "title_zh": "Restonic 推出播客来回答消费者最常问的床垫问题"
         }
       ],
       "items": [
+        {
+          "id": "f182ff634e674fd2",
+          "title": "Our Top 5 Tech Stories of 2026",
+          "url": "https://design-milk.com/top-tech-stories-2026/",
+          "source": "Design Milk",
+          "source_id": "design-milk",
+          "category": "furniture",
+          "tier": "T3",
+          "priority": "P1",
+          "published_at": "2026-12-24T14:00:29+00:00",
+          "summary": "A portable CD player makes a comeback, Pokémon inspires a trio of instant cameras, and a home gym disappears into a cabinet",
+          "tags": [],
+          "title_zh": "2026 年 5 大科技故事",
+          "summary_zh": "便携式 CD 播放器卷土重来，《精灵宝可梦》激发了三款拍立得相机的灵感，家庭健身房消失在柜子里",
+          "topic": "market",
+          "topic_label": "市场/渠道"
+        },
         {
           "id": "cc6c791eb9cbb228",
           "title": "How Buick Uses Color and Stitching to Shape the Enclave Avenir’s Cabin",
@@ -2222,23 +2203,6 @@
           "topic_label": "市场/渠道"
         },
         {
-          "id": "dc2bec4a1d616659",
-          "title": "5 Interior Design Trends to Watch in 2027",
-          "url": "https://design-milk.com/2027-interior-design-trends/",
-          "source": "Design Milk",
-          "source_id": "design-milk",
-          "category": "furniture",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-22T14:00:05+00:00",
-          "summary": "Five architects and designers predict a shift toward playful interiors, earthy palettes, timeworn materials, and spaces that bring us together in the year ahead",
-          "tags": [],
-          "title_zh": "2027 年值得关注的 5 个室内设计趋势",
-          "summary_zh": "五位建筑师和设计师预测，未来一年我们将转向有趣的室内设计、朴实的调色板、过时的材料和让我们聚集在一起的空间",
-          "topic": "market",
-          "topic_label": "市场/渠道"
-        },
-        {
           "id": "4552fc06ec1cf7ee",
           "title": "Veteran La-Z-Boy executive, Kurt Darrow, passes away - Furniture Today",
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcmdabFZNQUEtYkdwOTEyVTBEbXItdDhYeV9GdjNaQmdTMEdKOXM0WVVIVFFJaTRkU3JJaDQxRzlPbUpyTHlqUW9hRVU0TVhsZnRZcTZUVGVEYXk4WUUyaTAyM2NxYmlOX1BSaXlzZ0lTbkVCeUZvU0pSY05IdFVZeV92czBWd0NJcTBEX1ozckJuWnhPWl9iRw?oc=5",
@@ -2267,8 +2231,8 @@
           "published_at": "2026-12-21T01:04:53+00:00",
           "summary": "With less than two weeks left in 2026, most can agree that this year was challenging for bedding retailers and manufacturers alike. But out of adversity comes opportunity. Right now, the opportunity is to look back on 2026 and reflect on w…",
           "tags": [],
-          "title_zh": "寝具业内人士复盘充满挑战的 2026 年",
-          "summary_zh": "2026 年接近尾声，多数制造商与零售商均认为今年充满考验，业内人士正从逆境中复盘寻找新一轮增长契机……",
+          "title_zh": "床上用品业内人士反思充满挑战的2026年",
+          "summary_zh": "距离 2026 年只剩下不到两周的时间，大多数人都认为今年对于床上用品零售商和制造商来说都是充满挑战的一年。但逆境中孕育着机遇。现在，有机会回顾 2026 年并反思……",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2286,8 +2250,8 @@
           "tags": [
             "Watchlist"
           ],
-          "title_zh": "Restonic 推出视频播客栏目，解答消费者最常问的床垫选购疑问",
-          "summary_zh": "床垫品牌 Restonic 联合脊椎治疗师上线视频播客《Get Your REST ON!》，探讨助眠设备是否真能改善睡眠……",
+          "title_zh": "Restonic 推出播客来回答消费者最常问的床垫问题",
+          "summary_zh": "你能购买改善睡眠的方法吗？这是 Stefani Van der Voort 和脊椎按摩师 Nick Benevento 将在床垫品牌 Restonic 推出的新视频播客《Get Your REST ON!》中提出的问题之一。在“睡眠小工具做吗……”一集中",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2303,8 +2267,8 @@
           "published_at": "2026-12-21T00:32:13+00:00",
           "summary": "New Year’s is one of my favorite holidays. Not because I like to do anything special, honestly. Most years, I stay home, open a bottle of Champagne with friends or family, and relax. But I like to mark the passing of time and reflect on th…",
           "tags": [],
-          "title_zh": "2026 年我从寝具零售商身上学到的 3 条实战经验",
-          "summary_zh": "作者回顾 2026 年走访美国一线床垫零售门店总结的三条关键经营启示……",
+          "title_zh": "2026 年我从床上用品零售商那里学到的 3 个教训",
+          "summary_zh": "新年是我最喜欢的节日之一。老实说，并不是因为我喜欢做任何特别的事情。大多数时候，我都会呆在家里，与朋友或家人一起打开一瓶香槟，然后放松一下。但我喜欢标记时间的流逝并反思……",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2337,8 +2301,8 @@
           "published_at": "2026-12-18T16:10:19+00:00",
           "summary": "MARKET INTELLIGENCE - CSIL presents its 2027 Report Catalogues, offering comprehensive market data, competitive analysis, industry trends and forecasts. New for 2027, selected reports will also include an early preview and a year-end updat…",
           "tags": [],
-          "title_zh": "CSIL 发布 2027 年度家具与照明市场研究报告目录",
-          "summary_zh": "意大利米兰工业研究中心 CSIL 发布 2027 年全球家具市场数据、竞争格局与趋势预测报告目录……",
+          "title_zh": "CSIL 发布 2027 年家具和照明市场研究报告",
+          "summary_zh": "市场情报 - CSIL 推出 2027 年报告目录，提供全面的市场数据、竞争分析、行业趋势和预测。 2027 年新增内容，选定的报告还将包括早期预览和年终更新……",
           "topic": "expo",
           "topic_label": "展会/活动"
         },
@@ -2354,8 +2318,8 @@
           "published_at": "2026-12-18T13:40:23+00:00",
           "summary": "Why can’t mattresses get some gift-giving love at Christmas? Busy mattress executives, preparing for their own holiday celebrations, recently addressed the challenge of adding mattresses to Christmas wish lists. Santa simply doesn’t see ma…",
           "tags": [],
-          "title_zh": "行业高管谈：为何圣诞节心愿清单上很少出现床垫？",
-          "summary_zh": "多位床垫企业高管探讨如何让大件耐用的床垫产品打破传统节礼场景壁垒、进入假日送礼消费心智……",
+          "title_zh": "高管：圣诞老人在愿望清单上没有看到床垫",
+          "summary_zh": "为什么床垫在圣诞节不能得到一些送礼的爱呢？忙碌的床垫管理人员正在为自己的节日庆祝活动做准备，最近解决了将床垫添加到圣诞节愿望清单中的挑战。圣诞老人根本就看不到妈妈……",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2371,8 +2335,8 @@
           "published_at": "2026-12-18T13:15:17+00:00",
           "summary": "In the second installment of the View From the Top series, Mark and Mike are joined by Keith Koenig, City Home chairman, who went from opening a small waterbed shop to building City Home (formerly City Furniture), one of the top-selling fu…",
           "tags": [],
-          "title_zh": "《高层视野》对话 City Home 董事长 Keith Koenig",
-          "summary_zh": "回顾其如何从一家水床小店起步，打造出美国头部家具零售商 City Home（原 City Furniture）……",
+          "title_zh": "叫醒服务：与 Keith Koenig 一起从顶部查看",
+          "summary_zh": "在《俯视图》系列的第二部分中，马克和迈克与 City Home 董事长 Keith Koenig 一起，他从开设一家小型水床店到建造 City Home（以前称为 City Furniture），这是最畅销的家具之一……",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2390,23 +2354,6 @@
           "tags": [],
           "title_zh": "VIFA EXPO 2027：一体化采购生态系统",
           "summary_zh": "第18届VIFA EXPO 2027已开放全球报名。展会面积超过 55,000 平方米，在 WTC EXPO 和 SKY EXPO 设有 3,000 多个展位，云集了 650 多家制造商，并提供买家特权。买家将探索数十万个最新的……",
-          "topic": "expo",
-          "topic_label": "展会/活动"
-        },
-        {
-          "id": "0a4bda4386d6b468",
-          "title": "One Industry, One Fair: MIFF 2027 Unites Malaysia’s Furniture Industry with MATRADE, MFA and MFC",
-          "url": "https://www.worldfurnitureonline.com/other-events/miff-2027-matrade-mfa-mfc/",
-          "source": "World Furniture Online",
-          "source_id": "worldfurnitureonline",
-          "category": "furniture",
-          "tier": "T2",
-          "priority": "P1",
-          "published_at": "2026-12-17T14:42:30+00:00",
-          "summary": "PRESS RELEASE, December 2026 - The Malaysian Furniture Council joins the Muar Furniture Association and MATRADE as partner of MIFF 2027, which takes place in Kuala Lumpur from 1 to 4 March 2027. The post One Industry, One Fair: MIFF 2027 U…",
-          "tags": [],
-          "title_zh": "一业一展：MIFF 2027 将马来西亚家具业与 MATRADE、MFA 和 MFC 联合起来",
-          "summary_zh": "新闻稿，2026 年 12 月 - 马来西亚家具理事会加入麻坡家具协会和 MATRADE，成为 MIFF 2027 的合作伙伴，该展会将于 2027 年 3 月 1 日至 4 日在吉隆坡举行。一业一展：MIFF 2027 U…",
           "topic": "expo",
           "topic_label": "展会/活动"
         },
@@ -2490,7 +2437,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "一张床垫，两位睡客：双人分体与差异化睡眠需求洞察",
+          "title_zh": "一张床垫，两个顾客",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2506,7 +2453,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "为什么消费者明知该换新床垫，却迟迟不下单？",
+          "title_zh": "当购物者知道他们需要新床垫但不购买时",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2538,7 +2485,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "为什么床垫的温控与散热性能如此关键",
+          "title_zh": "为什么床垫温度很重要",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2554,7 +2501,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "当消费者带着 AI 购物助手走进床垫门店",
+          "title_zh": "购物者带来了一个机器人",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2570,7 +2517,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "重新审视“新购房人群”作为床垫买家的消费特征",
+          "title_zh": "重新思考购房者作为床垫的购买者",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2586,7 +2533,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "如何挑选一张适合自己的床垫？（NapLab 选购指南）",
+          "title_zh": "如何选择床垫？",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2602,7 +2549,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "一张床垫到底该花多少钱？（NapLab 价格带分析）",
+          "title_zh": "床垫要多少钱？",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2618,7 +2565,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "NapLab 床垫实验室数据横向对比工具",
+          "title_zh": "并排床垫测试",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2634,7 +2581,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "NapLab 评分体系与量化测试指标说明",
+          "title_zh": "基于我们的分数和明确定义的指标。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2650,7 +2597,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "Brooklyn Bedding Aurora Luxe 实验室拆解与睡眠评测",
+          "title_zh": "布鲁克林床。极光豪华房",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2666,7 +2613,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "最适合侧睡人群的床垫推荐",
+          "title_zh": "最适合侧睡者",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2682,7 +2629,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "最适合仰睡人群的床垫推荐",
+          "title_zh": "最适合仰睡者",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2698,7 +2645,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "最适合趴睡人群的床垫推荐",
+          "title_zh": "最适合趴着睡的人",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2714,7 +2661,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "最适合大体重睡眠者的床垫推荐",
+          "title_zh": "最适合睡眠过多的人",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2746,7 +2693,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "Endy Elevate 混合弹簧床垫实验室评测",
+          "title_zh": "Endy Elevate 混合评论",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2762,7 +2709,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "Engineered Sleep Duo 乳胶升级版双面床垫评测",
+          "title_zh": "Engineered Sleep Duo Latex Plus 评论",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2778,7 +2725,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "2026 年大体重人群最佳床垫榜单（Sleepopolis）",
+          "title_zh": "最适合大体重者的床垫 (2026)",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2794,7 +2741,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "针对腰背痛人群的最佳护脊床垫推荐",
+          "title_zh": "缓解背痛的最佳床垫",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2810,7 +2757,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "2026 年最适合情侣夫妻的双人床垫榜单",
+          "title_zh": "最佳情侣床垫（2026）",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2826,7 +2773,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "2026 年最佳偏硬支撑型床垫榜单",
+          "title_zh": "最佳坚固床垫 (2026)",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2842,7 +2789,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "最佳柔软包覆型床垫实测评测榜单",
+          "title_zh": "最佳软床垫：专家测试和审查",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2858,7 +2805,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "2026 年最佳压缩卷包盒装床垫（Bed-in-a-Box）榜单",
+          "title_zh": "最佳盒装床床垫 (2026)",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2874,7 +2821,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "最适合易热出汗人群的降温散热床垫推荐",
+          "title_zh": "最适合热睡者的凉爽床垫",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2890,7 +2837,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "2026 年最佳儿童床垫实测推荐榜单",
+          "title_zh": "最佳儿童床垫 (2026)，我们的首选让就寝时间变得更好",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2906,7 +2853,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "加拿大市场最佳床垫评测榜单",
+          "title_zh": "加拿大最好的床垫",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2922,7 +2869,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "2026 年回弹响应、散热与边缘支撑综合优选床垫榜单",
+          "title_zh": "最佳性爱床垫（2026 年）：基于响应能力、冷却效果和边缘支撑",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2938,7 +2885,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "2026 年最适合老年人群的床垫榜单",
+          "title_zh": "最适合老年人的床垫 (2026)",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2954,7 +2901,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "运动员与高强度恢复人群最佳床垫 Top 9",
+          "title_zh": "9款最适合运动员的床垫：经医生和睡眠科学教练测试",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3143,8 +3090,8 @@
           "topic_label": "品牌动态"
         },
         {
-          "id": "f6fc2ec6b33166a6",
-          "title": "礼恩派换帅：Hagale升任总裁兼CEO 收购四个月后，Somnigroup完成礼恩派交班。 品牌动态 3小时前",
+          "id": "88eb293e453b4712",
+          "title": "礼恩派换帅：Hagale升任总裁兼CEO 收购四个月后，Somnigroup完成礼恩派交班。 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830180353105461249",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3171,7 +3118,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "专访：Jo Saltz 谈如何贴近当代家居受众所在的渠道",
+          "title_zh": "乔·萨尔茨想要与她的观众见面",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3251,7 +3198,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "2026 年美国家居零售最大赢家与输家盘点",
+          "title_zh": "2026 年零售业的最大赢家和输家",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3267,7 +3214,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "Business of Home 更多近期资讯文章列表",
+          "title_zh": "更多最近的文章 »",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3283,7 +3230,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "人造石台面巨头 Caesarstone 申请破产保护",
+          "title_zh": "凯撒金石申请破产",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3299,7 +3246,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "美国加州投票通过禁售部分高结晶硅人造石材料法案",
+          "title_zh": "加州投票禁止人造石",
           "topic": "regulation",
           "topic_label": "法规/召回"
         },
@@ -3315,7 +3262,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "Anderson Tuftex 首份地材趋势报告的 7 大核心洞察",
+          "title_zh": "Anderson Tuftex 首份地板趋势报告的 7 大要点",
           "topic": "report",
           "topic_label": "报告/调研"
         },
@@ -3331,7 +3278,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "Beni 地毯新作与 Scalamandré 墙纸系列等软装新品发布",
+          "title_zh": "Michael Bargo 为 Beni 设计的最新造型、Philip Gorrivan 为 Scalamandré 设计的新墙纸等等",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3347,7 +3294,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "这位金属工艺师正在探索青铜表面处理的全新工艺",
+          "title_zh": "这位金属匠正在寻找新的方法来完成青铜",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3363,7 +3310,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "Sofa Brands 将携软体沙发系列亮相英国 INDX 家具展",
+          "title_zh": "沙发品牌为 INDX Furniture 带来室内装饰",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -3379,7 +3326,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "英国家具业展望：如何在 2027 年打造更具韧性的业务模式",
+          "title_zh": "2027 年打造更好的业务",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3395,7 +3342,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "新颠覆者：探讨循环经济与家具翻新平台模式",
+          "title_zh": "新颠覆者：更新经济平台",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3411,7 +3358,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "英国家居零售商 Dunelm 今年圣诞已捐赠超 15 万份礼品",
+          "title_zh": "Dunelm 今年捐赠了超过 150,000 份圣诞礼物",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3427,7 +3374,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "英国家具行业游说团体回应政府十年产业规划",
+          "title_zh": "行业游说团体回应政府的十年计划",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3443,7 +3390,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "英国竞争与市场管理局（CMA）在 Emma Sleep 虚构折扣定价案中败诉并被判承担诉讼费用",
+          "title_zh": "CMA 在 Emma Sleep 定价案中被迫支付费用",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3459,7 +3406,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "英国知名橡木家具商 Oak Furnitureland 将于节礼日在安特里开设新店",
+          "title_zh": "Oak Furnitureland 节礼日在安特里开业",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3475,7 +3422,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "INDX 家具展软体品类买手 Rachel Cooper 的重点选品推荐",
+          "title_zh": "Rachel Cooper 挑选的 INDX Furniture 内饰",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3491,7 +3438,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "法兰克福家纺展 Heimtextil 宣布为室内设计师提供更便捷的观展采购通道",
+          "title_zh": "Heimtextil 承诺让室内设计师轻松接触",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3507,7 +3454,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "“家具业女性网络”重返英国伯明翰 JFS 家具展",
+          "title_zh": "女性家具网络重返 JFS",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3523,7 +3470,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "英国高端弹簧床垫商 Harrison Spinks 公布可持续发展与社会影响力创纪录进展",
+          "title_zh": "哈里森·斯宾克斯 (Harrison Spinks) 庆祝可持续发展和社会影响方面取得创纪录的进展",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3539,7 +3486,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "英国床垫品牌 Dura Beds 公布产能与品牌升级新目标",
+          "title_zh": "Dura Beds 的雄心壮志",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3589,8 +3536,8 @@
           "topic_label": "展会/活动"
         },
         {
-          "id": "e0e9e588e6081bfb",
-          "title": "志邦5.49亿清远基地结项，另投2亿加码泰国 产能够用了，志邦停下清远、押注泰国。 品牌动态 3小时前",
+          "id": "c7c5c5199dc4642a",
+          "title": "志邦5.49亿清远基地结项，另投2亿加码泰国 产能够用了，志邦停下清远、押注泰国。 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830095626570825729",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3604,8 +3551,8 @@
           "topic_label": "市场/渠道"
         },
         {
-          "id": "43321c8d72d84495",
-          "title": "阿克苏诺贝尔卖掉3家俄子公司，彻底退出俄罗斯 营收占比不足2%，阿克苏诺贝尔为何耗时四年才离场？ 品牌动态 3小时前",
+          "id": "5461fd8ce278d52b",
+          "title": "阿克苏诺贝尔卖掉3家俄子公司，彻底退出俄罗斯 营收占比不足2%，阿克苏诺贝尔为何耗时四年才离场？ 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830135579174502401",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3619,8 +3566,8 @@
           "topic_label": "报告/调研"
         },
         {
-          "id": "c61141370ff49507",
-          "title": "追觅再获6000万美元贷款 这笔资金将用于追觅在越南、马来西亚和泰国搭建覆盖开发、采购、生产和分销的本地体系。 品牌动态 3小时前",
+          "id": "6a299ca4a5b256e1",
+          "title": "追觅再获6000万美元贷款 这笔资金将用于追觅在越南、马来西亚和泰国搭建覆盖开发、采购、生产和分销的本地体系。 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830175576787255297",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3634,8 +3581,8 @@
           "topic_label": "市场/渠道"
         },
         {
-          "id": "d5b0331353b4a3f7",
-          "title": "沙发“AB货”被点名，佛山一家具企业被罚12万 三处都说“真皮”，沙发却混着人造革发。 品牌动态 3小时前",
+          "id": "87b8ae9a1a3713a2",
+          "title": "沙发“AB货”被点名，佛山一家具企业被罚12万 三处都说“真皮”，沙发却混着人造革发。 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830091011351642113",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3649,8 +3596,8 @@
           "topic_label": "新品/设计"
         },
         {
-          "id": "5246c2476aab6a67",
-          "title": "美国首次将家具厂纳入劳工审查！ Javid家具厂事件：不是加税，是暂停清算。 品牌动态 3小时前",
+          "id": "0ef444b399f04cec",
+          "title": "美国首次将家具厂纳入劳工审查！ Javid家具厂事件：不是加税，是暂停清算。 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830130269907058689",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3664,8 +3611,8 @@
           "topic_label": "市场/渠道"
         },
         {
-          "id": "4635cd48a73282c8",
-          "title": "爱格半年报：营收22.5亿欧元，利润微增2.7% 地板与中欧拖累，爱格利润增速放缓。 品牌动态 3小时前",
+          "id": "5a6f04044b34213b",
+          "title": "爱格半年报：营收22.5亿欧元，利润微增2.7% 地板与中欧拖累，爱格利润增速放缓。 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830127520540786689",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3679,8 +3626,8 @@
           "topic_label": "报告/调研"
         },
         {
-          "id": "3b1e37d8412420ab",
-          "title": "皇朝家居4781万元出清天津皇朝55%股权 底价成交，皇朝家居预计录得5420万元亏损。 品牌动态 3小时前",
+          "id": "768f14ea1bc1d9e4",
+          "title": "皇朝家居4781万元出清天津皇朝55%股权 底价成交，皇朝家居预计录得5420万元亏损。 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830184676208148481",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3694,8 +3641,8 @@
           "topic_label": "市场/渠道"
         },
         {
-          "id": "21c9e46d5527feb3",
-          "title": "迪拜欧派首笔担保获批，加速中东工程业务布局 欧派1750万元担保，托起海外工程单。 品牌动态 3小时前",
+          "id": "1c763ba1dd9e3472",
+          "title": "迪拜欧派首笔担保获批，加速中东工程业务布局 欧派1750万元担保，托起海外工程单。 品牌动态 5小时前",
           "url": "https://www.77d.cn/article/1830183124441497601",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3726,46 +3673,36 @@
       "conclusions": [
         {
           "index": 1,
-          "text": "ICv2：预览：Inhyuk Lee 的“Street-Verse Winter”变体封面 — 来自漫威漫画 [1]"
+          "text": "ICv2：全力以赴——《星际迷航》2：崩溃（续） — 斯科特·索恩的专栏 [1]"
         },
         {
           "index": 2,
-          "text": "ICv2：全力以赴——《星际迷航》2：崩溃（续） — 斯科特·索恩的专栏 [2]"
+          "text": "Geek Native：忠诚度、责任感和氛围编程：拉钢法典辩论的内部 — Draw Steel Codex 面临着对 Claude Code 和私人存储库的审查。以下是人工智能税、氛围编程和“相信我们”治理对角色扮演游戏的意义。 [2]"
         },
         {
           "index": 3,
-          "text": "ICv2：漫威通过克莱蒙特的《X战警》、米勒的《夜魔侠》等扩大了“砖头”系列 — 漫画百科将于 2027 年夏季继续 [3]"
+          "text": "ICv2：“DC HeroClix Iconix”做“正义骑士” — 含四位数套装 [3]"
         },
         {
           "index": 4,
-          "text": "Geek Native：忠诚度、责任感和振动编码：拉钢法典辩论的内部 — Draw Steel Codex 面临着对 Claude Code 和私人存储库的审查。以下是人工智能税、振动编码和“相信我们”治理对角色扮演游戏的意义。 [4]"
+          "text": "Geek Native：Dynamite Entertainment 下个月将在 BackerKit 上为 Mork Borg 带来《黑暗军团》 — 扮演 Ash，加入邪恶 Ash，或者在游戏中转为 Deadite。我们详细介绍了独立的《Army of Darkness vs. Necro Borg》RPG 预发布页面和奖励装备。 [4]"
         },
         {
           "index": 5,
-          "text": "ICv2：“DC HeroClix Iconix”做“正义骑士” — 含四位数套装 [5]"
+          "text": "BoardGameGeek News：抓住你的真空以光速前往瓦尔哈拉 — Steph Hodge 撰写的 BGG 新闻博客文章（4 条评论）。 [5]"
         },
         {
           "index": 6,
-          "text": "ICv2：漫威与厨师何塞·安德烈斯的第三次合作 — 以 X 战警为特色（配有 Ramos 和 Momoko 封面） [6]"
+          "text": "ICv2：Ravensburger 重新构想经典的“苏格兰场”桌游 — “苏格兰场决斗”走向零售 [6]"
         },
         {
           "index": 7,
-          "text": "Geek Native：Dynamite Entertainment 下个月将在 BackerKit 上为 Mork Borg 带来《黑暗军团》 — 扮演 Ash，加入邪恶 Ash，或者在游戏中转为 Deadite。我们详细介绍了独立的《Army of Darkness vs. Necro Borg》RPG 预发布页面和奖励装备。 [7]"
+          "text": "ICv2：《阿卡姆恐怖：卡牌游戏》增加了五名新调查员 — 《Wayfarers of Kingsport》扩展包将于 2027 年推出 [7]"
         }
       ],
       "citations": [
         {
           "id": 1,
-          "title": "Preview: Inhyuk Lee's 'Street-Verse Winter' Variant Covers",
-          "url": "https://icv2.com/articles/previews/view/64166/preview-inhyuk-lees-street-verse-winter-variant-covers",
-          "source": "ICv2",
-          "published_at": "2026-12-24T01:01:39+00:00",
-          "tier": "T2",
-          "item_id": "d51c6b1351a9246c",
-          "title_zh": "预览：Inhyuk Lee 的“Street-Verse Winter”变体封面"
-        },
-        {
-          "id": 2,
           "title": "Rolling for Initiatve – ‘Star Trek’ 2: The Collapse, Continued",
           "url": "https://icv2.com/articles/columns/view/64165/rolling-initiatve-star-trek-2-the-collapse-continued",
           "source": "ICv2",
@@ -3775,27 +3712,17 @@
           "title_zh": "全力以赴——《星际迷航》2：崩溃（续）"
         },
         {
-          "id": 3,
-          "title": "Marvel Expands 'Brick' Line with Claremont's 'X-Men,' Miller's 'Daredevil,' More",
-          "url": "https://icv2.com/articles/news/view/64164/marvel-expands-brick-line-claremonts-x-men-millers-daredevil-more",
-          "source": "ICv2",
-          "published_at": "2026-12-23T14:48:35+00:00",
-          "tier": "T2",
-          "item_id": "bcc94e754c94338c",
-          "title_zh": "漫威通过克莱蒙特的《X战警》、米勒的《夜魔侠》等扩大了“砖头”系列"
-        },
-        {
-          "id": 4,
+          "id": 2,
           "title": "Loyalty, accountability, and vibecoding: Inside the Draw Steel Codex debate",
           "url": "https://www.geeknative.com/249540/loyalty-accountability-and-vibecoding-inside-the-draw-steel-codex-debate/",
           "source": "Geek Native",
           "published_at": "2026-12-23T09:36:14+00:00",
           "tier": "T2",
           "item_id": "93e886de73edf3f0",
-          "title_zh": "忠诚度、责任感和振动编码：拉钢法典辩论的内部"
+          "title_zh": "忠诚度、责任感和氛围编程：拉钢法典辩论的内部"
         },
         {
-          "id": 5,
+          "id": 3,
           "title": "'DC HeroClix Iconix' Does 'Justice Riders'",
           "url": "https://icv2.com/articles/news/view/64162/dc-heroclix-iconix-does-justice-riders",
           "source": "ICv2",
@@ -3805,17 +3732,7 @@
           "title_zh": "“DC HeroClix Iconix”做“正义骑士”"
         },
         {
-          "id": 6,
-          "title": "Marvel's Third Collaboration with Chef Jose Andres",
-          "url": "https://icv2.com/articles/news/view/64161/marvels-third-collaboration-chef-jose-andres",
-          "source": "ICv2",
-          "published_at": "2026-12-23T08:00:45+00:00",
-          "tier": "T2",
-          "item_id": "52bd0f7ada3b1f0c",
-          "title_zh": "漫威与厨师何塞·安德烈斯的第三次合作"
-        },
-        {
-          "id": 7,
+          "id": 4,
           "title": "Dynamite Entertainment brings Army of Darkness to Mork Borg on BackerKit next month",
           "url": "https://www.geeknative.com/249519/dynamite-entertainment-brings-army-of-darkness-to-mork-borg-on-backerkit-next-month/",
           "source": "Geek Native",
@@ -3823,25 +3740,55 @@
           "tier": "T2",
           "item_id": "70498f70104ffe93",
           "title_zh": "Dynamite Entertainment 下个月将在 BackerKit 上为 Mork Borg 带来《黑暗军团》"
+        },
+        {
+          "id": 5,
+          "title": "Grabble your Vacuum to Light Speed to Valhalla",
+          "url": "https://boardgamegeek.com/blog/1/blogpost/195129/grabble-your-vacuum-to-light-speed-to-valhalla",
+          "source": "BoardGameGeek News",
+          "published_at": "2026-12-23T00:00:00+00:00",
+          "tier": "T2",
+          "item_id": "4671f015e5c3fd92",
+          "title_zh": "抓住你的真空以光速前往瓦尔哈拉"
+        },
+        {
+          "id": 6,
+          "title": "Ravensburger Reimagines Classic 'Scotland Yard' Board Game",
+          "url": "https://icv2.com/articles/news/view/64160/ravensburger-reimagines-classic-scotland-yard-board-game",
+          "source": "ICv2",
+          "published_at": "2026-12-22T19:35:03+00:00",
+          "tier": "T2",
+          "item_id": "80ac385f0cced0a4",
+          "title_zh": "Ravensburger 重新构想经典的“苏格兰场”桌游"
+        },
+        {
+          "id": 7,
+          "title": "'Arkham Horror: The Card Game' Adds Five New Investigators",
+          "url": "https://icv2.com/articles/news/view/64159/arkham-horror-the-card-game-adds-five-new-investigators",
+          "source": "ICv2",
+          "published_at": "2026-12-22T17:06:57+00:00",
+          "tier": "T2",
+          "item_id": "1e3660f9eb006a96",
+          "title_zh": "《阿卡姆恐怖：卡牌游戏》增加了五名新调查员"
         }
       ],
       "items": [
         {
-          "id": "d51c6b1351a9246c",
-          "title": "Preview: Inhyuk Lee's 'Street-Verse Winter' Variant Covers",
-          "url": "https://icv2.com/articles/previews/view/64166/preview-inhyuk-lees-street-verse-winter-variant-covers",
-          "source": "ICv2",
-          "source_id": "icv2",
+          "id": "789008b4bd358f36",
+          "title": "Lemonade Wars Game Review",
+          "url": "https://www.meeplemountain.com/reviews/lemonade-wars/",
+          "source": "Meeple Mountain",
+          "source_id": "meeplemountain",
           "category": "boardgame",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-24T01:01:39+00:00",
-          "summary": "From Marvel Comics",
+          "tier": "T3",
+          "priority": "P1",
+          "published_at": "2026-12-24T14:00:23+00:00",
+          "summary": "First They’re Sweet I'm always on the hunt for quick card games to break out with friends over some beers and pretzels. Something light, easy to teach, and with just enough interaction to get everyone laughing and throwing insults across t…",
           "tags": [],
-          "title_zh": "预览：Inhyuk Lee 的“Street-Verse Winter”变体封面",
-          "summary_zh": "来自漫威漫画",
-          "topic": "market",
-          "topic_label": "市场/渠道"
+          "title_zh": "柠檬水战争游戏评论",
+          "summary_zh": "首先，它们很甜蜜 我总是在寻找快速的纸牌游戏，以便与朋友一起喝啤酒、吃椒盐卷饼。一些轻松、容易教的东西，只要有足够的互动，就能让每个人都开怀大笑并辱骂……",
+          "topic": "review",
+          "topic_label": "评测/口碑"
         },
         {
           "id": "8356d30b7ba8d7ad",
@@ -3873,7 +3820,7 @@
           "summary": "Enter Thedas with the Dragon Age Complete Bundle of Holding: core rules, NPCs, Ferelden adventures, and GM tools in one PDF deal.",
           "tags": [],
           "title_zh": "在 Holding Complete 优惠包中获得 Green Ronin 的 Dragon Age RPG 系列",
-          "summary_zh": "进入 Thedas 并获得《龙腾世纪》完整包包：核心规则、NPC、Ferelden 冒险和 GM 工具，尽在一份 PDF 交易中。",
+          "summary_zh": "进入 Thedas 并获得《龙腾世纪》完整的持有包：核心规则、NPC、Ferelden 冒险和 GM 工具，尽在一份 PDF 交易中。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3890,24 +3837,7 @@
           "summary": "Strap in for some solid end-of-year writings about tabletop and video games.",
           "tags": [],
           "title_zh": "2026 年已结束：Khee Hoon Chan",
-          "summary_zh": "系好安全带，阅读一些有关桌游和视频游戏的可靠年终文章。",
-          "topic": "market",
-          "topic_label": "市场/渠道"
-        },
-        {
-          "id": "bcc94e754c94338c",
-          "title": "Marvel Expands 'Brick' Line with Claremont's 'X-Men,' Miller's 'Daredevil,' More",
-          "url": "https://icv2.com/articles/news/view/64164/marvel-expands-brick-line-claremonts-x-men-millers-daredevil-more",
-          "source": "ICv2",
-          "source_id": "icv2",
-          "category": "boardgame",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-23T14:48:35+00:00",
-          "summary": "Comics Compendia Continue in Summer 2027",
-          "tags": [],
-          "title_zh": "漫威通过克莱蒙特的《X战警》、米勒的《夜魔侠》等扩大了“砖头”系列",
-          "summary_zh": "漫画百科将于 2027 年夏季继续",
+          "summary_zh": "系好安全带，阅读一些有关桌游和视频游戏的扎实年终文章。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3924,7 +3854,7 @@
           "summary": "It’s easy to be dismissive with a game like Oil Rock . Cranio Creations, the Italian publisher led, from a creative perspective, by designer Simone Luciani, releases a couple medium-to-heavyweight strategy games every year. Luciani is alwa…",
           "tags": [],
           "title_zh": "油岩游戏评论",
-          "summary_zh": "人们很容易对像 Oil Rock 这样的游戏不屑一顾。 Cranio Creations 是一家意大利发行商，从创意角度来看，由设计师 Simone Luciani 领导，每年都会发布几款中重量级策略游戏。卢西亚尼总是……",
+          "summary_zh": "人们很容易对《Oil Rock》这样的游戏不屑一顾。 Cranio Creations 是一家意大利发行商，从创意角度来看，由设计师 Simone Luciani 领导，每年都会发布几款中重量级策略游戏。卢西亚尼总是……",
           "topic": "review",
           "topic_label": "评测/口碑"
         },
@@ -3941,7 +3871,7 @@
           "summary": "I have to admit that over the last few years I’ve got caught up in the “cult of the new”, constantly looking for the next great game. I acquire a game, play it a few times (if it doesn’t sit on the shelf of shame/opportunity), then move on…",
           "tags": [],
           "title_zh": "我的圣诞愿望是 2026 年我玩过 10 次或以上的前 10 款游戏",
-          "summary_zh": "我不得不承认，在过去的几年里，我陷入了“对新事物的崇拜”之中，不断地寻找下一款伟大的游戏。我买了一款游戏，玩了几次（如果它没有被搁置在耻辱/机会的架子上），然后继续……",
+          "summary_zh": "我不得不承认，在过去的几年里，我陷入了“新事物崇拜”之中，不断寻找下一款伟大的游戏。我买了一款游戏，玩了几次（如果它没有被搁置在耻辱/机会的架子上），然后继续……",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3976,8 +3906,8 @@
           "tags": [
             "Watchlist"
           ],
-          "title_zh": "忠诚度、责任感和振动编码：拉钢法典辩论的内部",
-          "summary_zh": "Draw Steel Codex 面临着对 Claude Code 和私人存储库的审查。以下是人工智能税、振动编码和“相信我们”治理对角色扮演游戏的意义。",
+          "title_zh": "忠诚度、责任感和氛围编程：拉钢法典辩论的内部",
+          "summary_zh": "Draw Steel Codex 面临着对 Claude Code 和私人存储库的审查。以下是人工智能税、氛围编程和“相信我们”治理对角色扮演游戏的意义。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3995,23 +3925,6 @@
           "tags": [],
           "title_zh": "“DC HeroClix Iconix”做“正义骑士”",
           "summary_zh": "含四位数套装",
-          "topic": "market",
-          "topic_label": "市场/渠道"
-        },
-        {
-          "id": "52bd0f7ada3b1f0c",
-          "title": "Marvel's Third Collaboration with Chef Jose Andres",
-          "url": "https://icv2.com/articles/news/view/64161/marvels-third-collaboration-chef-jose-andres",
-          "source": "ICv2",
-          "source_id": "icv2",
-          "category": "boardgame",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-23T08:00:45+00:00",
-          "summary": "Features the X-Men (With Ramos and Momoko Covers)",
-          "tags": [],
-          "title_zh": "漫威与厨师何塞·安德烈斯的第三次合作",
-          "summary_zh": "以 X 战警为特色（配有 Ramos 和 Momoko 封面）",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4122,23 +4035,6 @@
           "topic_label": "品牌动态"
         },
         {
-          "id": "2099bbb5e34eb1c3",
-          "title": "World's Oldest Comic Shop Changes Hands, Friar Tuck Adds Games, More!",
-          "url": "https://icv2.com/articles/news/view/64157/worlds-oldest-comic-shop-changes-hands-friar-tuck-adds-games-more",
-          "source": "ICv2",
-          "source_id": "icv2",
-          "category": "boardgame",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-22T15:09:26+00:00",
-          "summary": "Comic Shop Talk, December 2026",
-          "tags": [],
-          "title_zh": "世界上最古老的漫画店易主，塔克修士增加了游戏，还有更多！",
-          "summary_zh": "漫画店谈话，2026 年 12 月",
-          "topic": "market",
-          "topic_label": "市场/渠道"
-        },
-        {
           "id": "ee7ec38835f0a235",
           "title": "Draw Steel’s virtual tabletop is at the center of a generative AI dispute",
           "url": "https://www.rascal.news/draw-steels-virtual-tabletop-is-at-the-center-of-a-generative-ai-dispute/",
@@ -4218,8 +4114,8 @@
           "published_at": "2026-12-21T18:00:00+00:00",
           "summary": "A quintet of spinoff games from Calico, Fluxx, Tiny Towns, and Flamecraft",
           "tags": [],
-          "title_zh": "与龙探索、调制魔药、翻开《花猫》衍生卡牌：五款人气桌游衍生新作公布",
-          "summary_zh": "涵盖《Calico（花猫物语）》《Fluxx》《Tiny Towns》《Flamecraft》的五款衍生桌游。",
+          "title_zh": "与龙一起探索，酿造滋补品，并翻转印花布猫",
+          "summary_zh": "Calico、Fluxx、Tiny Towns 和 Flamecraft 的五款衍生游戏",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4235,8 +4131,8 @@
           "published_at": "2026-12-21T16:43:32+00:00",
           "summary": "Aasimar with an extra \"S\".",
           "tags": [],
-          "title_zh": "Rascal 广播时间：2026 年终桌游与跑团特别节目",
-          "summary_zh": "TRPG 领域 2026 年度话题回顾与编辑部吐槽专场。",
+          "title_zh": "广播时间：2026 年年终特别节目",
+          "summary_zh": "Aasimar 多了一个“S”。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4320,8 +4216,8 @@
           "published_at": "2026-12-20T23:29:39+00:00",
           "summary": "In a corporate techno-utopia run by a hallucinating AI, police officers compete to get the most Likes from a livestream audience.",
           "tags": [],
-          "title_zh": "桌面角色扮演新作《Smile Police 2084》现已开启公开测试",
-          "summary_zh": "在由产生幻觉的 AI 统治的企业科技乌托邦中，警员们通过直播竞相争夺观众点赞的暗黑规则跑团新作。",
+          "title_zh": "《微笑警察2084》现已开放公开测试",
+          "summary_zh": "在一个由幻觉人工智能运行的企业科技乌托邦中，警察竞相获得直播观众的最多点赞。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4354,8 +4250,8 @@
           "published_at": "2026-12-20T08:00:00+00:00",
           "summary": "Teasers for a baker's dozen of games coming out in 2027",
           "tags": [],
-          "title_zh": "新版《花砖物语》、重制版《城堡》以及《堂吉诃德》等 2027 年桌游前瞻",
-          "summary_zh": "W. Eric Martin 抢先披露十余款预计于 2027 年推出的新桌游预告。",
+          "title_zh": "新的蔚蓝、回归的城堡、另一个堂吉诃德等等",
+          "summary_zh": "2027 年推出的《面包师的十几款游戏》预告片",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4388,8 +4284,8 @@
           "published_at": "2026-12-19T21:00:00+00:00",
           "summary": "Also, we look forward to First Monday in October and CATAN on the pitch",
           "tags": [],
-          "title_zh": "冒险家、消防员还是……桌游玩家？你更偏爱哪类题材？",
-          "summary_zh": "同时展望明年 10 月档期新游及“卡坦岛绿茵场”主题联动消息。",
+          "title_zh": "冒险家、消防员还是……游戏玩家：您更喜欢什么？",
+          "summary_zh": "此外，我们期待十月的第一个星期一和球场上的卡坦",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4405,8 +4301,8 @@
           "published_at": "2026-12-19T15:36:56+00:00",
           "summary": "A rules-lite game about a punk band going on their first tour and causing havoc.",
           "tags": [],
-          "title_zh": "《JAMS!》：一款围绕朋克乐队巡演混乱的快节奏轻量桌游",
-          "summary_zh": "扮演一支首次踏上巡演之路的朋克乐队制造各种闹剧的轻量规则游戏。",
+          "title_zh": "JAMS!，快节奏朋克乐队混乱游戏",
+          "summary_zh": "这是一款规则简单的游戏，讲述了一支朋克乐队的首次巡演并造成了严重破坏。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4439,8 +4335,8 @@
           "published_at": "2026-12-19T01:00:00+00:00",
           "summary": "A new community content release for Eat the Reich.",
           "tags": [],
-          "title_zh": "在《Eat the Reich》新社区扩充包中扮演吸血鬼对抗纳粹",
-          "summary_zh": "独立 TRPG《Eat the Reich》推出全新社区规则扩展内容。",
+          "title_zh": "扮演以纳粹为食的星光吸血鬼。",
+          "summary_zh": "Eat the Reich 发布了新的社区内容。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4473,8 +4369,8 @@
           "published_at": "2026-12-18T23:00:00+00:00",
           "summary": "A free, cited atlas of 247 American myths, 2,189 variants, and 26 running arguments for GMs and worldbuilders.",
           "tags": [],
-          "title_zh": "《States of Myth》：免费开放的 200+ 美国神话设定图谱",
-          "summary_zh": "免费且标注文献出处的资料集，收录 247 个美国民间神话、2189 个变体及 26 项设定争论，供跑团 GM 与世界观作者参考。",
+          "title_zh": "神话国家：200 多个美国神话的免费地图集",
+          "summary_zh": "这是一本免费的引用地图集，收录了 247 个美国神话、2,189 个变体以及 26 个为 GM 和世界建设者提供的连续论证。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4490,8 +4386,8 @@
           "published_at": "2026-12-18T21:00:00+00:00",
           "summary": "The hybrid conference returns to Argentina on September 15–17, 2027, with a proposed discussion on role-playing games as an art form.",
           "tags": [],
-          "title_zh": "阿根廷拉普拉塔将主办第 11 届国际角色扮演游戏研究研讨会",
-          "summary_zh": "混合形式学术会议将于 2027 年 9 月 15–17 日在阿根廷举行，聚焦将 RPG 视作艺术形式的探讨。",
+          "title_zh": "拉普拉塔将主办第 11 届角色扮演游戏研究国际研讨会",
+          "summary_zh": "混合会议将于 2027 年 9 月 15 日至 17 日返回阿根廷，并提议讨论角色扮演游戏作为一种艺术形式。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4507,8 +4403,8 @@
           "published_at": "2026-12-18T19:00:00+00:00",
           "summary": "A new historical TTRPG crowdfunding in February 2027",
           "tags": [],
-          "title_zh": "《3 Day Millionaires》：讲述赫尔港拖网渔民故事的新历史题材 TRPG",
-          "summary_zh": "一款全新历史题材桌面角色扮演游戏定于 2027 年 2 月开启众筹。",
+          "title_zh": "三天百万富翁：关于赫尔拖网渔民的 TTRPG",
+          "summary_zh": "2027年2月新历史TTRPG众筹",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4524,8 +4420,8 @@
           "published_at": "2026-12-18T17:00:00+00:00",
           "summary": "The first book in RealmsBound’s series on the Dalelands brings every dale up to 1501 DR, with new species, backgrounds, spells and magic items, plus three adventures for new characters.",
           "tags": [],
-          "title_zh": "Ed Greenwood 与 Mythmakers 推出全新《被遗忘的国度》资源书《山谷之地指南》",
-          "summary_zh": "RealmsBound 系列首册将所有山谷地区时间线推进至 1501 DR，新增种族、背景、法术、魔法物品及三段新手冒险。",
+          "title_zh": "埃德·格林伍德 (Ed Greenwood) 和神话制作者在新的被遗忘国度资料书中《谷地指南》中将谷地带入生活",
+          "summary_zh": "《RealmsBound》系列中关于谷地的第一本书将每个谷地的面积提升至 1501 DR，包含新物种、背景、咒语和魔法物品，以及新角色的三场冒险。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4543,8 +4439,8 @@
           "tags": [
             "Watchlist"
           ],
-          "title_zh": "Hod Publishing 发布 2026 年度复盘与 2027 年四大 Kickstarter 众筹计划",
-          "summary_zh": "出版商在年终总结中预告明年将连续发起四项桌面游戏 Kickstarter 众筹项目。",
+          "title_zh": "Hod Publishing - 2026 年回顾和 2027 年计划",
+          "summary_zh": "岁末将至，Hod Publishing 发布了今年的回顾，并公布了明年的 4 个 Kickstarter！",
           "topic": "review",
           "topic_label": "评测/口碑"
         },
@@ -4560,8 +4456,8 @@
           "published_at": "2026-12-18T15:00:00+00:00",
           "summary": "One of the three winners in the 2026 Knowledge Knight Review Jam hosted by Quinns Quest.",
           "tags": [],
-          "title_zh": "“你无法读到的《Lacuna》评测”",
-          "summary_zh": "Quinns Quest 主办的 2026 年 Knowledge Knight 评测创作大赛三大获奖作品之一。",
+          "title_zh": "你无法阅读 Lacuna 的这篇评论",
+          "summary_zh": "Quinns Quest 主办的 2026 年知识骑士评论 Jam 的三名获奖者之一。",
           "topic": "review",
           "topic_label": "评测/口碑"
         },
@@ -4628,8 +4524,8 @@
           "published_at": "2026-12-18T13:00:00+00:00",
           "summary": "Zero Angels releases its prequel mini-series",
           "tags": [],
-          "title_zh": "《Zero Angels: Foundation》——机甲题材桌游跑团实况节目上线",
-          "summary_zh": "Zero Angels 推出前传迷你跑团实况剧集。",
+          "title_zh": "零天使：基础 - 少女框架实战",
+          "summary_zh": "《零天使》迷你系列前传发布",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4645,8 +4541,8 @@
           "published_at": "2026-12-18T11:00:00+00:00",
           "summary": "Make RPGs in 60 words in January 2027!",
           "tags": [],
-          "title_zh": "“60 字微型 TRPG”创作赛（60-word RPG Jam）",
-          "summary_zh": "定于 2027 年 1 月挑战用不超过 60 个英文单词写就一套完整 RPG 规则！",
+          "title_zh": "60 字 RPG Jam",
+          "summary_zh": "2027 年 1 月制作 60 个字的 RPG！",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -4666,40 +4562,6 @@
           "summary_zh": "Hans im Glück Verlag 的 BGG 新闻博客文章（2 条评论）。",
           "topic": "market",
           "topic_label": "市场/渠道"
-        },
-        {
-          "id": "423ca8ad8f8f7eda",
-          "title": "How to Turn Casual Christmas Gaming into a Lifelong Hobby",
-          "url": "https://www.meeplemountain.com/articles/how-to-turn-casual-christmas-gaming-into-a-lifelong-hobby/",
-          "source": "Meeple Mountain",
-          "source_id": "meeplemountain",
-          "category": "boardgame",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-17T14:00:57+00:00",
-          "summary": "The other day I had to brave the wilds of Target at the holidays. Shudder . I was on a quest for a Dirty Santa gift for a party that decided to add the option late, otherwise I'd have used our board game gift guide . As long as I was there…",
-          "tags": [],
-          "title_zh": "如何将休闲圣诞游戏变成终生爱好",
-          "summary_zh": "有一天，我不得不在假期里勇敢地面对塔吉特的荒野。不寒而栗。我正在为一个聚会寻找一份肮脏的圣诞老人礼物，该聚会决定稍后添加该选项，否则我会使用我们的桌游礼物指南。只要我在那里……",
-          "topic": "market",
-          "topic_label": "市场/渠道"
-        },
-        {
-          "id": "071f86712dd54ba6",
-          "title": "Tidal Blades 2: Rise of the Unfolders Review",
-          "url": "https://www.boardgamequest.com/tidal-blades-2-rise-of-the-unfolders-review/",
-          "source": "Board Game Quest",
-          "source_id": "boardgamequest",
-          "category": "boardgame",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-17T13:43:17+00:00",
-          "summary": "I don’t know if there’s more gorgeous board game art in the world for me than in the universe of Tidal Blades; there’s just something about the colours and the art style that’s just so alluring. So when a friend gave me the opportunity to…",
-          "tags": [],
-          "title_zh": "《潮汐之刃 2：展开者的崛起》评论",
-          "summary_zh": "我不知道世界上是否还有比《潮汐之刃》的宇宙更华丽的桌游艺术；颜色和艺术风格非常吸引人。所以当一个朋友给我机会...",
-          "topic": "review",
-          "topic_label": "评测/口碑"
         }
       ],
       "health_meta": {

@@ -6,6 +6,7 @@ import json
 import tempfile
 import threading
 import unittest
+from datetime import datetime, timezone
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
@@ -14,6 +15,7 @@ from urllib.request import Request, urlopen
 from src import server as srv
 from src import store
 from src.fetcher import canonicalize_url, parse_feed_xml
+from scripts.export_static import build_static_bundle
 
 SAMPLE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
@@ -43,6 +45,11 @@ SAMPLE_ATOM = """<?xml version="1.0" encoding="UTF-8"?>
 
 
 class TestFetcherAndServer(unittest.TestCase):
+    def test_beijing_publication_time_helpers(self) -> None:
+        utc_value = datetime(2026, 12, 24, 22, 30, tzinfo=timezone.utc)
+        self.assertEqual(store.format_display_updated_at(utc_value), "2026年12月25日 06:30")
+        self.assertEqual(float(store.BEIJING_TZ.utcoffset(None).total_seconds()), 8 * 3600)
+
     def test_canonicalize_url_strips_utm(self) -> None:
         clean = canonicalize_url("https://Example.com/post?a=1&utm_source=x&fbclid=y#sec")
         self.assertEqual(clean, "https://example.com/post?a=1")
@@ -102,6 +109,16 @@ class TestFetcherAndServer(unittest.TestCase):
                 finally:
                     httpd.shutdown()
                     httpd.server_close()
+
+    def test_static_export_writes_github_pages_bundle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = build_static_bundle(Path(tmp), max_dates=14)
+            self.assertGreaterEqual(summary["digest_count"], 1)
+            self.assertTrue((Path(tmp) / "index.html").exists())
+            self.assertTrue((Path(tmp) / "data.json").exists())
+            self.assertTrue((Path(tmp) / ".nojekyll").exists())
+            html = (Path(tmp) / "index.html").read_text(encoding="utf-8")
+            self.assertIn("static-adapter.js", html)
 
 
 if __name__ == "__main__":

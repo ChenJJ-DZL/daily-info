@@ -481,7 +481,8 @@ def _extract_html_links(html_text: str, source: dict[str, Any]) -> tuple[list[st
 
 NON_RULE_NEWS_RE = re.compile(
     r"(?:盲盒|谷子|吧唧|亚克力立牌|球星卡|奥特曼卡|小马宝莉卡|sports\s+cards?|trading\s+card\s+grading|"
-    r"psa\s+10|funko\s+pop|plushie|enamel\s+pin)",
+    r"psa\s+10|funko\s+pop|plushie|enamel\s+pin|variant\s+covers?|comics?|comic\s+books?|graphic\s+novels?|"
+    r"trade\s+paperbacks?|action\s+figures?|collectible\s+statues?|marvel\s+comics|dc\s+comics)",
     re.I,
 )
 

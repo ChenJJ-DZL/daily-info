@@ -243,6 +243,11 @@ def build_gtm_for_category(
         cites = _dedupe_cites([{"source": a.get("source"), "url": a.get("url"), "title": _zh_title(a)} for a in anchors] + extra_cites)
         theme_names = "、".join(t[0] for t in themes[:3]) if themes else "综合动态"
         headline = f"{_GTM_SECTION_LABELS[section]}：提取 {len(pool)} 条信号，集中在{theme_names}。"
+        detail_text = extra_note.strip()
+        if not detail_text and anchors:
+            detail_text = "优先复核：" + "；".join(f"《{_zh_title(a)[:40]}》" for a in anchors[:2]) + "。"
+        if not detail_text:
+            detail_text = f"本期未提取到归入「{_GTM_SECTION_LABELS[section]}」层的有效信号。"
         recs: list[dict[str, Any]] = []
         if themes:
             t_name, t_action, _ = themes[0]
@@ -268,19 +273,30 @@ def build_gtm_for_category(
             "id": section,
             "label": _GTM_SECTION_LABELS[section],
             "headline": headline,
-            "detail": extra_note,
+            "detail": detail_text,
             "recommendations": recs[:3],
             "citations": cites,
             "evidence": evidence,
         }
 
     decision_pool = opportunity_items + [t for t in threat_items if t not in opportunity_items]
+    decision_detail_parts = [f"识别 {len(opportunity_items)} 条机会线索与 {len(threat_items)} 条风险/合规线索"]
+    top_opportunities = _rank_items(opportunity_items, 2)
+    top_threats = _rank_items(threat_items, 2)
+    if top_opportunities:
+        decision_detail_parts.append(
+            "优先机会：" + "；".join(f"《{_zh_title(item)[:38]}》" for item in top_opportunities)
+        )
+    if top_threats:
+        decision_detail_parts.append(
+            "优先风险：" + "；".join(f"《{_zh_title(item)[:38]}》" for item in top_threats)
+        )
     decision_layer = build_layer(
         "decision",
         decision_pool,
         "针对头部机会与风险信号指定责任人与截止日期，完成合规、定价或选品复核。",
         snapshot_cites,
-        f"识别 {len(opportunity_items)} 条机会线索与 {len(threat_items)} 条风险/合规线索。",
+        "；".join(decision_detail_parts) + "。",
     )
     demand_layer = build_layer("demand", demand_items, "将其提炼为可验证的价格带、渠道或受众假设，做小规模对照验证。", [])
     competitor_layer = build_layer("competitor", competitor_items, "录入竞品动态跟踪表，标注价格带、上市节奏与关键渠道。", [])
