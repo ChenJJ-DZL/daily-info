@@ -1,0 +1,16 @@
+categories:
+  - id: ai
+    label: AI资讯
+    conclusion_title: AI资讯 · 今日结论
+    max_conclusions: 7
+    order: 1
+  - id: furniture
+    label: 家具资讯
+    conclusion_title: 家具资讯 · 今日结论
+    max_conclusions: 7
+    order: 2
+  - id: boardgame
+    label: 桌游资讯
+    conclusion_title: 桌游资讯 · 今日结论
+    max_conclusions: 7
+    order: 3

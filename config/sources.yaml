@@ -1,0 +1,513 @@
+# Tiered Source Registry (Human-Authored Config; Runtime Health Lives in data/state/source_health.json)
+# Tiers:
+#   T1: Primary authoritative sources (official labs, associations, recalls, filings) - manual approval only
+#   T2: Vertical B2B trade media, teardown labs, deep domain outlets
+#   T3: Secondary aggregators, community feeds, newsletters (trace original links)
+#   T4: External estimates / analyst commentary
+# Statuses: active | trial | paused | quarantined_ref | banned
+
+governance:
+  max_consecutive_failures: 3
+  pause_cooldown_hours: 24
+  trial_min_days: 7
+  auto_disable_on_failure: true
+
+sources:
+  # ============================================================================
+  # 1. AI 资讯 (AI & LLM Engineering / Industry)
+  # ============================================================================
+  - id: openai-news
+    category: ai
+    name: OpenAI News
+    tier: T1
+    status: active
+    priority: P0
+    url: https://openai.com/news/
+    feed_url: https://openai.com/news/rss.xml
+
+  - id: deepmind-blog
+    category: ai
+    name: Google DeepMind Blog
+    tier: T1
+    status: active
+    priority: P0
+    url: https://deepmind.google/blog/
+    feed_url: https://deepmind.google/blog/rss.xml
+
+  - id: huggingface-blog
+    category: ai
+    name: Hugging Face Blog
+    tier: T1
+    status: active
+    priority: P0
+    url: https://huggingface.co/blog
+    feed_url: https://huggingface.co/blog/feed.xml
+
+  - id: google-ai-blog
+    category: ai
+    name: Google AI Blog
+    tier: T1
+    status: active
+    priority: P0
+    url: https://blog.google/technology/ai/
+    feed_url: https://blog.google/technology/ai/rss/
+
+  - id: simon-willison
+    category: ai
+    name: Simon Willison Weblog
+    tier: T2
+    status: active
+    priority: P0
+    url: https://simonwillison.net/
+    feed_url: https://simonwillison.net/atom/everything/
+
+  - id: the-decoder
+    category: ai
+    name: The Decoder
+    tier: T2
+    status: active
+    priority: P1
+    url: https://the-decoder.com/
+    feed_url: https://the-decoder.com/feed/
+
+  - id: techcrunch-ai
+    category: ai
+    name: TechCrunch AI
+    tier: T2
+    status: active
+    priority: P1
+    url: https://techcrunch.com/category/artificial-intelligence/
+    feed_url: https://techcrunch.com/category/artificial-intelligence/feed/
+
+  - id: qbitai
+    category: ai
+    name: 量子位
+    tier: T2
+    status: active
+    priority: P0
+    url: https://www.qbitai.com/
+    feed_url: https://www.qbitai.com/feed
+
+  - id: theverge-ai
+    category: ai
+    name: The Verge AI
+    tier: T2
+    status: active
+    priority: P1
+    url: https://www.theverge.com/ai-artificial-intelligence
+    feed_url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+
+  - id: mit-tr-ai
+    category: ai
+    name: MIT Tech Review AI
+    tier: T2
+    status: active
+    priority: P1
+    url: https://www.technologyreview.com/topic/artificial-intelligence/
+    feed_url: https://www.technologyreview.com/topic/artificial-intelligence/feed/
+
+  - id: github-blog-ai
+    category: ai
+    name: GitHub Blog AI & ML
+    tier: T2
+    status: active
+    priority: P1
+    url: https://github.blog/ai-and-ml/
+    feed_url: https://github.blog/ai-and-ml/feed/
+
+  - id: codex-releases
+    category: ai
+    name: OpenAI Codex Releases
+    tier: T1
+    status: active
+    priority: P1
+    window_hours: 168
+    url: https://github.com/openai/codex/releases
+    feed_url: https://github.com/openai/codex/releases.atom
+
+  - id: claude-code-releases
+    category: ai
+    name: Claude Code Releases
+    tier: T1
+    status: active
+    priority: P1
+    window_hours: 168
+    url: https://github.com/anthropics/claude-code/releases
+    feed_url: https://github.com/anthropics/claude-code/releases.atom
+
+  - id: gemini-cli-releases
+    category: ai
+    name: Gemini CLI Releases
+    tier: T1
+    status: active
+    priority: P1
+    window_hours: 168
+    url: https://github.com/google-gemini/gemini-cli/releases
+    feed_url: https://github.com/google-gemini/gemini-cli/releases.atom
+
+  - id: arstechnica-ai
+    category: ai
+    name: Ars Technica AI
+    tier: T3
+    status: active
+    priority: P1
+    url: https://arstechnica.com/ai/
+    feed_url: https://arstechnica.com/ai/feed/
+
+  - id: hn-algolia-ai
+    category: ai
+    name: Hacker News AI (Algolia)
+    tier: T3
+    status: active
+    priority: P1
+    type: json_api
+    window_hours: 168
+    url: https://news.ycombinator.com/
+    feed_url: https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&numericFilters=points>=10&hitsPerPage=30
+
+  # ============================================================================
+  # 2. 家具资讯 (Furniture & Bedding Industry, Sleep Core Weighted)
+  # ============================================================================
+  - id: ispa-sleepproducts
+    category: furniture
+    name: ISPA Sleep Products
+    tier: T1
+    status: active
+    priority: P0
+    window_hours: 168
+    url: https://sleepproducts.org/
+    feed_url: https://sleepproducts.org/feed/
+    fallback_feed_url: https://news.google.com/rss/search?q=site:sleepproducts.org&hl=en-US&gl=US&ceid=US:en
+
+  - id: cpsc-recalls
+    category: furniture
+    name: CPSC Recalls (US Safety)
+    tier: T1
+    status: active
+    priority: P0
+    window_hours: 168
+    url: https://www.cpsc.gov/Recalls
+    feed_url: https://www.cpsc.gov/Newsroom/CPSC-RSS-Feed/Recalls-RSS
+    include_keywords:
+      - mattress
+      - bed
+      - bedding
+      - crib
+      - bunk
+      - pillow
+      - sofa
+      - couch
+      - chair
+      - dresser
+      - cabinet
+      - furniture
+      - foam
+      - sleep
+
+  - id: beddingnewsnow
+    category: furniture
+    name: Bedding News Now
+    tier: T2
+    status: active
+    priority: P0
+    window_hours: 168
+    url: https://beddingnewsnow.com/
+    feed_url: https://beddingnewsnow.com/feed/
+    exclude_keywords:
+      - job
+      - jobs
+      - hiring
+      - career
+      - sales specialist
+      - sales consultant
+      - apply now
+
+  - id: bedtimesmagazine
+    category: furniture
+    name: BedTimes Magazine
+    tier: T2
+    status: active
+    priority: P0
+    url: https://bedtimesmagazine.com/
+    feed_url: https://bedtimesmagazine.com/feed/
+
+  - id: sleepsavvy
+    category: furniture
+    name: Sleep Savvy Magazine
+    tier: T2
+    status: active
+    priority: P0
+    url: https://sleepsavvymagazine.com/
+
+  - id: naplab
+    category: furniture
+    name: NapLab
+    tier: T2
+    status: active
+    priority: P0
+    url: https://naplab.com/
+
+  - id: sleepopolis
+    category: furniture
+    name: Sleepopolis
+    tier: T2
+    status: active
+    priority: P0
+    url: https://sleepopolis.com/
+
+  - id: homenewsnow
+    category: furniture
+    name: Home News Now
+    tier: T2
+    status: active
+    priority: P1
+    url: https://homenewsnow.com/
+    feed_url: https://homenewsnow.com/feed/
+    exclude_keywords:
+      - job
+      - jobs
+      - hiring
+      - career
+      - sales specialist
+      - sales consultant
+
+  - id: furnituretoday
+    category: furniture
+    name: Furniture Today
+    tier: T2
+    status: active
+    priority: P0
+    window_hours: 168
+    url: https://www.furnituretoday.com/
+    feed_url: https://www.furnituretoday.com/feed/
+    fallback_feed_url: https://news.google.com/rss/search?q=site:furnituretoday.com&hl=en-US&gl=US&ceid=US:en
+
+  - id: businessofhome
+    category: furniture
+    name: Business of Home
+    tier: T2
+    status: active
+    priority: P1
+    url: https://businessofhome.com/
+
+  - id: furniturenews-uk
+    category: furniture
+    name: Furniture News
+    tier: T2
+    status: active
+    priority: P1
+    url: https://www.furniturenews.net/
+
+  - id: worldfurnitureonline
+    category: furniture
+    name: World Furniture Online
+    tier: T2
+    status: active
+    priority: P1
+    window_hours: 168
+    url: https://www.worldfurnitureonline.com/
+    feed_url: https://www.worldfurnitureonline.com/feed/
+
+  - id: furnituretoday-cn
+    category: furniture
+    name: 今日家居 FurnitureToday China
+    tier: T2
+    status: active
+    priority: P0
+    url: https://www.furnituretoday.cn/
+
+  - id: 77d-cn
+    category: furniture
+    name: 77度家居
+    tier: T2
+    status: active
+    priority: P1
+    url: https://www.77d.cn/
+
+  - id: dezeen-furniture
+    category: furniture
+    name: Dezeen Furniture
+    tier: T3
+    status: active
+    priority: P1
+    url: https://www.dezeen.com/design/furniture/
+    feed_url: https://www.dezeen.com/design/furniture/feed/
+
+  - id: design-milk
+    category: furniture
+    name: Design Milk
+    tier: T3
+    status: active
+    priority: P1
+    url: https://design-milk.com/
+    feed_url: https://design-milk.com/feed/
+
+  - id: designboom-furniture
+    category: furniture
+    name: Designboom Furniture
+    tier: T3
+    status: active
+    priority: P1
+    url: https://www.designboom.com/design/
+    feed_url: https://www.designboom.com/feed/
+    include_keywords:
+      - furniture
+      - sofa
+      - chair
+      - mattress
+      - bed
+      - bedding
+      - table
+      - lighting
+      - interior
+
+  # ============================================================================
+  # 3. 桌游资讯 (Rule-Based Tabletop Games, Strict Exclusion of Pure Collectibles)
+  # ============================================================================
+  - id: boardgamewire
+    category: boardgame
+    name: BoardGameWire
+    tier: T2
+    status: active
+    priority: P0
+    window_hours: 168
+    url: https://boardgamewire.com/
+    feed_url: https://boardgamewire.com/index.php/feed/
+    fallback_feed_url: https://news.google.com/rss/search?q=site:boardgamewire.com&hl=en-US&gl=US&ceid=US:en
+
+  - id: icv2
+    category: boardgame
+    name: ICv2
+    tier: T2
+    status: active
+    priority: P0
+    url: https://icv2.com/
+    feed_url: https://icv2.com/rss
+
+  - id: wericmartin
+    category: boardgame
+    name: W. Eric Martin (BGG News)
+    tier: T2
+    status: active
+    priority: P0
+    window_hours: 168
+    url: https://wericmartin.com/
+    feed_url: https://www.wericmartin.com/latest/rss/
+
+  - id: rascal-news
+    category: boardgame
+    name: Rascal News
+    tier: T2
+    status: active
+    priority: P1
+    window_hours: 168
+    url: https://www.rascal.news/
+    feed_url: https://www.rascal.news/rss/
+
+  - id: bgg-news
+    category: boardgame
+    name: BoardGameGeek News
+    tier: T2
+    status: active
+    priority: P0
+    type: json_api
+    window_hours: 168
+    url: https://boardgamegeek.com/blog/1/boardgamegeek-news
+    feed_url: https://api.geekdo.com/api/blogs/posts?blogid=1
+
+  - id: geeknative
+    category: boardgame
+    name: Geek Native
+    tier: T2
+    status: active
+    priority: P1
+    window_hours: 168
+    url: https://www.geeknative.com/
+    feed_url: https://www.geeknative.com/feed/
+    include_keywords:
+      - board game
+      - tabletop
+      - rpg
+      - ttrpg
+      - card game
+      - kickstarter
+      - gamefound
+      - dungeons
+      - warhammer
+      - magic
+
+  - id: boardgamequest
+    category: boardgame
+    name: Board Game Quest
+    tier: T3
+    status: active
+    priority: P1
+    window_hours: 168
+    url: https://www.boardgamequest.com/
+    feed_url: https://www.boardgamequest.com/feed/
+
+  - id: meeplemountain
+    category: boardgame
+    name: Meeple Mountain
+    tier: T3
+    status: active
+    priority: P1
+    window_hours: 168
+    url: https://www.meeplemountain.com/
+    feed_url: https://www.meeplemountain.com/feed/
+
+  - id: gcores
+    category: boardgame
+    name: 机核 GCORES
+    tier: T3
+    status: active
+    priority: P1
+    url: https://www.gcores.com/
+    feed_url: https://www.gcores.com/rss
+    include_keywords:
+      - 桌游
+      - 卡牌
+      - 万智牌
+      - 宝可梦
+      - 战棋
+      - 战锤
+      - 跑团
+      - TRPG
+      - D&D
+      - Gamefound
+      - Kickstarter
+      - 摩点
+      - 新物集
+      - 骰子
+
+  - id: boardgamenews-uk
+    category: boardgame
+    name: Board Game News UK (Static Hub - No RSS)
+    tier: T3
+    status: paused
+    priority: P1
+    url: https://www.boardgamenews.co.uk/
+
+  - id: cgigc-report
+    category: boardgame
+    name: 中国音数协游戏工委 (JS Frame - Paused)
+    tier: T1
+    status: paused
+    priority: P1
+    url: https://www.cgigc.com.cn/report.html
+
+  - id: kayou-suplay-ref
+    category: boardgame
+    name: 卡游/Suplay 招股书旁证
+    tier: T4
+    status: quarantined_ref
+    priority: P1
+    url: https://www.hkexnews.hk/
+
+  - id: dicebreaker
+    category: boardgame
+    name: Dicebreaker (Shut Down 2024)
+    tier: T2
+    status: banned
+    priority: P1
+    url: https://www.dicebreaker.com/

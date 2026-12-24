@@ -1,7 +1,27 @@
-.DS_Store
+# Environment
+.env
 .venv/
-.argos/
+venv/
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
 
+# Runtime raw fetches, caches, user state & logs (track curated digests & rankings)
+data/raw/*.json
+data/state/*.json
+logs/
+*.log
+
+# Local agent / workspace metadata & temporary exports
+.workbuddy/
+.wbapp_*.genie
+.claude/
+tmp/
+*.tmp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

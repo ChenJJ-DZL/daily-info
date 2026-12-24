@@ -1,251 +1,109 @@
-# daily-info · 每日资讯
+# Daily News Dashboard (每日资讯看板)
 
-一个零域名成本、公开可分享、自动更新的每日资讯站：**GitHub Pages 托管前端 + GitHub Actions 定时抓取与发布**。页面按 Muse 中“每日资讯”的内容结构复刻，覆盖 AI、家具、桌游三个板块，并在北京时间每周二、周五 06:00 发布新一期。
+An open-source, **model-agnostic** and **harness-agnostic** personal daily industry briefing dashboard, faithfully styled after the Muse "每日资讯" workspace layout.
 
-- 在线站点：<https://chenjj-dzl.github.io/daily-info/>
-- 仓库地址：<https://github.com/ChenJJ-DZL/daily-info>
-- 手动刷新入口：<https://github.com/ChenJJ-DZL/daily-info/actions/workflows/refresh.yml>
-- 数据文件：`docs/data/current.json`
-- 运行历史：`docs/data/history.json`
+- **Zero LLM Lock-in**: Pluggable summarizer adapters for any OpenAI-compatible API (OpenAI, DeepSeek, Ark, OpenRouter, Ollama, LM Studio, vLLM), Anthropic Claude, Google Gemini, external CLI/agent commands, or deterministic zero-LLM extractive mode.
+- **Harness-Native Workflow**: Any AI coding harness (Antigravity, Claude Code, Codex, OpenCode, Cursor) can run `fetch -> export-prompt -> summarize -> validate` using `AGENTS.md` and `schemas/digest.schema.json`.
+- **1:1 Interactive Web UI**:
+  - Top date & unread pill + historical date switcher (`<` / dropdown / `>`) + `刷新全部` trigger
+  - Sticky category segmented tabs (`AI资讯` / `家具资讯` / `桌游资讯`) with live unread counters
+  - Mint-green `今日结论` card with numbered points and clickable `[n]` superscript citations + hover preview
+  - Bilingual display (`原文 + 中文翻译`) for non-Chinese news items across citations, feed stream, and `extractive` conclusions (via batched zero-key `clients5` translator + domain terminology glossary + optional Argos offline fallback)
+  - Rule-based 5-layer **GTM 决策建议看板** (`决策清单` / `需求信号` / `竞品动作` / `渠道与供给` / `公开市场 TOP10`) for `家具资讯` & `桌游资讯`, integrating local e-commerce & global crowdfunding/retail signals
+  - Collapsible `原文引用列表` synchronized with read/unread state & `★ 收藏` bookmarks + topic tags + local watchlist highlight keywords
+  - Source health drawer with per-category coverage & latency metrics (`24h 新增`、`平均耗时`、`中文标题/双语/出处覆盖率`)
+  - Bottom-right Word-style whole-page find (`页面查找`, highlight & prev/next jump) and `回到顶部` button
 
-> GitHub Pages 只能托管静态页面，不能像 Muse Space 一样在浏览器里直接执行付费抓取任务。因此本项目的“↻ 刷新全部”按钮只重新读取 GitHub Pages 上最新已发布的数据；真正的抓取、去重、生成和提交由 GitHub Actions 执行。公开访客无法触发后台任务，避免滥用和费用风险。
-
-## 已实现功能
-
-- 三个板块：AI资讯、家具资讯、桌游资讯，分别独立统计和展示。
-- “今日结论”：按时效与信源权重自动挑选近期重点，带数字出处上标并跳到原文。
-- 资讯流：按北京时间日期分组，支持分类筛选、全文搜索、收藏、已读/未读；所有非中文标题、摘要、详情均以“中文译文 + 原文”双语展示。
-- 内容卡片：分类、双语信源名称、信源层级、地区口径、必看标记、关注命中、图片、来源跳转、双语详情展开。
-- 稳定性自检：页面直接展示信源成功数、有效产出数、平均抓取时间、最新条目年龄、24 小时新增、原始出处覆盖、图片地址覆盖、中文标题覆盖、双语覆盖和失败源。
-- 信源状态表：可展开查看每个信源的抓取成功/失败、保留条数、耗时与错误。
-- 家具/桌游 GTM 看板：每层输出“总结性描述 + 优先建议动作 + 证据线索”，并把 Amazon/Kickstarter 公开市场信号纳入判断；明确区分事实、建议与原文出处。
-- 公开销售与热度榜：接入 Amazon Best Sellers / New Releases（桌游、家具、寝具）与 Kickstarter 公开众筹数据（过去 365 天成功项目），展示零售畅销榜、新品热度榜、众筹金额榜、评论量榜，并双语展示商品/项目。
-- 关注清单：仓库配置的全局关注词会参与抓取结果标记；访客在本页添加的词只保存在自己浏览器中用于高亮。
-- 本地阅读状态：收藏、已读状态保存在浏览器 `localStorage`，不写入公共仓库。
-- 响应式暗色 UI、键盘可操作按钮、可访问性标签、外部链接 `noreferrer` 与 HTML 转义。
-
-## 为什么选择 GitHub Pages
-
-| 需求 | GitHub Pages + Actions 的答案 |
-| --- | --- |
-| 不购买域名也能有在线链接 | 有，`https://<用户名>.github.io/daily-info/` |
-| 分享给别人直接打开 | 公开仓库 + 公开 Pages 站点，无需访客登录 |
-| 自动更新 | GitHub Actions 支持 cron 定时任务和 `workflow_dispatch` 手动触发 |
-| 数据持久化 | 每次抓取写入 `docs/data/current.json`，随提交进入 Git 历史 |
-| 零服务器运维 | 不需要 VPS、数据库或常开的个人电脑 |
-| 失败时保留上一期 | 定时任务提前生成带 `publishAt` 的新数据包；发布前前端继续展示 `previous`，发布后才原子切到新一期 |
-
-限制也同样明确：GitHub Pages 没有后端 API，不能安全地从公开网页直接触发写操作；GitHub Actions 的定时任务不承诺精确到秒，官方允许延迟，通常可能延后数分钟。页面用 05:00 启动、06:00 生效的两阶段方式降低延迟影响；如果任务晚于 06:00 才完成，新一期会在完成后立即生效。
-
-## 自动化时间表
-
-- 展示口径：**每周二、周五 06:00（北京时间）**。
-- Actions cron：`0 21 * * 1,4`（UTC）。
-  - UTC 周一 21:00 = 北京时间周二 05:00；
-  - UTC 周四 21:00 = 北京时间周五 05:00。
-- 流程：
-  1. 05:00 左右启动抓取、清洗、去重、分类、双语翻译、公开榜单采集和质检；预留 60 分钟用于模型/外站波动；
-  2. 生成新一期数据，写入 `publishAt = 当日 06:00（Asia/Shanghai）`；
-  3. 若当前还没到 06:00，前端继续展示 `previous`；
-  4. 到 06:00 自动切到新一期，无需再次推送；
-  5. 如果 Actions 延迟到 06:00 之后才完成，`publishAt` 已过期，任务一提交即可见；
-  6. 任一板块源成功率低于 80%、权重 ≥ 90 的核心源失败、无数据或时效超 SLA 时，该板块沿用上一期并标记“降级保护”，不会用空数据或缺失核心源的数据覆盖；
-  7. 全部板块均无可用数据且没有历史数据时，脚本以非零状态退出，不写覆盖文件。
-
-工作流位于 `.github/workflows/refresh.yml`。仓库所有者可在 Actions 页面选择 `Refresh daily news` → `Run workflow` 手动刷新。手动触发立即发布，不等待 06:00。
-
-## 数据源
-
-当前配置 26 个直连 RSS/Atom 源，定义在 `pipeline/sources.yaml`。每个源都带有 `tier`（信源层级）、`source_type`（官方/媒体/社交）、`scope`（地区口径）、`weight` 与单次最多读取条数。
-
-### AI资讯（13 源）
-
-- 官方/一手：OpenAI News、Google AI Blog、Google DeepMind、Hugging Face、OpenAI Codex Releases、Claude Code Releases、Gemini CLI Releases。
-- 行业/深度：量子位、TechCrunch AI、The Verge AI、Ars Technica AI、MIT Technology Review AI、GitHub Blog AI & ML。
-
-### 家具资讯（6 源）
-
-- 行业/垂直：Bedding News Now、BedTimes、Home News Now。
-- 设计/室内：Dezeen、Design Milk、Designboom（限定标题必须命中家具/家居相关词，减少建筑、汽车等非家具内容）。
-
-### 桌游资讯（7 源）
-
-- 行业/深度：BoardGameWire、ICv2、Rascal News、Tabletop Gaming、Geek Native。
-- 评测：Board Game Quest、Meeple Mountain。
-
-### 公开销售与众筹数据
-
-这部分回答“为什么 Muse 能做榜单、我们也能不能做”。现在已接入可公开复核的数据，而不是把热度伪装成销量：
-
-- **Amazon Best Sellers（实时页面）**：桌游畅销榜（node `166225011`）、家具畅销榜（`1063306`）、寝具畅销榜（`1063252`）。解析平台名次、价格、评分、评论量、图片与商品链接。
-- **Amazon New Releases（实时页面）**：桌游新品榜、家具新品榜、寝具新品榜，用于新品热度观察。
-- **Amazon 评论量榜**：把桌游/家具畅销榜中的公开评论量重新排序，作为累计销量/口碑热度信号，并明确标注“不等于当期销量”。
-- **Kickstarter 公开项目数据**：从 Web Robots 每月公开抓取的 Kickstarter JSON 数据集中流式筛选“过去 365 天成功项目”。桌游使用 `Tabletop Games` 全量类目；家具使用 `Design/Product Design/Home` 中命中家具、沙发、床垫、枕头、椅子、柜类等关键词且排除玩具/风扇/滑板车等无关项目。
-- **每行公开字段**：项目/商品名、平台名次、公开价格或募资额（USD/原币与人民币估算）、评分、评论量、支持者数、目标达成率、商品图、原始来源链接、数据抓取时间。
-- **口径边界**：Amazon 排名是平台畅销信号，不是全市场销量/GMV；Kickstarter 月度快照有通常数天到数周的更新滞后。页面和 README 都明示这些限制，不用推算数字冒充平台未公开的数据。
-
-### 已知未接入的源
-
-- Furniture Today：数据中心请求返回 403，未作为核心源，避免 Actions 每次必然失败。
-- Business of Home、Furniture News、Sleep Savvy、Board Game Beat：探测时分别出现 404、526 或 TLS/网络错误，暂未纳入。
-- BoardGameGeek XML API：当前返回 401，HTML 榜单对自动化请求返回 403（Cloudflare），需额外认证，暂不作为硬依赖。
-- Gamefound：公开探索页对自动化请求返回 403（Cloudflare）；Kickstarter 官方探索 JSON 也返回 403，因此改用 Web Robots 的公开月度数据集。
-- Reddit：未认证 RSS 返回 403，暂不依赖。
-- 这些源后续可在 `pipeline/sources.yaml` 重新探测并启用；每次运行都会把失败原因记录在页面的信源状态表中。
-
-## 数据处理流程
-
-1. **并发抓取**：线程池并发请求 26 个源，单源超时 22 秒，连接/读取失败自动重试一次。
-2. **时效过滤**：AI 只保留最近 14 天，家具/桌游最近 28 天；无有效发布时间的条目丢弃。
-3. **主题过滤**：设计、泛科技与泛娱乐源按标题关键词过滤；家具招聘广告等明确排除。
-4. **去重合并**：规范化 URL、规范化标题、近似标题 Jaccard 相似度，以及 3 天内标题+摘要相似度合并；重复事件保留更高权重源并把其他来源放进 `citations`。
-5. **分类**：AI 分为模型、Harness、能力突破、订阅优惠、VPS/机场；家具与桌游按产品、品牌、市场、法规、展会、报告、评测、众筹、投稿分类。
-6. **文章元信息补全**：对每板块前 24–28 条抓取文章页的 `og:description` / `og:image`，失败不阻断主流程；图片只使用公开页面提供的地址，不下载盗链文件。
-7. **全量双语翻译**：所有非中文标题、摘要、详情、商品名、众筹项目名与简介都生成中文译文并保留原文。质量优先使用公开翻译网页端点 `clients5.google.com` 的批量翻译；若该端点被限流、网络不可达或返回行数不匹配，自动退回 Actions 内安装的离线 Argos 英→中模型作为确定性兜底。另有术语后处理（如 AI agents→AI 智能体、board game→桌游）提高可读性。配置 `LLM_API_KEY`/`LLM_MODEL` 时还可在翻译前生成更高质量摘要。
-8. **结论生成**：优先最近 72 小时，其次 7 天内，再按重要性和信源权重选择最多 7 条；结论直接使用中文译文并带原始引用。
-9. **公开榜单采集**：并发抓取 Amazon 页面并解析商品卡片；下载 Web Robots 最新 Kickstarter `.json.gz` 月度快照并用流式逐行解析，筛出过去 365 天成功项目；按募资额、平台排名和评论量计算各榜名次。
-10. **GTM 总结与建议**：把翻译后的资讯 + 公开榜单送入规则化 GTM 分析器，按需求、竞品、渠道、机会/威胁与公开市场 TOP10 生成“本层总结、优先建议动作、证据线索”。建议带 P1/P2 优先级、时间窗口、理由和引用；不把自动建议包装成人工结论。
-11. **质检与发布**：生成每板块质量指标、总体 warnings、榜单源状态、运行历史和带 `publishAt` 的原子发布包。
-
-## 稳定性与时效性评估
-
-### 首次真实抓取结果（2026-12-22，北京时间）
-
-| 板块 | 保留条数 | 抓取成功源 | 平均抓取耗时 | 最新条目年龄 | 24h 新增 | 图片地址覆盖 | 中文标题覆盖 | 原始出处覆盖 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| AI资讯 | 90 | 13/13 | 727 ms | 0.22 小时 | 41 | 46/90 | 6/90 | 90/90 |
-| 家具资讯 | 45 | 6/6 | 1262 ms | 1.72 小时 | 3 | 23/45 | 0/45 | 45/45 |
-| 桌游资讯 | 65 | 7/7 | 1092 ms | 1.46 小时 | 9 | 31/65 | 0/65 | 65/65 |
-
-这说明当前直连源组合在本地网络下首次达到 **26/26 成功**，三个板块的最新条目都在 2 小时内，AI 24 小时新增最多，家具更新频率最低。页面每次都会把最新读数写入 `docs/data/history.json`，后续可看长期成功率而不只看单次结果。
-
-### GitHub Actions 真跑观察（2026-12-22）
-
-本地成功后，又在 GitHub 托管 runner 上连续手动触发了 4 次真实更新，暴露了网络环境差异：
-
-- Actions 首次运行：26/26 成功，三板块 90/45/65 条，说明工作流、测试、提交和 Pages 更新链路可用。
-- 后续一次：24/26。`BoardGameWire` 出现 `Network is unreachable`，`Board Game Quest` 返回 415；桌游一度降为 48 条。由于当时只按“成功率 ≥ 70%”判断，5/7 仍被标为正常——这是首轮方案暴露出的错误阈值。
-- 已修复：降级阈值提高到 **源成功率 ≥ 80% 且核心源（weight ≥ 90）不得失败**。核心源失败时保留上一期的完整板块并标记“降级保护”，页面显示失败源与沿用时间。
-- 又一个 Actions 运行：24/26，`BoardGameWire` 与 `Board Game Quest` 再次失败；桌游成功沿用上一期的 65 条，不再用缺失核心源的 48 条覆盖。
-- 最新一次 Actions 运行：25/26，`BoardGameWire` 恢复、`Tabletop Gaming` 返回 403；桌游 6/7 = 85.7% 且无核心源失败，因此正常发布 55 条并在失败源列表保留 403 记录。
-- 升级双语/GTM/榜单后的 Actions 运行（17:15 UTC）：源成功 24/26；AI 13/13、家具 6/6 正常更新，桌游 5/7（`BoardGameWire` 与 `Board Game Quest` 再次失败）触发核心源降级并沿用上一期完整 65 条；三板块双语覆盖分别为 242/242、135/135、195/195，缺失 0；Amazon 与 Kickstarter 榜单源全部正常。
-- 另用不可达 URL 模拟核心源故障做了本地集成演练：输出为 `status=degraded`、`carriedForward=true`，原始完整板块被保留，核心故障写入 `criticalFailures`。
-
-结论：**代码、调度和发布链路稳定，最大不确定性来自外部信源在 GitHub runner 网络中的差异化拦截**。因此系统不能把“请求返回”当作唯一目标，必须持续展示单源健康度并允许非核心源降级、核心源故障时保留上一期。
-
-### 翻译与公开榜单的稳定性验证（2026-12-23 更新）
-
-- **翻译覆盖**：本地完整管线已验证三个板块双语必填字段覆盖为 `242/242`（AI）、`135/135`（家具）、`195/195`（桌游），缺失为 0。标题、摘要、详情全部保留英文原文并显示中文译文。
-- **Actions 翻译与耗时**：升级后的 GitHub Actions 完整运行耗时 5 分 13 秒（含依赖安装、Argos 模型缓存/安装、11 项测试、26 个新闻源、双语翻译、Amazon/Kickstarter 榜单、提交与 Pages 更新），三板块双语缺失均为 0。
-- **翻译引擎降级**：优先调用批量网页翻译，质量较好但属于非 SLA 公共端点；若不可用，自动使用已安装的离线 Argos 模型（70.7MB）兜底。离线模型较慢且词义质量较弱，因此只在批量端点失败时使用。
-- **翻译耗时**：本地一次完整采集 + 翻译 + 榜单 + 发布约 2–4 分钟；Actions 使用 05:00 启动，为 06:00 发布预留约 60 分钟。
-- **榜单可用性**：本地一次真实运行中，Amazon 桌游/家具/寝具畅销榜与新品榜全部解析成功；Amazon 家具相关 4 个页面各解析 30 条。Kickstarter 最新公开快照为 `2026-12-14`，流式读取 94,065 条记录，筛出 980 个过去 365 天成功且符合类目/关键词的项目（桌游 974、严格家具/寝具匹配 6），最终展示桌游众筹 20 条、家具众筹 6 条。
-- **榜单诚实性**：平台排名、评论量和众筹 USD 募资额都是原始字段；平台不公开的“全市场销量/GMV”不推算、不编造。Kickstarter 页面 / Gamefound / BGG 的 403/401 说明“公开”不等于“允许程序稳定抓取”，因此优先用开放月度数据集和能正常返回的 Amazon 页面。
-- **失败保护**：如果榜单某数据源失败，页面仍展示其他可用榜单；全部不可用且存在上一期榜单时沿用上一期，并在稳定性自检里显示失败源。
-
-### 分项稳定性判断
-
-| 难点 | 当前方案 | 稳定性评价与风险 |
-| --- | --- | --- |
-| 新闻抓取时效 | 26 个直连 RSS/Atom、05:00 预抓取、06:00 生效 | **中高**：直连源比搜索聚合稳定，最新条目可到分钟级；但 Actions runner 与本地网络可用源不同，且 Actions 本身可能排队，不能承诺 06:00:00 精确上线 |
-| 单源故障 | 单源隔离、重试、失败列表、核心源阈值与降级保护 | **高**：一个源 403/超时不会拖垮整次运行；若板块成功率低于 80% 或核心源失败会沿用上一期 |
-| 数据新鲜度 | 14/28 天窗口、最新条目年龄、24h 新增、过期 SLA | **中高**：页面对公众明示最新年龄；但家具/桌游源更新频率低，非每天都有足够新稿 |
-| 去重与串台 | URL/标题/摘要相似度，标题驱动分类，设计源标题过滤 | **中**：避免大多数重复与泛内容，但不同媒体改写较强或同题不同角度仍可能漏合并/误合并 |
-| 原文可追溯 | 每条保留原文链接、信源层级、地区、发布时间；结论带上标 | **高**：100% 当前条目有出处；但引用只证明“原文如此”，不等于事实自动正确 |
-| 双语翻译 | 批量网页翻译优先 + Argos 离线兜底 + 术语表；全量覆盖率质检 | **中高**：保证中文译文与英文原文同时存在；网页端点可能限流，离线兜底可读性较弱；译文仍需结合原文核对专名与数字 |
-| 图片 | feed/og:image 地址、失败隐藏、覆盖率展示 | **中低**：当前覆盖约 50%，依赖外部图片站且未缓存；图片可能失效或被防盗链限制 |
-| GTM 判断 | 分层主题统计 + 公开市场快照 + P1/P2 建议 + 证据引用 | **中高**：结构和行动建议稳定，适合周度 GTM 初筛；主题与建议由规则生成，复杂战略仍需人工判断 |
-| 公开榜单 | Amazon 实时平台榜 + Kickstarter 公开月度数据集 + 原币/人民币换算 + 来源链接 | **中高**：数据真实可复核；Amazon 排名不等于全市场销量，Kickstarter 月度快照有时滞，平台 403 可能造成单项降级 |
-| 免费托管 | GitHub Pages + Actions | **中高**：零成本、脱离个人电脑；但受 GitHub 平台可用性、Actions 配额与网络访问影响，中国大陆访问速度不保证 |
-
-### 已内置的失败保护
-
-- 单源异常：捕获异常并继续其他源。
-- 板块降级：源成功率不足、无条目或超过新鲜度 SLA 时沿用上一期，页面显示“降级保护”。
-- 全站无数据且无历史：退出失败，不覆盖旧数据。
-- 发布前不泄露为当前期：数据包同时带 `issue` 与 `previous`，前端按 `publishAt` 决定显示哪一期。
-- 发布任务串行化：Actions `concurrency` 避免两次刷新同时提交。
-- 提交前跑单元测试：共 11 项测试，覆盖 URL 规范化、乱码修复、分类、去重、时效优先、06:00 发布时间、上一期保底、核心源故障降级、价格/汇率换算、Amazon 卡片解析和术语纠偏。
-
-## 翻译与可选 LLM 配置
-
-默认不需要任何密钥即可完成双语翻译：
-
-- 批量网页翻译优先，质量较好、速度快，但属于非 SLA 公共端点，可能限流或短期波动。
-- GitHub Actions 每次会安装并缓存 Argos 离线英→中模型（约 70.7MB）；网页端点失败时自动兜底，确保不会发布未翻译的英文内容。
-- 若希望进一步提升摘要质量或使用自己的模型，可增加：
-
-1. 打开仓库 `Settings → Secrets and variables → Actions`。
-2. 添加 Secret：`LLM_API_KEY`。
-3. 添加 Variable：`LLM_MODEL`（你的服务商模型名）。
-4. 可选 Variable：`LLM_BASE_URL`，默认 `https://api.openai.com/v1`，需兼容 `/chat/completions`。
-
-LLM 只负责在默认翻译之前生成更强的中文标题/摘要；抓取、过滤、去重、引用、公共榜单与发布不依赖它。LLM 请求失败会回退到默认双语翻译，不让整次任务失败。
-
-## 本地运行
+## Quick Start
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r pipeline/requirements.txt
-.venv/bin/python pipeline/install_translator.py
-.venv/bin/python -m unittest discover -s pipeline -p 'test_*.py' -v
-.venv/bin/python pipeline/refresh.py --output docs/data --history docs/data/history.json
-python3 -m http.server 8765 -d docs
+# 1. Install minimal dependencies (optional if Python stdlib fallback is enough)
+pip install -r requirements.txt
+
+# 2. (Optional) Configure any LLM provider
+cp .env.example .env
+
+# 3. Fetch live RSS/web sources & generate today's digest
+python cli.py refresh
+
+# 4. Launch the dashboard
+python cli.py serve --open
 ```
 
-打开 <http://localhost:8765/>。本机系统 Python 3.9 下已跑通；GitHub Actions 使用 Python 3.12。
+Then open `http://127.0.0.1:8787`.
 
-## 修改与维护
+## CLI Commands
 
-- **增减信源**：编辑 `pipeline/sources.yaml`，保留 `id/name/url/tier/source_type/scope/weight` 字段。
-- **修改全局关注词**：编辑 `pipeline/watchlist.yaml`。
-- **调整调度时间**：修改 `.github/workflows/refresh.yml` 中的 cron；UTC 与北京时间相差 8 小时，且无夏令时。
-- **查看或手动刷新**：打开 Actions 中的 `Refresh daily news` → `Run workflow`。
-- **修改页面**：编辑 `docs/index.html`、`docs/styles.css`、`docs/app.js`，推送到 `main` 后 GitHub Pages 自动重新发布。
-- **Issues 设置**：仓库 Pages Source 应设为 `main` 分支的 `/docs` 目录。
+| Command | Description |
+| --- | --- |
+| `python cli.py refresh --dry-run` | Test source reachability and feed parsing without writing digests or calling an LLM |
+| `python cli.py refresh` | Fetch active/trial feeds, deduplicate, summarize with configured provider, and save `data/digests/YYYY-MM-DD.json` |
+| `python cli.py fetch --hours 48` | Only fetch and save raw articles to `data/raw/YYYY-MM-DD.json` |
+| `python cli.py export-prompt --date YYYY-MM-DD` | Print/save model-agnostic prompt bundle for any external AI agent harness |
+| `python cli.py summarize --provider openai_compat` | Re-summarize an existing raw file with any provider/model |
+| `python cli.py translate --date YYYY-MM-DD` | Enrich non-Chinese items with Simplified Chinese translations |
+| `python cli.py import-rankings --category furniture --file data.xlsx` | Compute & import 4 TOP20 leaderboards (`total`/`New 365d` sales & revenue) |
+| `python cli.py fetch-rankings --category all` | Fetch live boardgame crowdfunding/retail & Amazon US/JP bestsellers + review momentum |
+| `python cli.py export-static --out <dir>` | Export self-contained static dashboard snapshot after running strict translation gate |
+| `python cli.py validate --date YYYY-MM-DD` | Validate digest structure and citation URL integrity |
+| `python cli.py serve --port 8787 --open` | Serve the web dashboard and REST API |
 
-## 目录结构
+## Model & Harness Integration
 
-```text
-.
-├── .github/workflows/refresh.yml  # 周二/周五 05:00 抓取，06:00 原子发布
-├── pipeline/
-│   ├── refresh.py                 # 抓取、去重、分类、双语、质量评估与发布
-│   ├── gtm.py                     # GTM 分层总结、建议动作与证据线索
-│   ├── market_data.py             # Amazon 榜单 + Kickstarter 公开数据集
-│   ├── translation.py             # 批量网页翻译 + Argos 离线兜底
-│   ├── install_translator.py      # 安装/缓存 Argos 英→中模型
-│   ├── sources.yaml               # 26 个 RSS/Atom 信源及权重
-│   ├── watchlist.yaml             # 全局关注词
-│   ├── requirements.txt
-│   ├── test_refresh.py            # 主链路单元测试
-│   └── test_market.py             # 榜单、价格、翻译术语测试
-├── docs/
-│   ├── index.html                 # GitHub Pages 入口
-│   ├── styles.css                 # 高保真暗色 UI
-│   ├── app.js                     # 渲染、筛选、搜索、收藏、自检、GTM
-│   ├── favicon.svg
-│   ├── .nojekyll
-│   └── data/
-│       ├── current.json           # 当前期 + 上一期保底数据
-│       └── history.json           # 每次运行的成功率与时效历史
-└── README.md
+Set `DAILY_NEWS_PROVIDER` in `.env`:
+- `extractive` (default): Zero-API-key deterministic summary built from ranked `P0`/`T1`/`T2` items.
+- `openai_compat`: Works with OpenAI, DeepSeek, Qwen, Volcengine Ark, OpenRouter, Ollama, LM Studio.
+- `anthropic`: Claude Messages API.
+- `gemini`: Gemini `generateContent` API.
+- `command`: Pipes the prompt JSON into `DAILY_NEWS_COMMAND` on `stdin` and reads digest JSON from `stdout`.
+
+Or let any AI agent harness follow [AGENTS.md](AGENTS.md) directly.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
-## 安全、隐私与合规
+## Windows Scheduled Refresh
 
-- 仓库不保存任何模型 Key、GitHub Token 或个人登录 Cookie；工作流使用 GitHub 自动生成的短期 `GITHUB_TOKEN`，权限仅 `contents: write`。
-- 页面所有动态文本都经 HTML 转义，链接限制为 `http/https`，外链带 `noreferrer`。
-- 访客的收藏、已读、本地关注词只存在各自浏览器，不上传服务器。
-- 只读取公开 RSS/Atom 和公开文章页元信息，不绕过付费墙、登录墙或访问控制；摘要不复制全文。
-- Amazon 排名与 Kickstarter/Web Robots 公开项目数据只取页面公开字段并保留来源链接；遇到 401/403 不绕过访问控制，而是降级或改用公开数据集。
-- 默认翻译会把公开英文标题/摘要发送到公开翻译网页端点；若希望完全不外发，可将翻译策略改为只用本地 Argos 模型。
-- 外部来源的版权与图片使用规则归原站点所有；如需商业再分发，应补充授权或改用自摘要与原创图。
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run_refresh.ps1
+```
 
-## 下一步可增强
+## 数据来源与月度更新 SOP（免费自动 + 情报通月度手动拉取）
 
-1. 配置 LLM Key，把模板化的 GTM 总结升级为更细致的战略建议，并提高专名翻译准确率。
-2. 增加更多稳定直连源（尤其是中文家具/桌游与官方零售数据），并长期观察 `history.json` 和历史榜单的单源可用率。
-3. 把外部商品图缓存到受控存储或改用许可明确的缩略图，降低图片失效率。
-4. 若取得 BGG/Gamefound 的官方 API 授权，可把它们加入榜单交叉验证；当前不绕过 Cloudflare。
-5. 若未来购买域名，可在不改仓库结构的前提下绑定自定义域名，提高中国大陆访问稳定性。
+为了在零额外 API 费用前提下兼顾**准确性**与**效率**，本项目采用 **“免费公开源每日自动跑 + 中国大陆电商床垫核心底座按月手动拉取情报通”** 的混合架构：
+
+### 1. 免费全自动渠道（`python cli.py refresh` / `python cli.py fetch-rankings --category all`）
+
+- **行业资讯流（含熔断半开恢复 & 板块降级保护）**：
+  - **AI 资讯**：OpenAI、Google AI、Hugging Face、Simon Willison、The Decoder、TechCrunch、量子位、Ars Technica、HN AI。
+  - **家具与睡眠资讯**：CPSC 官方安全召回（T1/P0）、ISPA、Bedding News Now、BedTimes、Sleep Savvy、NapLab、Sleepopolis、Home News Now、Business of Home、Furniture News UK、今日家居、77度家居、Dezeen、Design Milk。
+  - **规则类桌游资讯**：ICv2、W. Eric Martin、Rascal News、机核 GCORES 等，抓取层前置过滤非规则盲盒/周边/纯收藏卡。
+  - **稳定性护栏**：连续失败 3 次自动进入 24 小时熔断冷却并到期试探恢复；核心源（P0/T1）失败且板块源成功率 `< 70%` 时自动沿用上一期完整简报（`carried_forward`）；前端顶部提供“信源健康自检表”。
+- **桌游公开榜单（全自动）**：
+  - 全球众筹硬数榜：TTA（Kickstarter / Gamefound / BackerKit）+ Gamefound + 摩点 + 新物集。
+  - 零售与社区风向：Philibert（法国专营店）+ BGG Hot + Amazon US / Amazon JP 桌游热销榜。
+- **家具海外高频风向（全自动）**：
+  - 接入 **Amazon US 寝具 / 家具 Best Sellers 与 New Releases**（4 个免费公开实时榜），作为美国线上爆款与新品热度风向，仅展示排位与评分评论数，**不与国内人民币销额混排**。
+- **热榜防风控与保底**：
+  - 如需提升 Amazon 及 Cloudflare 站点的抓取通过率，可在本机可选安装浏览器 TLS 指纹库：`pip install curl_cffi`（系统会自动优先启用 Chrome 指纹，未安装则自动回退 `requests`）。
+  - 任一热榜若单次触发验证码或超时，系统自动沿用上一次成功快照并标注抓取时间，不会覆盖成空白。
+
+### 2. 中国大陆电商床垫/家具核心榜单（每月维度手动拉取 · 情报通）
+
+由于天猫、京东、抖音前台隐藏精确退货后销额且存在强风控，**中国大陆电商床垫 TOP20 销额/销量榜固定采用“每月手动拉取情报通数据 → 一键导入”流程**：
+
+1. **拉取周期**：每月 **1–5 日**，从 **情报通** 手动拉取上月（或年度累计）维度数据，覆盖 **天猫、京东、抖音** 床垫/核心家具类目。
+2. **导出表格要求（`.xlsx`）**：
+   - 分平台保留 Sheet 名称：`天猫`、`京东`、`抖音`。
+   - 推荐包含字段：`宝贝名称`、`掌柜名`（或 `品牌`）、`宝贝链接`、`上架月份`（或 `上市日期`）、`退货后销量`、`退货后销售额`、`商品类别`。
+3. **一键清洗并入库**：
+   ```powershell
+   python cli.py import-rankings --category furniture --file "D:\path\to\情报通_2026年12月_床垫.xlsx" --date 2026-12-31 --note "情报通 2026年1–12月床垫榜单（天猫/京东/抖音，New=近365天上架）"
+   ```
+4. **内置校验与保护**：
+   - 导入时自动按天猫/京东/抖音商品 ID 去重（防止同款 SKU 多次占位）。
+   - 自动按 `ref_date` 切分“上市至今累计（total）”与“近 365 天新品（New）”四张 TOP20 榜。
+   - **不会覆盖**已抓取的 Amazon US 免费海外实时风向（`retail_trends` 会自动保留）。
