@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T15:49:48.663479+00:00",
-  "display_updated_at": "2026年12月24日 23:49",
+  "updated_at": "2026-12-24T15:54:13.556174+00:00",
+  "display_updated_at": "2026年12月24日 23:54",
   "generator": {
     "provider": "extractive",
     "model": "deterministic-fallback"
@@ -131,25 +131,6 @@
           "topic_label": "行业/生态"
         },
         {
-          "id": "23c690b562c9d92e",
-          "title": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
-          "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-24T15:01:33+00:00",
-          "summary": "Claude Code creator Boris Cherny does 95% of his work in the cloud. Instead of spelling out every step, he hands off entire chunks of work to independent sessions running in auto mode. At Anthropic, Claude now handles most code reviews and…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "Claude Code 的创建者 Boris Cherny 如何改变他使用自己的工具的工作方式",
-          "summary_zh": "Claude Code 的创建者 Boris Cherny 95% 的工作在云端完成。他没有详细说明每个步骤，而是将整个工作块交给在自动模式下运行的独立会话。在 Anthropic，克劳德现在处理大部分代码审查和……",
-          "topic": "harness",
-          "topic_label": "Harness/工具"
-        },
-        {
           "id": "49ad025a1f9196aa",
           "title": "Popular to-do app Things now works with ChatGPT and Claude",
           "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
@@ -195,10 +176,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-24T13:33:24+00:00",
-          "summary": "Hacker News discussion (78 points, 24 comments).",
+          "summary": "Hacker News discussion (80 points, 25 comments).",
           "tags": [],
           "title_zh": "忠诚埔里1.5",
-          "summary_zh": "黑客新闻讨论（78 分，24 条评论）。",
+          "summary_zh": "黑客新闻讨论（80 分，25 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -220,25 +201,6 @@
           "topic_label": "行业/生态"
         },
         {
-          "id": "03ef34d6eb4325ae",
-          "title": "Gemini Helium for cyber is Google's latest AI model for cyber defense",
-          "url": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-24T11:46:27+00:00",
-          "summary": "Google's new AI model for cyber defense, Gemini Helium for cyber, is designed to coordinate multiple subagents in parallel. Google says it patched security vulnerabilities nearly as well as the larger Neon model on CWE-Bench v2 at half the…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "Gemini Helium for cyber是谷歌最新的网络防御人工智能模型",
-          "summary_zh": "谷歌用于网络防御的新人工智能模型“Gemini Helium for cyber”旨在并行协调多个子代理。谷歌表示，它修复的安全漏洞几乎与 CWE-Bench v2 上更大的 Neon 模型一样，只花费了一半的时间……",
-          "topic": "model",
-          "topic_label": "模型发布"
-        },
-        {
           "id": "03e0eb0ddee9d65e",
           "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
           "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
@@ -248,31 +210,12 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-24T11:33:09+00:00",
-          "summary": "Hacker News discussion (554 points, 335 comments).",
+          "summary": "Hacker News discussion (558 points, 340 comments).",
           "tags": [],
           "title_zh": "黄仁勋表示英伟达现在将成为一家前沿人工智能模型公司",
-          "summary_zh": "黑客新闻讨论（554 点，335 条评论）。",
+          "summary_zh": "黑客新闻讨论（558 点，340 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
-        },
-        {
-          "id": "943046c0ed0ab820",
-          "title": "Anthropic requires Claude grant applicants to waive claims over similar independent research",
-          "url": "https://the-decoder.com/anthropic-requires-claude-grant-applicants-to-waive-claims-over-similar-independent-research/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-24T11:23:16+00:00",
-          "summary": "Anthropic's Exploration Grant Program requires applicants to waive any claim arising from similarities with research the company pursues independently. Nothing in the terms obliges Anthropic to hold back from independent work in any field.…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "Anthropic 要求克劳德资助申请人放弃对类似独立研究的索赔",
-          "summary_zh": "Anthropic 的探索资助计划要求申请人放弃因与公司独立开展的研究相似而提出的任何索赔。条款中没有任何内容要求 Anthropic 阻止在任何领域的独立工作......",
-          "topic": "model",
-          "topic_label": "模型发布"
         },
         {
           "id": "bb28c172952de15e",
@@ -345,25 +288,6 @@
           "topic_label": "模型发布"
         },
         {
-          "id": "912467fd5dcb8df3",
-          "title": "OpenAI is pushing for a federal agency to oversee the world's most powerful AI",
-          "url": "https://the-decoder.com/openai-is-pushing-for-a-federal-agency-to-oversee-the-worlds-most-powerful-ai/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-24T09:55:58+00:00",
-          "summary": "OpenAI CEO Sam Altman is calling for a federal agency to oversee powerful AI systems and require companies to demonstrate that their models are safe. The agency would regulate only the handful of companies whose models could cause catastro…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "OpenAI 正在推动建立一个联邦机构来监管世界上最强大的人工智能",
-          "summary_zh": "OpenAI 首席执行官 Sam Altman 呼吁成立一个联邦机构来监督强大的人工智能系统，并要求公司证明其模型是安全的。该机构只会监管少数几家其模式可能导致灾难的公司……",
-          "topic": "industry",
-          "topic_label": "行业/生态"
-        },
-        {
           "id": "0a0e10cb3ea22d8a",
           "title": "全球第一！国产AI打破新药结构预测天花板，首选成功率达82%",
           "url": "https://www.qbitai.com/2026/12/519324.html",
@@ -375,25 +299,6 @@
           "published_at": "2026-12-24T09:46:28+00:00",
           "summary": "亮出中国版“AI联合科学家”",
           "tags": [],
-          "topic": "industry",
-          "topic_label": "行业/生态"
-        },
-        {
-          "id": "b9f38ba8bc1ab401",
-          "title": "Mathematicians call for boycott of Anthropic researcher over millions spent on supposedly historic proofs they dismiss as \"Leanslop\"",
-          "url": "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-24T09:45:30+00:00",
-          "summary": "Mathematicians are calling for a boycott of Anthropic researcher Levent Alpöge in an open letter with 547 signatures. They accuse him of submitting 14.58 million lines of deliberately obfuscated Lean code for what he claims are landmark pr…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "数学家们呼吁抵制人类研究人员，因为他们在所谓的历史证明上花费了数百万美元，他们斥为“Leanslop”",
-          "summary_zh": "数学家们在一封有 547 个签名的公开信中呼吁抵制人类研究员 Levent Alpöge。他们指控他提交了 1458 万行故意混淆的精益代码，以实现他所声称的具有里程碑意义的项目……",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -413,23 +318,6 @@
           ],
           "topic": "breakthrough",
           "topic_label": "研究突破"
-        },
-        {
-          "id": "cc6c50e99899eb0b",
-          "title": "ChatGPT and Codex now turn text prompts into layered stereo audio tracks",
-          "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P1",
-          "published_at": "2026-12-24T08:50:06+00:00",
-          "summary": "ChatGPT and Codex can now generate stereo audio tracks for videos, games, and animations, complete with sound effects, ambient sounds, instrumental music, and synthetic speech. Users can control timing and volume right in the prompt. Songs…",
-          "tags": [],
-          "title_zh": "ChatGPT 和 Codex 现在将文本提示转换为分层立体声音轨",
-          "summary_zh": "ChatGPT 和 Codex 现在可以为视频、游戏和动画生成立体声音轨，包括音效、环境声音、器乐和合成语音。用户可以直接在提示中控制时间和音量。歌曲...",
-          "topic": "harness",
-          "topic_label": "Harness/工具"
         },
         {
           "id": "e31e368363c225aa",
@@ -678,7 +566,7 @@
           "summary": "Timeback is \"the single best product I've ever built, in four decades, by far.\" - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enrolled elementary grade student at Alpha School, a school so allegedly advanced i…",
           "tags": [],
           "title_zh": "循环中没有人",
-          "summary_zh": "Timeback 是“迄今为止我四十年来打造的最好的产品”。 - Joe Liemandt，2025 年 8 月接受 Colossus 采访想象一下，您是阿尔法学校 (Alpha School) 的一名新入学的小学生，据称这所学校在...",
+          "summary_zh": "Timeback 是“迄今为止我在四十年里打造过的最好的产品”。 - Joe Liemandt，2025 年 8 月接受 Colossus 采访想象一下，您是阿尔法学校 (Alpha School) 的一名新入学的小学生，据称这所学校在...",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -800,25 +688,6 @@
           "tags": [],
           "title_zh": "英国司法机构亲自分享人工智能提示诉讼当事人",
           "summary_zh": "黑客新闻讨论（33 分，8 条评论）。",
-          "topic": "industry",
-          "topic_label": "行业/生态"
-        },
-        {
-          "id": "a1302d5333876ca3",
-          "title": "Anthropic's \"shadow company\" of AI agents shows just how weird the future of work could get",
-          "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-23T20:23:10+00:00",
-          "summary": "No Anthropic employee has written their own code in months, says Samuel Marks, the company's head of scalable oversight. Instead, a vast fleet of agents handles most of the work. The agents exchange more messages among themselves each day…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "Anthropic 的AI 智能体“影子公司”表明，未来的工作可能会变得多么奇怪",
-          "summary_zh": "Anthropic 公司可扩展监督主管塞缪尔·马克斯 (Samuel Marks) 表示，几个月来没有一名员工编写自己的代码。相反，大量的代理处理了大部分工作。代理之间每天交换更多的消息......",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1025,10 +894,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T17:46:50+00:00",
-          "summary": "Hacker News discussion (471 points, 222 comments).",
+          "summary": "Hacker News discussion (472 points, 222 comments).",
           "tags": [],
           "title_zh": "Show HN：跟踪 HN 对 AI 实验室及其模型的情绪",
-          "summary_zh": "黑客新闻讨论（471 分，222 条评论）。",
+          "summary_zh": "黑客新闻讨论（472 分，222 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1188,25 +1057,6 @@
           "topic_label": "优惠/定价"
         },
         {
-          "id": "753df9cca28afabe",
-          "title": "Google Creative Lab open-sources eight skills that teach AI agents music theory and browser audio",
-          "url": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-23T15:45:06+00:00",
-          "summary": "Google Creative Lab has released GemJam, an open-source package on GitHub that gives AI agents eight music skills developers can mix and match, from music theory and notation to MIDI control. Developers can use them to build apps like a di…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "谷歌创意实验室开源了教授AI 智能体音乐理论和浏览器音频的八项技能",
-          "summary_zh": "谷歌创意实验室发布了 GemJam，这是 GitHub 上的一个开源包，它为AI 智能体提供了八种音乐技能，开发人员可以混合和匹配，从音乐理论和记谱到 MIDI 控制。开发人员可以使用它们来构建应用程序，例如...",
-          "topic": "industry",
-          "topic_label": "行业/生态"
-        },
-        {
           "id": "611c3bdeafa2a2ba",
           "title": "Claude is refusing to do a ton of math now",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
@@ -1224,25 +1074,6 @@
           "summary_zh": "周一，Anthropic 发布了 Claude Opus 5.6 和 Claude Sonnet 5.6，这是其公开发布的两个最智能、最强大的人工智能模型。显然，他们的能力如此之强，以至于公司不得不扼杀他们。人为…",
           "topic": "model",
           "topic_label": "模型发布"
-        },
-        {
-          "id": "8eada764aa1fbf0b",
-          "title": "Coding agents can pause their own work to rewrite the software that runs them",
-          "url": "https://the-decoder.com/coding-agents-can-pause-their-own-work-to-rewrite-the-software-that-runs-them/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-23T15:06:09+00:00",
-          "summary": "With Boxbox, Microsoft researchers gave an AI coding agent the ability to rework its own harness on the fly. In tests on real-world software projects, the agent produced faster code at a lower cost than most alternatives. But it still lack…",
-          "tags": [
-            "Watchlist"
-          ],
-          "title_zh": "编码代理可以暂停自己的工作来重写运行它们的软件",
-          "summary_zh": "通过 Boxbox，微软研究人员让人工智能编码代理能够动态地重新设计自己的工具。在实际软件项目的测试中，该代理以比大多数替代方案更低的成本生成了更快的代码。但仍缺乏...",
-          "topic": "industry",
-          "topic_label": "行业/生态"
         },
         {
           "id": "8ba362decc342f50",
@@ -1405,10 +1236,10 @@
           "tier": "T3",
           "priority": "P1",
           "published_at": "2026-12-23T12:35:09+00:00",
-          "summary": "Hacker News discussion (118 points, 79 comments).",
+          "summary": "Hacker News discussion (122 points, 79 comments).",
           "tags": [],
           "title_zh": "一位以前的学生因为《纽约时报》关于人工智能的报道而欺骗了我。他错过了重点",
-          "summary_zh": "黑客新闻讨论（118 分，79 条评论）。",
+          "summary_zh": "黑客新闻讨论（122 分，79 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1430,23 +1261,6 @@
           "summary_zh": "黑客新闻讨论（18 分，7 条评论）。",
           "topic": "industry",
           "topic_label": "行业/生态"
-        },
-        {
-          "id": "8c6e1ea16e766cf7",
-          "title": "Shanghai launches automatic monthly AI-token subsidies of up to 5,000 yuan for microbusinesses",
-          "url": "https://the-decoder.com/shanghai-launches-automatic-monthly-ai-token-subsidies-of-up-to-5000-yuan-for-microbusinesses/",
-          "source": "The Decoder",
-          "source_id": "the-decoder",
-          "category": "ai",
-          "tier": "T2",
-          "priority": "P1",
-          "published_at": "2026-12-23T12:10:16+00:00",
-          "summary": "Shanghai is subsidizing AI tokens for microbusinesses, offering up to 5,000 yuan a month through a central cloud platform. The credits kick in as companies use the tokens, with no application required. The city is also building a library o…",
-          "tags": [],
-          "title_zh": "上海为小微企业推出每月最高5000元的AI代币自动补贴",
-          "summary_zh": "上海正在为微型企业提供人工智能代币补贴，通过中央云平台每月提供高达 5000 元的补贴。当公司使用代币时，积分就会开始生效，无需申请。该市还正在建设一座图书馆……",
-          "topic": "deal",
-          "topic_label": "优惠/定价"
         },
         {
           "id": "1b3ffb755a1c1825",
@@ -1639,7 +1453,7 @@
           "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library. This release catches up to Starlette's most recent implementation , including r…",
           "tags": [],
           "title_zh": "版本发布 asgi-gzip 0.4",
-          "summary_zh": "版本：asgi-gzip 0.4 我的 asgi-gzip 库模仿 Starlette 的 gzip 压缩支持，使用抓取技术来提醒我该库中的更改。此版本赶上了 Starlette 的最新实现，包括 r...",
+          "summary_zh": "版本：asgi-gzip 0.4 我的 asgi-gzip 库模仿 Starlette 的 gzip 压缩支持，使用抓取技术来提醒我该库中的更改。此版本赶上了 Starlette 的最新实施，包括 r...",
           "topic": "industry",
           "topic_label": "行业/生态"
         },
@@ -1689,7 +1503,7 @@
           "published_at": "2026-12-22T21:13:30+00:00",
           "summary": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
           "tags": [],
-          "title_zh": "朋友的 AI 挂件现在可以帮您办事——每月费用高达 999 美元",
+          "title_zh": "朋友的人工智能挂件现在可以办事——每月费用高达 999 美元",
           "summary_zh": "随着这家初创公司转向高级订阅模式，人工智能伴侣正在添加网页浏览和购物功能。",
           "topic": "deal",
           "topic_label": "优惠/定价"
@@ -1933,12 +1747,14 @@
         }
       ],
       "health_meta": {
-        "status": "ok",
+        "status": "warn",
         "carried_forward": false,
         "carried_from": null,
-        "ok_sources": 16,
+        "ok_sources": 15,
         "active_total": 16,
-        "failed_sources": [],
+        "failed_sources": [
+          "The Decoder"
+        ],
         "paused_sources": [],
         "critical_failures": []
       }
@@ -1965,15 +1781,15 @@
         },
         {
           "index": 5,
-          "text": "Furniture Today：La-Z-Boy 资深高管 Kurt Darrow 去世 - Furniture Today — La-Z-Boy 资深高管 Kurt Darrow 去世 家具今日 [5]"
+          "text": "Furniture Today：每日时事通讯下周回归 — 《今日家具》的定期通讯将在圣诞节假期后恢复正常。每日新闻通讯下周回归的帖子首先出现在《今日家具》上。 [5]"
         },
         {
           "index": 6,
-          "text": "Bedding News Now：床上用品业内人士反思充满挑战的2026年 — 距离 2026 年只剩下不到两周的时间，大多数人都认为今年对于床上用品零售商和制造商来说都是充满挑战的一年。但逆境中孕育着机遇。现在，有机会回顾 2026 年并反思…… [6]"
+          "text": "Furniture Today：祝您度过一个欢乐与平安的圣诞节 — 无论您在十二月即将结束时看到冬日的白色还是温和的绿色，《今日家具》的编辑团队都祝您和您的家人圣诞快乐，充满了[...]首先出现的帖子“祝您圣诞节快乐平安”…… [6]"
         },
         {
           "index": 7,
-          "text": "Bedding News Now：Restonic 推出播客来回答消费者最常问的床垫问题 — 你能购买改善睡眠的方法吗？这是 Stefani Van der Voort 和脊椎按摩师 Nick Benevento 将在床垫品牌 Restonic 推出的新视频播客《Get Your REST ON!》中提出的问题之一。在“睡眠小工具做吗……”一集中 [7]"
+          "text": "Furniture Today：装饰树竞赛成为赖特最喜欢的筹款活动 — 赖特家具和地板公司连续第二年恢复“树木公益”筹款活动装饰树竞赛成为赖特最喜欢的筹款活动，首先出现在《今日家具》上。 [7]"
         }
       ],
       "citations": [
@@ -2019,33 +1835,33 @@
         },
         {
           "id": 5,
-          "title": "Veteran La-Z-Boy executive, Kurt Darrow, passes away - Furniture Today",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcmdabFZNQUEtYkdwOTEyVTBEbXItdDhYeV9GdjNaQmdTMEdKOXM0WVVIVFFJaTRkU3JJaDQxRzlPbUpyTHlqUW9hRVU0TVhsZnRZcTZUVGVEYXk4WUUyaTAyM2NxYmlOX1BSaXlzZ0lTbkVCeUZvU0pSY05IdFVZeV92czBWd0NJcTBEX1ozckJuWnhPWl9iRw?oc=5",
+          "title": "Daily newsletters return next week",
+          "url": "https://www.furnituretoday.com/community-news/daily-newsletters-return-next-week/",
           "source": "Furniture Today",
-          "published_at": "2026-12-21T14:24:52+00:00",
+          "published_at": "2026-12-23T15:40:23+00:00",
           "tier": "T2",
-          "item_id": "4552fc06ec1cf7ee",
-          "title_zh": "La-Z-Boy 资深高管 Kurt Darrow 去世 - Furniture Today"
+          "item_id": "6a010f4114b23046",
+          "title_zh": "每日时事通讯下周回归"
         },
         {
           "id": 6,
-          "title": "Bedding industry insiders reflect on challenging 2026",
-          "url": "https://beddingnewsnow.com/blog/2026/12/20/bedding-industry-insiders-reflect-on-challenging-2026/",
-          "source": "Bedding News Now",
-          "published_at": "2026-12-21T01:04:53+00:00",
+          "title": "Wishing you a Christmas of joy and peace",
+          "url": "https://www.furnituretoday.com/community-news/wishing-you-a-christmas-of-joy-and-peace/",
+          "source": "Furniture Today",
+          "published_at": "2026-12-23T15:30:30+00:00",
           "tier": "T2",
-          "item_id": "f8e3f8e7e7e7fc02",
-          "title_zh": "床上用品业内人士反思充满挑战的2026年"
+          "item_id": "1f90cd3a05cdcdf9",
+          "title_zh": "祝您度过一个欢乐与平安的圣诞节"
         },
         {
           "id": 7,
-          "title": "Restonic launches podcast to answer consumers’ most-asked mattress questions",
-          "url": "https://beddingnewsnow.com/blog/2026/12/20/restonic-launches-podcast-to-answer-consumers-most-asked-mattress-questions/",
-          "source": "Bedding News Now",
-          "published_at": "2026-12-21T00:37:07+00:00",
+          "title": "Decorated tree competition becomes Wright’s favorite fundraiser",
+          "url": "https://www.furnituretoday.com/business-news/charitable-causes/decorated-tree-competition-becomes-wrights-favorite-fundraiser/",
+          "source": "Furniture Today",
+          "published_at": "2026-12-23T15:15:34+00:00",
           "tier": "T2",
-          "item_id": "5ea7b6971a8e12dc",
-          "title_zh": "Restonic 推出播客来回答消费者最常问的床垫问题"
+          "item_id": "6b483e71cff4c411",
+          "title_zh": "装饰树竞赛成为赖特最喜欢的筹款活动"
         }
       ],
       "items": [
@@ -2095,7 +1911,7 @@
           "published_at": "2026-12-24T07:15:07+00:00",
           "summary": "hexflake stacks inflated hexagonal modules into an eight-meter pyramidal tree lined with layered graphics, walkable passages, and programmed lighting. The post cyril lancelin reimagines christmas tree as immersive inflatable hexflake in pe…",
           "tags": [],
-          "title_zh": "西里尔·兰斯林 (Cyril lancelin) 将圣诞树重新构想为珀斯的沉浸式充气六角片",
+          "title_zh": "西里尔·兰斯林 (Cyril lancelin) 将圣诞树重新想象为珀斯的沉浸式充气六角形薄片",
           "summary_zh": "hexflake 将充气的六角形模块堆叠成一棵八米高的金字塔树，树上排列着分层图形、可步行通道和编程照明。后西里尔兰斯林将圣诞树重新想象为沉浸式充气六角片……",
           "topic": "market",
           "topic_label": "市场/渠道"
@@ -2152,21 +1968,161 @@
           "topic_label": "市场/渠道"
         },
         {
-          "id": "344848b0a91c6140",
-          "title": "Lighting Fixtures: Factors Involved in the Sector Development",
-          "url": "https://www.worldfurnitureonline.com/trends/lighting-fixtures-factors-involved-in-the-sector-development/",
-          "source": "World Furniture Online",
-          "source_id": "worldfurnitureonline",
+          "id": "6a010f4114b23046",
+          "title": "Daily newsletters return next week",
+          "url": "https://www.furnituretoday.com/community-news/daily-newsletters-return-next-week/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
           "category": "furniture",
           "tier": "T2",
-          "priority": "P1",
-          "published_at": "2026-12-23T15:01:25+00:00",
-          "summary": "MARKET INTELLIGENCE - According to CSIL, the European lighting fixtures market reached a value of approximately EUR 20 billion in 2025, slightly below the previous year. Germany, the United Kingdom, France, and Italy remain the largest lig…",
+          "priority": "P0",
+          "published_at": "2026-12-23T15:40:23+00:00",
+          "summary": "Furniture Today's regular newsletters will be back on schedule after the Christmas holiday. The post Daily newsletters return next week appeared first on Furniture Today .",
           "tags": [],
-          "title_zh": "照明灯具：行业发展的影响因素",
-          "summary_zh": "市场情报 - 据 CSIL 称，2025 年欧洲照明灯具市场价值约为 200 亿欧元，略低于上一年。德国、英国、法国和意大利仍然是最大的……",
-          "topic": "expo",
-          "topic_label": "展会/活动"
+          "title_zh": "每日时事通讯下周回归",
+          "summary_zh": "《今日家具》的定期通讯将在圣诞节假期后恢复正常。每日新闻通讯下周回归的帖子首先出现在《今日家具》上。",
+          "topic": "market",
+          "topic_label": "市场/渠道"
+        },
+        {
+          "id": "1f90cd3a05cdcdf9",
+          "title": "Wishing you a Christmas of joy and peace",
+          "url": "https://www.furnituretoday.com/community-news/wishing-you-a-christmas-of-joy-and-peace/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
+          "category": "furniture",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-23T15:30:30+00:00",
+          "summary": "Whether you see wintery white or balmy green as December winds to a close, the editorial team at Furniture Today wishes you and your family a merry Christmas, filled with […] The post Wishing you a Christmas of joy and peace appeared first…",
+          "tags": [],
+          "title_zh": "祝您度过一个欢乐与平安的圣诞节",
+          "summary_zh": "无论您在十二月即将结束时看到冬日的白色还是温和的绿色，《今日家具》的编辑团队都祝您和您的家人圣诞快乐，充满了[...]首先出现的帖子“祝您圣诞节快乐平安”……",
+          "topic": "market",
+          "topic_label": "市场/渠道"
+        },
+        {
+          "id": "6b483e71cff4c411",
+          "title": "Decorated tree competition becomes Wright’s favorite fundraiser",
+          "url": "https://www.furnituretoday.com/business-news/charitable-causes/decorated-tree-competition-becomes-wrights-favorite-fundraiser/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
+          "category": "furniture",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-23T15:15:34+00:00",
+          "summary": "Wright’s Furniture & Flooring is bringing back its Trees for a Cause fundraiser for a second year The post Decorated tree competition becomes Wright’s favorite fundraiser appeared first on Furniture Today .",
+          "tags": [],
+          "title_zh": "装饰树竞赛成为赖特最喜欢的筹款活动",
+          "summary_zh": "赖特家具和地板公司连续第二年恢复“树木公益”筹款活动装饰树竞赛成为赖特最喜欢的筹款活动，首先出现在《今日家具》上。",
+          "topic": "market",
+          "topic_label": "市场/渠道"
+        },
+        {
+          "id": "f2134b050b04bd5d",
+          "title": "Gardner White holiday contest nets $10,000 for winning charity",
+          "url": "https://www.furnituretoday.com/business-news/charitable-causes/gardner-white-holiday-contest-nets-10000-for-winning-charity/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
+          "category": "furniture",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-23T15:00:21+00:00",
+          "summary": "The Top 100 retailer's fifth annual Twinkle Town holiday contest offered support to Detroit-area charities. The post Gardner White holiday contest nets $10,000 for winning charity appeared first on Furniture Today .",
+          "tags": [],
+          "title_zh": "Gardner White 假日竞赛获胜慈善机构净赚 10,000 美元",
+          "summary_zh": "这家百强零售商第五届年度 Twinkle Town 假日竞赛为底特律地区的慈善机构提供了支持。加德纳·怀特 (Gardner White) 假期后的竞赛获胜者将获得 10,000 美元的慈善奖金，该竞赛首先出现在《今日家具》上。",
+          "topic": "market",
+          "topic_label": "市场/渠道"
+        },
+        {
+          "id": "d7309f3683a6a26a",
+          "title": "Bob’s and former NFLer give cancer patient gift of furnishings",
+          "url": "https://www.furnituretoday.com/business-news/charitable-causes/bobs-and-former-nfler-give-cancer-patient-gift-of-furnishings/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
+          "category": "furniture",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-23T14:37:20+00:00",
+          "summary": "The Top 100 retailer teamed with the Joe Andruzzi Foundation to provide a $2,500 shopping experience for a young cancer patient’s family. The post Bob’s and former NFLer give cancer patient gift of furnishings appeared first on Furniture T…",
+          "tags": [],
+          "title_zh": "鲍勃和前美国国家橄榄球联盟球员向癌症患者赠送家具礼物",
+          "summary_zh": "这家百强零售商与 Joe Andruzzi 基金会合作，为年轻癌症患者的家人提供 2,500 美元的购物体验。鲍勃和前 NFL 球员向癌症患者赠送家具礼物的帖子首先出现在 Furniture T 上……",
+          "topic": "market",
+          "topic_label": "市场/渠道"
+        },
+        {
+          "id": "b8929f7ce3edd321",
+          "title": "Ashley’s Angels brightens holiday for more than 1,000 kids",
+          "url": "https://www.furnituretoday.com/business-news/charitable-causes/ashleys-angels-brightens-holiday-for-more-than-1000-kids/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
+          "category": "furniture",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-23T14:35:45+00:00",
+          "summary": "The volunteer nonprofit backed by Ashley employees, raised $245,000 to support 1,012 children from 328 families across five states. The post Ashley’s Angels brightens holiday for more than 1,000 kids appeared first on Furniture Today .",
+          "tags": [
+            "Watchlist"
+          ],
+          "title_zh": "Ashley's Angels 为 1,000 多名孩子带来欢乐假期",
+          "summary_zh": "这家由 Ashley 员工支持的志愿非营利组织筹集了 245,000 美元，用于支持来自五个州 328 个家庭的 1,012 名儿童。 《阿什利的天使为 1,000 多名孩子点亮节日》一文首先出现在《今日家具》上。",
+          "topic": "brand",
+          "topic_label": "品牌动态"
+        },
+        {
+          "id": "496bb5372beadbec",
+          "title": "Hoot Judkins plays Santa’s helper with toy drive",
+          "url": "https://www.furnituretoday.com/business-news/charitable-causes/hoot-judkins-plays-santas-helper-with-toy-drive/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
+          "category": "furniture",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-23T12:28:15+00:00",
+          "summary": "Hoot Judkins continued its annual tradition of supporting the Redwood City Toy & Book Drive, raising $18,800 in funds and toys for this year’s event. The post Hoot Judkins plays Santa’s helper with toy drive appeared first on Furniture Tod…",
+          "tags": [],
+          "title_zh": "Hoot Judkins 用玩具驱动器扮演圣诞老人的助手",
+          "summary_zh": "Hoot Judkins 延续了支持红木城玩具和图书活动的年度传统，为今年的活动筹集了 18,800 美元的资金和玩具。 Hoot Judkins 扮演圣诞老人玩具驱动助手的帖子首先出现在 Furniture Tod 上……",
+          "topic": "market",
+          "topic_label": "市场/渠道"
+        },
+        {
+          "id": "4f482bc25127c702",
+          "title": "Ashley honors veterans with Wreaths Across America",
+          "url": "https://www.furnituretoday.com/business-news/charitable-causes/ashley-honors-veterans-with-wreaths-across-america/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
+          "category": "furniture",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-23T12:05:45+00:00",
+          "summary": "It held its 11th annual ceremony in Arcadia, Wis., honoring veterans and supporting nationwide wreath deliveries. The post Ashley honors veterans with Wreaths Across America appeared first on Furniture Today .",
+          "tags": [
+            "Watchlist"
+          ],
+          "title_zh": "阿什利向美国各地的退伍军人致敬",
+          "summary_zh": "它在威斯康星州阿卡迪亚举行了第 11 届年度仪式，向退伍军人致敬并支持全国范围内的花圈递送。阿什利通过美国花圈向退伍军人致敬的帖子首先出现在《今日家具》上。",
+          "topic": "brand",
+          "topic_label": "品牌动态"
+        },
+        {
+          "id": "2cb02abf0a1facf6",
+          "title": "Miskelly breaks ground on Gulf-area store",
+          "url": "https://www.furnituretoday.com/furniture-retailer/miskelly-breaks-ground-on-gulf-area-store/",
+          "source": "Furniture Today",
+          "source_id": "furnituretoday",
+          "category": "furniture",
+          "tier": "T2",
+          "priority": "P0",
+          "published_at": "2026-12-23T11:24:39+00:00",
+          "summary": "When it opens in late 2027, the 90,000-square-foot facility will be the Top 100 retailer's second-largest showroom. The post Miskelly breaks ground on Gulf-area store appeared first on Furniture Today .",
+          "tags": [],
+          "title_zh": "米斯凯利海湾地区商店破土动工",
+          "summary_zh": "这座占地 90,000 平方英尺的设施将于 2027 年底开业，将成为这家百强零售商的第二大陈列室。米斯凯利在海湾地区商店破土动工的帖子首先出现在《今日家具》上。",
+          "topic": "market",
+          "topic_label": "市场/渠道"
         },
         {
           "id": "ce7eaa649051bc05",
@@ -2203,19 +2159,19 @@
           "topic_label": "市场/渠道"
         },
         {
-          "id": "4552fc06ec1cf7ee",
-          "title": "Veteran La-Z-Boy executive, Kurt Darrow, passes away - Furniture Today",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcmdabFZNQUEtYkdwOTEyVTBEbXItdDhYeV9GdjNaQmdTMEdKOXM0WVVIVFFJaTRkU3JJaDQxRzlPbUpyTHlqUW9hRVU0TVhsZnRZcTZUVGVEYXk4WUUyaTAyM2NxYmlOX1BSaXlzZ0lTbkVCeUZvU0pSY05IdFVZeV92czBWd0NJcTBEX1ozckJuWnhPWl9iRw?oc=5",
+          "id": "a5e2981141936279",
+          "title": "Blue hues, bold curves and Art Deco revival: Sunpan’s vision for 2027",
+          "url": "https://www.furnituretoday.com/design-trends/blue-hues-bold-curves-and-deco-revival-sunpans-vision-for-2027-4/",
           "source": "Furniture Today",
           "source_id": "furnituretoday",
           "category": "furniture",
           "tier": "T2",
           "priority": "P0",
-          "published_at": "2026-12-21T14:24:52+00:00",
-          "summary": "Veteran La-Z-Boy executive, Kurt Darrow, passes away Furniture Today",
+          "published_at": "2026-12-22T20:42:30+00:00",
+          "summary": "Sunpan's design team forecasts 2027 furniture trends including mineral blues, equestrian-inspired upholstery, sculptural curves and a neo Art Deco revival. The post Blue hues, bold curves and Art Deco revival: Sunpan’s vision for 2027 appe…",
           "tags": [],
-          "title_zh": "La-Z-Boy 资深高管 Kurt Darrow 去世 - Furniture Today",
-          "summary_zh": "La-Z-Boy 资深高管 Kurt Darrow 去世 家具今日",
+          "title_zh": "蓝色色调、大胆曲线和装饰艺术复兴：Sunpan 2027 年的愿景",
+          "summary_zh": "Sunpan 的设计团队预测了 2027 年的家具趋势，包括矿物蓝色、马术风格的室内装饰、雕塑曲线和新装饰艺术复兴。后蓝色调、大胆的曲线和装饰艺术复兴：Sunpan 2027 年的愿景……",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -2232,7 +2188,7 @@
           "summary": "With less than two weeks left in 2026, most can agree that this year was challenging for bedding retailers and manufacturers alike. But out of adversity comes opportunity. Right now, the opportunity is to look back on 2026 and reflect on w…",
           "tags": [],
           "title_zh": "床上用品业内人士反思充满挑战的2026年",
-          "summary_zh": "距离 2026 年只剩下不到两周的时间，大多数人都认为今年对于床上用品零售商和制造商来说都是充满挑战的一年。但逆境中孕育着机遇。现在，有机会回顾 2026 年并反思……",
+          "summary_zh": "距离 2026 年只剩下不到两周的时间，大多数人都同意今年对于床上用品零售商和制造商来说都是充满挑战的一年。但逆境中孕育着机遇。现在，有机会回顾 2026 年并反思……",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2273,40 +2229,6 @@
           "topic_label": "新品/设计"
         },
         {
-          "id": "965b9522728b1656",
-          "title": "Vietnam deal offers hope, but furniture importers still face a tariff maze | Ray Allegrezza - Furniture Today",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOOVhXNFVSNF9MV0ZGNGtaRjNnWnZhM2dNZ2J6MDBfRVdaVnJGM3RsWUJRVlpPNjBwbTBHcFRrZTBrV3pDOWk2VXQ3c0I0a0VrWnYwbDU4VjlzcXJoalpUbTRlVWVJTWZ6TlpyTC11b3ZiOERyejRYVTBYbnhZeGVXT2JVd3E4dXQ4UVV2Y0R3NHBnakxqUDNzNEZORHU4dHgtVWFGY3pLRHpSeFdkRW5KaGk0N09fNXVRUDRTcGhBWWVhUGViWXV3?oc=5",
-          "source": "Furniture Today",
-          "source_id": "furnituretoday",
-          "category": "furniture",
-          "tier": "T2",
-          "priority": "P0",
-          "published_at": "2026-12-20T08:00:00+00:00",
-          "summary": "Vietnam deal offers hope, but furniture importers still face a tariff maze | Ray Allegrezza Furniture Today",
-          "tags": [],
-          "title_zh": "越南协议带来希望，但家具进口商仍面临关税迷宫Ray Allegrezza - 今日家具",
-          "summary_zh": "越南协议带来希望，但家具进口商仍面临关税迷宫Ray Allegrezza 今日家具",
-          "topic": "regulation",
-          "topic_label": "法规/召回"
-        },
-        {
-          "id": "3bcfbc494fe5101b",
-          "title": "CSIL Presents its Furniture and Lighting Market Research Reports for 2027",
-          "url": "https://www.worldfurnitureonline.com/news/furniture-lighting-market-research-reports-2027/",
-          "source": "World Furniture Online",
-          "source_id": "worldfurnitureonline",
-          "category": "furniture",
-          "tier": "T2",
-          "priority": "P1",
-          "published_at": "2026-12-18T16:10:19+00:00",
-          "summary": "MARKET INTELLIGENCE - CSIL presents its 2027 Report Catalogues, offering comprehensive market data, competitive analysis, industry trends and forecasts. New for 2027, selected reports will also include an early preview and a year-end updat…",
-          "tags": [],
-          "title_zh": "CSIL 发布 2027 年家具和照明市场研究报告",
-          "summary_zh": "市场情报 - CSIL 推出 2027 年报告目录，提供全面的市场数据、竞争分析、行业趋势和预测。 2027 年新增内容，选定的报告还将包括早期预览和年终更新……",
-          "topic": "expo",
-          "topic_label": "展会/活动"
-        },
-        {
           "id": "100e1023a1bae35f",
           "title": "Execs: Santa doesn’t see mattresses on wish lists",
           "url": "https://beddingnewsnow.com/blog/2026/12/18/execs-santa-doesnt-see-mattresses-on-wish-lists/",
@@ -2319,7 +2241,7 @@
           "summary": "Why can’t mattresses get some gift-giving love at Christmas? Busy mattress executives, preparing for their own holiday celebrations, recently addressed the challenge of adding mattresses to Christmas wish lists. Santa simply doesn’t see ma…",
           "tags": [],
           "title_zh": "高管：圣诞老人在愿望清单上没有看到床垫",
-          "summary_zh": "为什么床垫在圣诞节不能得到一些送礼的爱呢？忙碌的床垫管理人员正在为自己的节日庆祝活动做准备，最近解决了将床垫添加到圣诞节愿望清单中的挑战。圣诞老人根本就看不到妈妈……",
+          "summary_zh": "为什么床垫在圣诞节不能得到一些送礼之爱呢？忙碌的床垫管理人员正在为自己的节日庆祝活动做准备，最近解决了将床垫添加到圣诞节愿望清单中的挑战。圣诞老人根本就看不到妈妈……",
           "topic": "product",
           "topic_label": "新品/设计"
         },
@@ -2339,23 +2261,6 @@
           "summary_zh": "在《俯视图》系列的第二部分中，马克和迈克与 City Home 董事长 Keith Koenig 一起，他从开设一家小型水床店到建造 City Home（以前称为 City Furniture），这是最畅销的家具之一……",
           "topic": "market",
           "topic_label": "市场/渠道"
-        },
-        {
-          "id": "73051e87feea926c",
-          "title": "VIFA EXPO 2027: An All-in-One Sourcing Ecosystem",
-          "url": "https://www.worldfurnitureonline.com/other-events/vifa-expo-2027-all-in-one-ecosystem/",
-          "source": "World Furniture Online",
-          "source_id": "worldfurnitureonline",
-          "category": "furniture",
-          "tier": "T2",
-          "priority": "P1",
-          "published_at": "2026-12-17T16:10:30+00:00",
-          "summary": "The 18th VIFA EXPO 2027 has opened global registration. Spanning 55,000+ sqm with 3,000+ booths across WTC EXPO and SKY EXPO, it gathers 650+ manufacturers and offers buyer privileges. Buyers will explore hundreds of thousands of the lates…",
-          "tags": [],
-          "title_zh": "VIFA EXPO 2027：一体化采购生态系统",
-          "summary_zh": "第18届VIFA EXPO 2027已开放全球报名。展会面积超过 55,000 平方米，在 WTC EXPO 和 SKY EXPO 设有 3,000 多个展位，云集了 650 多家制造商，并提供买家特权。买家将探索数十万个最新的……",
-          "topic": "expo",
-          "topic_label": "展会/活动"
         },
         {
           "id": "dfb77035e95b7664",
@@ -2645,7 +2550,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "最适合趴着睡的人",
+          "title_zh": "最适合趴着睡觉的人",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3358,7 +3263,7 @@
           "published_at": "",
           "summary": "",
           "tags": [],
-          "title_zh": "Dunelm 今年捐赠了超过 150,000 份圣诞礼物",
+          "title_zh": "Dunelm 今年捐赠了超过 150,000 件圣诞礼物",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3536,8 +3441,8 @@
           "topic_label": "展会/活动"
         },
         {
-          "id": "c7c5c5199dc4642a",
-          "title": "志邦5.49亿清远基地结项，另投2亿加码泰国 产能够用了，志邦停下清远、押注泰国。 品牌动态 5小时前",
+          "id": "119d1c939e134a9d",
+          "title": "志邦5.49亿清远基地结项，另投2亿加码泰国 产能够用了，志邦停下清远、押注泰国。 品牌动态 6小时前",
           "url": "https://www.77d.cn/article/1830095626570825729",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3566,8 +3471,8 @@
           "topic_label": "报告/调研"
         },
         {
-          "id": "6a299ca4a5b256e1",
-          "title": "追觅再获6000万美元贷款 这笔资金将用于追觅在越南、马来西亚和泰国搭建覆盖开发、采购、生产和分销的本地体系。 品牌动态 5小时前",
+          "id": "85b4f22e036625a4",
+          "title": "追觅再获6000万美元贷款 这笔资金将用于追觅在越南、马来西亚和泰国搭建覆盖开发、采购、生产和分销的本地体系。 品牌动态 6小时前",
           "url": "https://www.77d.cn/article/1830175576787255297",
           "source": "77度家居",
           "source_id": "77d-cn",
@@ -3657,12 +3562,14 @@
         }
       ],
       "health_meta": {
-        "status": "ok",
+        "status": "warn",
         "carried_forward": false,
         "carried_from": null,
-        "ok_sources": 17,
+        "ok_sources": 16,
         "active_total": 17,
-        "failed_sources": [],
+        "failed_sources": [
+          "World Furniture Online"
+        ],
         "paused_sources": [],
         "critical_failures": []
       }
@@ -3820,7 +3727,7 @@
           "summary": "Enter Thedas with the Dragon Age Complete Bundle of Holding: core rules, NPCs, Ferelden adventures, and GM tools in one PDF deal.",
           "tags": [],
           "title_zh": "在 Holding Complete 优惠包中获得 Green Ronin 的 Dragon Age RPG 系列",
-          "summary_zh": "进入 Thedas 并获得《龙腾世纪》完整的持有包：核心规则、NPC、Ferelden 冒险和 GM 工具，尽在一份 PDF 交易中。",
+          "summary_zh": "进入 Thedas 并获得《龙腾世纪》完整包包：核心规则、NPC、Ferelden 冒险和 GM 工具，尽在一份 PDF 交易中。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3837,7 +3744,7 @@
           "summary": "Strap in for some solid end-of-year writings about tabletop and video games.",
           "tags": [],
           "title_zh": "2026 年已结束：Khee Hoon Chan",
-          "summary_zh": "系好安全带，阅读一些有关桌游和视频游戏的扎实年终文章。",
+          "summary_zh": "系好安全带，阅读一些有关桌游和视频游戏的可靠年终文章。",
           "topic": "market",
           "topic_label": "市场/渠道"
         },
@@ -3857,23 +3764,6 @@
           "summary_zh": "人们很容易对《Oil Rock》这样的游戏不屑一顾。 Cranio Creations 是一家意大利发行商，从创意角度来看，由设计师 Simone Luciani 领导，每年都会发布几款中重量级策略游戏。卢西亚尼总是……",
           "topic": "review",
           "topic_label": "评测/口碑"
-        },
-        {
-          "id": "9b1441bf66a42986",
-          "title": "My Christmas Wish for the Top 10 Games I played 10x or more in 2026",
-          "url": "https://www.boardgamequest.com/my-christmas-wish-for-the-top-10-games-i-played-10x-or-more-in-2026/",
-          "source": "Board Game Quest",
-          "source_id": "boardgamequest",
-          "category": "boardgame",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-23T13:29:15+00:00",
-          "summary": "I have to admit that over the last few years I’ve got caught up in the “cult of the new”, constantly looking for the next great game. I acquire a game, play it a few times (if it doesn’t sit on the shelf of shame/opportunity), then move on…",
-          "tags": [],
-          "title_zh": "我的圣诞愿望是 2026 年我玩过 10 次或以上的前 10 款游戏",
-          "summary_zh": "我不得不承认，在过去的几年里，我陷入了“新事物崇拜”之中，不断寻找下一款伟大的游戏。我买了一款游戏，玩了几次（如果它没有被搁置在耻辱/机会的架子上），然后继续……",
-          "topic": "market",
-          "topic_label": "市场/渠道"
         },
         {
           "id": "b98f1c31985e9080",
@@ -4046,7 +3936,7 @@
           "published_at": "2026-12-22T14:15:52+00:00",
           "summary": "MCDM and DMHub claimed that the Codex VTT is not vibecoded.",
           "tags": [],
-          "title_zh": "Draw Steel 的虚拟桌面是生成式人工智能争议的中心",
+          "title_zh": "Draw Steel 的虚拟桌面是生成人工智能争议的中心",
           "summary_zh": "MCDM 和 DMHub 声称 Codex VTT 未经过 vivicode 编码。",
           "topic": "market",
           "topic_label": "市场/渠道"
@@ -4067,23 +3957,6 @@
           "summary_zh": "今年早些时候，我在回顾 Gen Con 发布的 2026 年最受期待的 Gen Con 游戏文章时偶然发现了百万分之一。我喜欢这个名字，但当时还没有关于游戏的太多细节。当我要求更多...",
           "topic": "expo",
           "topic_label": "展会/活动"
-        },
-        {
-          "id": "67de819fde35af91",
-          "title": "Inventions: Evolution of Ideas Review",
-          "url": "https://www.boardgamequest.com/inventions-evolution-of-ideas-review/",
-          "source": "Board Game Quest",
-          "source_id": "boardgamequest",
-          "category": "boardgame",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-22T13:20:47+00:00",
-          "summary": "Inventions: Evolution of Ideas presents an idyllic technology-centered vision of civilization building that goes from the Stone Age to the computer age. I call it idyllic because there’s no war, no patent-infringement controversies, no sci…",
-          "tags": [],
-          "title_zh": "发明：思想的演变评论",
-          "summary_zh": "《发明：思想的演变》呈现了从石器时代到计算机时代的以技术为中心的文明建设的田园诗般的愿景。我称其为田园诗般的，因为没有战争，没有专利侵权争议，没有科学......",
-          "topic": "review",
-          "topic_label": "评测/口碑"
         },
         {
           "id": "7e693dc23cfc395b",
@@ -4137,23 +4010,6 @@
           "topic_label": "市场/渠道"
         },
         {
-          "id": "2b29f3802ecc7c2b",
-          "title": "The Lord of the Rings: Two Towers Tricking Taking Game Solo Review",
-          "url": "https://www.boardgamequest.com/the-lord-of-the-rings-two-towers-tricking-taking-game-solo-review/",
-          "source": "Board Game Quest",
-          "source_id": "boardgamequest",
-          "category": "boardgame",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-21T14:46:12+00:00",
-          "summary": "Ah, high school cafeterias… precious memories of sitting in dark corners, playing endless hours of cards with precious friendses. It was our introduction to classic trick-taking games: Euchre, Hearts, President… glorious tricks! But then y…",
-          "tags": [],
-          "title_zh": "指环王：双塔欺骗游戏独奏评论",
-          "summary_zh": "啊，高中食堂……坐在黑暗的角落里，和珍贵的朋友们一起打牌的宝贵回忆。这是我们对经典夺牌游戏的介绍：《Euchre》、《红心大战》、《总统》……光荣的戏法！但后来你……",
-          "topic": "review",
-          "topic_label": "评测/口碑"
-        },
-        {
           "id": "3d9ab4f03e413344",
           "title": "Hideous Abomination Review and Gaming Memory",
           "url": "https://www.meeplemountain.com/reviews/hideous-abomination/",
@@ -4169,23 +4025,6 @@
           "summary_zh": "这是晚餐结束和就寝时间开始之间的一段时间，一个毫无骨头的时刻，眨眼间就会变成疯狂的小镇。这条路通向噪音和混乱，并最终导致眼泪。我不想流泪……",
           "topic": "review",
           "topic_label": "评测/口碑"
-        },
-        {
-          "id": "9719ba6d53897d2a",
-          "title": "Crowdfunding Campaigns of the Week – 12/21/26",
-          "url": "https://www.boardgamequest.com/crowdfunding-campaigns-of-the-week-12-21-26/",
-          "source": "Board Game Quest",
-          "source_id": "boardgamequest",
-          "category": "boardgame",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-21T13:18:34+00:00",
-          "summary": "Welcome to this week’s batch of crowdfunding campaigns. We have a variety of offerings here, so we hope you will find something that catches your eye. Also, if you want to chat with the BGQ team, join our Discord Server where we talk about…",
-          "tags": [],
-          "title_zh": "本周众筹活动 – 12/21/26",
-          "summary_zh": "欢迎来到本周的一批众筹活动。我们这里有各种各样的产品，所以我们希望您能找到吸引您眼球的东西。另外，如果您想与 BGQ 团队聊天，请加入我们的 Discord 服务器，我们将在其中讨论……",
-          "topic": "market",
-          "topic_label": "市场/渠道"
         },
         {
           "id": "b28bb4962de51d57",
@@ -4462,23 +4301,6 @@
           "topic_label": "评测/口碑"
         },
         {
-          "id": "24c6ef502d241ab9",
-          "title": "Top 12 Christmas Board Games",
-          "url": "https://www.boardgamequest.com/top-12-christmas-board-games/",
-          "source": "Board Game Quest",
-          "source_id": "boardgamequest",
-          "category": "boardgame",
-          "tier": "T3",
-          "priority": "P1",
-          "published_at": "2026-12-18T14:08:13+00:00",
-          "summary": "‘Twas the month before Christmas, when all through the ‘net, All the gamers were worried, they’re under great threat!; They could not find games full of festive theming, which made one writer full of scheming and dreaming; A list shall be…",
-          "tags": [],
-          "title_zh": "12 款最佳圣诞桌游",
-          "summary_zh": "“那是圣诞节前一个月，全网所有的玩家都在担心，他们面临着巨大的威胁！”他们找不到充满节日主题的游戏，这让作家充满了心机和梦想；清单应为……",
-          "topic": "market",
-          "topic_label": "市场/渠道"
-        },
-        {
           "id": "273f17698d106ed7",
           "title": "Wireless Game Review",
           "url": "https://www.meeplemountain.com/reviews/wireless/",
@@ -4565,12 +4387,14 @@
         }
       ],
       "health_meta": {
-        "status": "ok",
+        "status": "warn",
         "carried_forward": false,
         "carried_from": null,
-        "ok_sources": 9,
+        "ok_sources": 8,
         "active_total": 9,
-        "failed_sources": [],
+        "failed_sources": [
+          "Board Game Quest"
+        ],
         "paused_sources": [],
         "critical_failures": []
       }
